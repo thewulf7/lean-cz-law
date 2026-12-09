@@ -12,12 +12,20 @@
  *   - <resultsDir>/assets/{styles.css,app.js}
  */
 
+import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
+
+function assetHash(filePath) {
+  return crypto.createHash("sha256").update(fs.readFileSync(filePath)).digest("hex").slice(0, 8);
+}
+
+const CSS_VER = assetHash(path.join(__dirname, "styles.css"));
+const JS_VER = assetHash(path.join(__dirname, "app.js"));
 
 const TOTAL_IN_FORCE_CZ_REGULATIONS = 8954;
 
@@ -592,7 +600,7 @@ function renderIndexPage(resultsDir, faults, summary) {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Žurnálka — Ladění českých zákonů (zurnalka.cz)</title>
   <meta name="description" content="Formální ověřování a ladění účinných českých zákonů v Lean 4 nad otevřenými daty e-Sbírky.">
-  <link rel="stylesheet" href="assets/styles.css">
+  <link rel="stylesheet" href="assets/styles.css?v=${CSS_VER}">
 </head>
 <body>
   ${renderMasthead({
@@ -710,7 +718,7 @@ function renderIndexPage(resultsDir, faults, summary) {
   ${renderModals()}
 
   <script id="faults-data" type="application/json">${safeJsonForScript(faults)}</script>
-  <script src="assets/app.js" defer></script>
+  <script src="assets/app.js?v=${JS_VER}" defer></script>
 </body>
 </html>
 `;
@@ -729,7 +737,7 @@ function renderFamilyPage(fam, familyFaults, summary) {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${escapeHtml(fam.labelCs)} — Žurnálka (zurnalka.cz)</title>
   <meta name="description" content="${escapeHtml(fam.description)}">
-  <link rel="stylesheet" href="../assets/styles.css">
+  <link rel="stylesheet" href="../assets/styles.css?v=${CSS_VER}">
 </head>
 <body>
   ${renderMasthead({
@@ -782,7 +790,7 @@ function renderFamilyPage(fam, familyFaults, summary) {
   ${renderModals()}
 
   <script id="faults-data" type="application/json">${safeJsonForScript(familyFaults)}</script>
-  <script src="../assets/app.js" defer></script>
+  <script src="../assets/app.js?v=${JS_VER}" defer></script>
 </body>
 </html>
 `;
