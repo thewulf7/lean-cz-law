@@ -16,10 +16,24 @@ services:
     container_name: zurnalka-czlaw
     ports:
       - "8088:8080"
+    volumes:
+      - zurnalka_data:/data
+    environment:
+      ZURNALKA_STATIC_DIR: /srv
+      ZURNALKA_DB_PATH: /data/zurnalka.db
+      ZURNALKA_LISTEN_ADDR: 0.0.0.0:8080
+      ZURNALKA_PUBLIC_ORIGIN: https://zurnalka.cz
+      ZURNALKA_SECURE_COOKIES: "true"
+    env_file:
+      - path: ".env"
+        required: false
     restart: unless-stopped
     healthcheck:
-      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8080/healthz >/dev/null 2>&1 || exit 1"]
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:8080/healthz >/dev/null || exit 1"]
       interval: 30s
       timeout: 5s
       retries: 3
       start_period: 5s
+
+volumes:
+  zurnalka_data:

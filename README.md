@@ -40,7 +40,8 @@ Every Czech statute ingested from official Ministry of the Interior (**e-Sbírka
 
 - **`CzLaw/Kernel/`** — Core Lean 4.35.0 kernel (`Basic`, `Index`, `Words`, `Chars`, `Fault`, `Norm`, `SelfTest`) with O(1) indexed subdivision lookups (`Loc.valid_has`, `Loc.inForce_live`), chained per-act section indices (`Index.lacks`), and Czech quotation-aware parenthesis balance checks (`unbalancedParens`).
 - **`tools/czlaw/`** — Native Rust CLI (`fetch`, `check`, `gen-lean`, `export`) ingesting e-Sbírka open-data (`002PravniAkt.json.gz`, `006PravniAktMetadata.json.gz`) and `AKTUALNI` fragment trees, running 5-family Czech fault detectors, emitting sharded Lean 4 modules, and exporting 21-column datasets (`results/faults.{csv,jsonl,json,sqlite}`, `results/by-family/*`, `results/summary.{csv,json}`, `results/SCHEMA.md`).
-- **`web/`** — Zero-dependency static editorial site generator (`web/render_site.mjs`, `web/app.js`, `web/styles.css`) rendering `results/index.html` and `results/html/{reference,numbering,wording,logic,outdated}.html`.
+- **`web/`** — Zero-dependency static editorial site generator (`web/render_site.mjs`, `web/app.js`, `web/styles.css`) rendering `results/index.html` and `results/html/{reference,numbering,wording,logic,outdated}.html`, with progressive-enhancement PR-review comments, verdicts, community finding submissions, and moderation UI (graceful read-only fallback on static hosts).
+- **`tools/zurnalka-api/`** — Native Rust/Axum 0.8 + bundled SQLite WAL web server serving both `results/` and `/api/v1/*` in a single container (Argon2id + `HttpOnly` revocable cookie sessions, optional GitHub OAuth, RBAC `user`/`reviewer`/`admin`, CSRF & rate limiting, strict PII separation, separate `/data/zurnalka.db` preserving immutable automated proofs).
 
 ---
 
@@ -78,14 +79,15 @@ To scale beyond the starter corpus, pass `--corpus laws` (3,280 core laws) or `-
 
 The rendered `results/` directory is 100% self-contained (`index.html`, `html/*.html`, `assets/`, and all downloadable datasets).
 
-### Homelab (Docker + Caddy + Cloudflare Tunnel)
+### Homelab (Single-Container Rust/Axum + SQLite + Cloudflare Tunnel)
 
 ```bash
 docker compose up -d --build
 ```
 
-- Serves `results/` on `http://localhost:8088` (Caddy inside container on `:8080`, `zstd`/`gzip`, `/healthz` healthcheck).
-- Point Cloudflare Tunnel ingress for `zurnalka.cz` to `http://localhost:8088`.
+- Serves both `results/` and `/api/v1/*` on `http://localhost:8088` (container `:8080`, `zstd`/`gzip`, `/healthz` healthcheck) with a persistent Docker volume `zurnalka_data:/data` for `/data/zurnalka.db`.
+- Optional untracked `.env` on the host configures operator admin bootstrap (`ZURNALKA_ADMIN_EMAIL`, `ZURNALKA_ADMIN_PASSWORD`, `ZURNALKA_ADMIN_NAME`) and optional GitHub OAuth (`GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET`).
+- Point Cloudflare Tunnel ingress for `zurnalka.cz` to `https://caddy:443` (with Caddy proxying to `zurnalka-czlaw:8080`).
 
 ### GitHub Pages
 

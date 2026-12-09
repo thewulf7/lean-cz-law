@@ -1,0 +1,15 @@
+.git/
+.lake/
+.specify/
+build/
+CzLaw/
+data/
+specs/
+tools/czlaw/
+tools/zurnalka-api/target/
+.env
+.env.*
+*.db
+*.db-wal
+*.db-shm
+.DS_Store

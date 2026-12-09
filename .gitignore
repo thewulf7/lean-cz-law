@@ -1,4 +1,10 @@
 build/
 .lake/
 tools/czlaw/target/
+tools/zurnalka-api/target/
+*.db
+*.db-wal
+*.db-shm
+.env
+.env.*
 .DS_Store

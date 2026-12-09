@@ -311,6 +311,7 @@ function renderMasthead({ activePage, assetPrefix, homeHref, familyCounts, summa
           <h1 class="brand-title"><a href="${homeHref}">Žurnálka</a></h1>
           <p class="brand-sub">Ladění českých zákonů · Czech Law Debugger</p>
         </div>
+        <div id="auth-bar" class="auth-bar" aria-label="Komunitní nástroje a účet" hidden></div>
       </div>
       <nav class="site-nav" aria-label="Kategorie chyb">
         ${navLinks}
@@ -475,6 +476,51 @@ function renderDownloads(resultsDir) {
       </a>`;
     })
     .join("\n        ");
+}
+
+function renderModals() {
+  return `<div id="modal-backdrop" class="modal-backdrop" hidden>
+    <div id="auth-modal" class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title" hidden>
+      <div class="modal-header">
+        <h2 id="auth-modal-title" class="modal-title">Účet na Žurnálce</h2>
+        <button type="button" class="modal-close" data-modal-close aria-label="Zavřít">✕</button>
+      </div>
+      <div class="modal-body" id="auth-modal-body"></div>
+    </div>
+
+    <div id="profile-modal" class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="profile-modal-title" hidden>
+      <div class="modal-header">
+        <h2 id="profile-modal-title" class="modal-title">Můj profil</h2>
+        <button type="button" class="modal-close" data-modal-close aria-label="Zavřít">✕</button>
+      </div>
+      <div class="modal-body" id="profile-modal-body"></div>
+    </div>
+
+    <div id="suggest-modal" class="modal-dialog modal-lg" role="dialog" aria-modal="true" aria-labelledby="suggest-modal-title" hidden>
+      <div class="modal-header">
+        <h2 id="suggest-modal-title" class="modal-title">Navrhnout chybu v zákoně</h2>
+        <button type="button" class="modal-close" data-modal-close aria-label="Zavřít">✕</button>
+      </div>
+      <div class="modal-body" id="suggest-modal-body"></div>
+    </div>
+
+    <div id="suggestions-modal" class="modal-dialog modal-xl" role="dialog" aria-modal="true" aria-labelledby="suggestions-modal-title" hidden>
+      <div class="modal-header">
+        <h2 id="suggestions-modal-title" class="modal-title">Návrhy komunity</h2>
+        <button type="button" class="modal-close" data-modal-close aria-label="Zavřít">✕</button>
+      </div>
+      <div class="modal-body" id="suggestions-modal-body"></div>
+    </div>
+
+    <div id="moderation-modal" class="modal-dialog modal-xl" role="dialog" aria-modal="true" aria-labelledby="moderation-modal-title" hidden>
+      <div class="modal-header">
+        <h2 id="moderation-modal-title" class="modal-title">Moderace a správa</h2>
+        <button type="button" class="modal-close" data-modal-close aria-label="Zavřít">✕</button>
+      </div>
+      <div class="modal-body" id="moderation-modal-body"></div>
+    </div>
+  </div>
+  <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="true"></div>`;
 }
 
 function renderFooter() {
@@ -661,6 +707,8 @@ function renderIndexPage(resultsDir, faults, summary) {
 
   ${renderFooter()}
 
+  ${renderModals()}
+
   <script id="faults-data" type="application/json">${safeJsonForScript(faults)}</script>
   <script src="assets/app.js" defer></script>
 </body>
@@ -730,6 +778,8 @@ function renderFamilyPage(fam, familyFaults, summary) {
   </main>
 
   ${renderFooter()}
+
+  ${renderModals()}
 
   <script id="faults-data" type="application/json">${safeJsonForScript(familyFaults)}</script>
   <script src="../assets/app.js" defer></script>
