@@ -88,6 +88,7 @@ pub fn check_corpus(corpus: &Corpus, manifest: &Manifest) -> Vec<FaultRecord> {
         check_wording_family(act, &mut act_faults);
         check_logic_family(act, &mut act_faults);
         check_outdated_family(act, &mut act_faults);
+        crate::hierarchy::check_hierarchy(act, manifest, &mut act_faults);
 
         for f in act_faults {
             if seen_ids.insert(f.id.clone()) {
@@ -126,13 +127,8 @@ fn make_fault(
     in_force: bool,
     lean_evidence: Option<LeanEvidence>,
 ) -> FaultRecord {
-    let provision_id = canonical_provision_id(
-        &act.collection,
-        act.year,
-        &act.number,
-        unit_key,
-        subpath,
-    );
+    let provision_id =
+        canonical_provision_id(&act.collection, act.year, &act.number, unit_key, subpath);
     let official_url = e_sbirka_url(&act.collection, act.year, &act.number, anchor);
     let id = fault_id_hash(kind.as_str(), &provision_id, target_id, words);
     let featured = matches!(
@@ -233,7 +229,15 @@ fn check_refs_in_provision(
     out: &mut Vec<FaultRecord>,
 ) {
     // 1a. Check level slips in raw Czech citation wording (e.g. "písm. 1" or "odst. a)")
-    check_level_slips(act, src_unit, src_subpath, src_anchor, src_citation, src_text, out);
+    check_level_slips(
+        act,
+        src_unit,
+        src_subpath,
+        src_anchor,
+        src_citation,
+        src_text,
+        out,
+    );
 
     let lower_text = src_text.to_lowercase();
     let is_historical_context = lower_text.contains("zrušuje se")
@@ -289,7 +293,8 @@ fn check_refs_in_provision(
         }
 
         // 1c. Repealed external act in 006PravniAktMetadata.json.gz (refToInactive)
-        if !is_same_act {
+        // Skip repealed international treaties here; `hierarchy::check_hierarchy` reports them under `where = "international_treaty"`.
+        if !is_same_act && !manifest.repealed_treaties.contains_key(&tgt_act_key) {
             if let Some(rep) = manifest.repealed_map.get(&tgt_act_key) {
                 if !is_historical_context {
                     let when = rep
@@ -498,9 +503,8 @@ fn check_level_slips(
 ) {
     static SLIP_RE: OnceLock<Regex> = OnceLock::new();
     // "písm. 1" (digit where letter expected) or "odst. a)" (letter where digit expected)
-    let re = SLIP_RE.get_or_init(|| {
-        Regex::new(r"(?i)\b(písm\.\s*\d+\b|odst\.\s*[a-z]\))").unwrap()
-    });
+    let re =
+        SLIP_RE.get_or_init(|| Regex::new(r"(?i)\b(písm\.\s*\d+\b|odst\.\s*[a-z]\))").unwrap());
     for cap in re.captures_iter(text) {
         let words = cap[1].trim();
         out.push(make_fault(
@@ -514,10 +518,7 @@ fn check_level_slips(
             words,
             "",
             "",
-            format!(
-                "Likely subdivision level slip in {}: '{}'",
-                citation, words
-            ),
+            format!("Likely subdivision level slip in {}: '{}'", citation, words),
             "medium",
             "level-slip",
             "citation-level",
@@ -584,10 +585,7 @@ fn check_numbering_family(act: &Act, out: &mut Vec<FaultRecord>) {
                     &sub.designation,
                     "",
                     "",
-                    format!(
-                        "Duplicate subdivision '{}' in {}",
-                        sub.path, sec.citation
-                    ),
+                    format!("Duplicate subdivision '{}' in {}", sub.path, sec.citation),
                     "high",
                     "duplicate-subdivision",
                     "subdivision",
@@ -695,7 +693,15 @@ fn check_wording_family(act: &Act, out: &mut Vec<FaultRecord>) {
         if !sec.status.is_live() {
             continue;
         }
-        check_wording_text(act, &sec.unit_key, "", &sec.anchor, &sec.citation, &sec.text, out);
+        check_wording_text(
+            act,
+            &sec.unit_key,
+            "",
+            &sec.anchor,
+            &sec.citation,
+            &sec.text,
+            out,
+        );
         for sub in &sec.subdivisions {
             if !sub.status.is_live() {
                 continue;
@@ -755,9 +761,8 @@ fn check_wording_text(
 
     // Strip leading list designation such as `a) `, `b) `, `1) `, `aa) ` so it doesn't trigger false unbalanced `)`
     static LEAD_DESIG_RE: OnceLock<Regex> = OnceLock::new();
-    let lead_re = LEAD_DESIG_RE.get_or_init(|| {
-        Regex::new(r"^\s*(?:[a-z]{1,2}\)|\d{1,3}\))\s*").unwrap()
-    });
+    let lead_re =
+        LEAD_DESIG_RE.get_or_init(|| Regex::new(r"^\s*(?:[a-z]{1,2}\)|\d{1,3}\))\s*").unwrap());
     let body = lead_re.replace(text, "");
 
     // Mask inline Czech letter/number list syntax such as `písm. a)`, `písm. a) až c)`, `a), b) a c)`, `bodu 1)`
@@ -971,7 +976,9 @@ fn check_logic_family(act: &Act, out: &mut Vec<FaultRecord>) {
                 }
                 let a_norm = normalize_clause(&first.defining_clause, norm);
                 let b_norm = normalize_clause(&other.defining_clause, norm);
-                if !a_norm.is_empty() && !b_norm.is_empty() && jaccard_words(&a_norm, &b_norm) < 0.35
+                if !a_norm.is_empty()
+                    && !b_norm.is_empty()
+                    && jaccard_words(&a_norm, &b_norm) < 0.35
                 {
                     let other_id = canonical_provision_id(
                         &act.collection,
@@ -1119,7 +1126,15 @@ fn check_logic_family(act: &Act, out: &mut Vec<FaultRecord>) {
         if !sec.status.is_live() {
             continue;
         }
-        check_logic_text(act, &sec.unit_key, "", &sec.anchor, &sec.citation, &sec.text, out);
+        check_logic_text(
+            act,
+            &sec.unit_key,
+            "",
+            &sec.anchor,
+            &sec.citation,
+            &sec.text,
+            out,
+        );
         for sub in &sec.subdivisions {
             if !sub.status.is_live() {
                 continue;
@@ -1292,7 +1307,15 @@ fn check_outdated_family(act: &Act, out: &mut Vec<FaultRecord>) {
         if !sec.status.is_live() {
             continue;
         }
-        check_outdated_text(act, &sec.unit_key, "", &sec.anchor, &sec.citation, &sec.text, out);
+        check_outdated_text(
+            act,
+            &sec.unit_key,
+            "",
+            &sec.anchor,
+            &sec.citation,
+            &sec.text,
+            out,
+        );
         for sub in &sec.subdivisions {
             if !sub.status.is_live() {
                 continue;

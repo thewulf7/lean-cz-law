@@ -732,8 +732,8 @@ noncomputable def f_8b9444fb9410 : Fault :=
     kind := .refToInactive
     site := ⟨CzLaw.Acts.A2006_262.S1.s396, "2", some 1⟩
     words := "441/1990 Sb."
-    evidence := .compilerNote "target act 441/1990 Sb. repealed on 2009-04-24"
-    note := "Active provision § 396 odst. 2 zákona č. 262/2006 Sb. references repealed act 441/1990 Sb. (repealed/ended 2009-04-24)" }
+    evidence := .compilerNote "repealed treaty 441/1990 Sb. ended 2009-04-24"
+    note := "Účinné ustanovení § 396 odst. 2 zákona č. 262/2006 Sb. odkazuje na zrušenou nebo neúčinnou mezinárodní smlouvu 441/1990 Sb. (ukončena 2009-04-24)." }
 
 noncomputable def f_ebba6da35617 : Fault :=
   { id := "f_ebba6da35617"

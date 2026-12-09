@@ -253,6 +253,14 @@ noncomputable def f_cbfd33875654 : Fault :=
     evidence := .reading "(1) Řízení o žádosti je zahájeno dnem, kdy žádost nebo jiný návrh, kterým se zahajuje řízení (dále jen „žádost“)" "circular definition of 'žádost'"
     note := "Circular self-definition of term „žádost“ in § 44 odst. 1 zákona č. 500/2004 Sb." }
 
+noncomputable def f_6dead0969926 : Fault :=
+  { id := "f_6dead0969926"
+    kind := .circular
+    site := ⟨CzLaw.Acts.A2006_182.S0.s21, "1", some 0⟩
+    words := "(1) Insolvenční správce se ustanovuje ze seznamu insolvenčních správců , který vede Ministerstvo spravedlnosti (dále jen „ministerstvo“)"
+    evidence := .reading "(1) Insolvenční správce se ustanovuje ze seznamu insolvenčních správců , který vede Ministerstvo spravedlnosti (dále jen „ministerstvo“)" "mutual cycle 'ministerstvo' <-> 'seznam'"
+    note := "Mutually circular definitions between „ministerstvo“ (§ 21 odst. 1 zákona č. 182/2006 Sb.) and „seznam“ (§ 418h odst. 1 zákona č. 182/2006 Sb.)" }
+
 noncomputable def f_6fa5bc1df4af : Fault :=
   { id := "f_6fa5bc1df4af"
     kind := .circular
@@ -324,14 +332,6 @@ noncomputable def f_2f6903e70c55 : Fault :=
     words := "(1) Ministerstvo vede seznam akreditovaných osob (dále jen „seznam“)"
     evidence := .reading "(1) Ministerstvo vede seznam akreditovaných osob (dále jen „seznam“)" "circular definition of 'seznam'"
     note := "Circular self-definition of term „seznam“ in § 418h odst. 1 zákona č. 182/2006 Sb." }
-
-noncomputable def f_374529f9cf57 : Fault :=
-  { id := "f_374529f9cf57"
-    kind := .circular
-    site := ⟨CzLaw.Acts.A2006_182.S1.s418h, "1", some 0⟩
-    words := "(1) Ministerstvo vede seznam akreditovaných osob (dále jen „seznam“)"
-    evidence := .reading "(1) Ministerstvo vede seznam akreditovaných osob (dále jen „seznam“)" "mutual cycle 'seznam' <-> 'ministerstvo'"
-    note := "Mutually circular definitions between „seznam“ (§ 418h odst. 1 zákona č. 182/2006 Sb.) and „ministerstvo“ (§ 21 odst. 1 zákona č. 182/2006 Sb.)" }
 
 noncomputable def f_5da0f8a7e5e4 : Fault :=
   { id := "f_5da0f8a7e5e4"
@@ -511,11 +511,11 @@ noncomputable def f_b55fc6685d75 : Fault :=
 
 theorem ok0 : [f_da92eedfb8ba, f_d37093a6c8f4, f_71a436aafeee, f_7db5301d2ed3, f_0440c7a1507e, f_ea3b09bc9fc5, f_6fd1f4456198, f_e3e37e982325, f_e1f55552a60f, f_be488c3b7857].all Fault.ok = true := by decide +kernel
 theorem ok1 : [f_89cf33fa0d80, f_03b5f357e640, f_75212bbd7c04, f_ff49deada437, f_371a7debfd66, f_1c1968c70f0d, f_ae0245055aea, f_4105ee887a0d, f_bc29e8c0167c, f_19069703e3ce].all Fault.ok = true := by decide +kernel
-theorem ok2 : [f_a1ac26043722, f_f11c6701d46e, f_f279ab6c2104, f_dbb48ae0dbc6, f_6ddcb733356b, f_d2bcde638be7, f_4d21df67c534, f_cbfd33875654, f_6fa5bc1df4af, f_94ae00e07307].all Fault.ok = true := by decide +kernel
-theorem ok3 : [f_820fa0c72bd1, f_3da9a36c7d95, f_810f23aa706a, f_206e49ff8a97, f_1c199b36bf08, f_9a3fb3f42d73, f_2f6903e70c55, f_374529f9cf57, f_5da0f8a7e5e4, f_5986508b8cf0].all Fault.ok = true := by decide +kernel
+theorem ok2 : [f_a1ac26043722, f_f11c6701d46e, f_f279ab6c2104, f_dbb48ae0dbc6, f_6ddcb733356b, f_d2bcde638be7, f_4d21df67c534, f_cbfd33875654, f_6dead0969926, f_6fa5bc1df4af].all Fault.ok = true := by decide +kernel
+theorem ok3 : [f_94ae00e07307, f_820fa0c72bd1, f_3da9a36c7d95, f_810f23aa706a, f_206e49ff8a97, f_1c199b36bf08, f_9a3fb3f42d73, f_2f6903e70c55, f_5da0f8a7e5e4, f_5986508b8cf0].all Fault.ok = true := by decide +kernel
 theorem ok4 : [f_5834c06ad406, f_a385c4ccf7b1, f_6224e2c738e1, f_471bf5d98180, f_b9de63188d8c, f_cc02a9a645a7, f_54494a3a1a08, f_b53e509808f3, f_e15070a0478e, f_f0c90ed91d16].all Fault.ok = true := by decide +kernel
 theorem ok5 : [f_6e0a3ac2806a, f_d0a6426249c6, f_bb3c8fda1ac3, f_296dd21c3297, f_21f3472312df, f_f1262a104760, f_699081e6cd4e, f_6b3f191960c1, f_bbddcfa9ce7e, f_b55fc6685d75].all Fault.ok = true := by decide +kernel
 
-noncomputable def all : List Fault := [f_da92eedfb8ba, f_d37093a6c8f4, f_71a436aafeee, f_7db5301d2ed3, f_0440c7a1507e, f_ea3b09bc9fc5, f_6fd1f4456198, f_e3e37e982325, f_e1f55552a60f, f_be488c3b7857, f_89cf33fa0d80, f_03b5f357e640, f_75212bbd7c04, f_ff49deada437, f_371a7debfd66, f_1c1968c70f0d, f_ae0245055aea, f_4105ee887a0d, f_bc29e8c0167c, f_19069703e3ce, f_a1ac26043722, f_f11c6701d46e, f_f279ab6c2104, f_dbb48ae0dbc6, f_6ddcb733356b, f_d2bcde638be7, f_4d21df67c534, f_cbfd33875654, f_6fa5bc1df4af, f_94ae00e07307, f_820fa0c72bd1, f_3da9a36c7d95, f_810f23aa706a, f_206e49ff8a97, f_1c199b36bf08, f_9a3fb3f42d73, f_2f6903e70c55, f_374529f9cf57, f_5da0f8a7e5e4, f_5986508b8cf0, f_5834c06ad406, f_a385c4ccf7b1, f_6224e2c738e1, f_471bf5d98180, f_b9de63188d8c, f_cc02a9a645a7, f_54494a3a1a08, f_b53e509808f3, f_e15070a0478e, f_f0c90ed91d16, f_6e0a3ac2806a, f_d0a6426249c6, f_bb3c8fda1ac3, f_296dd21c3297, f_21f3472312df, f_f1262a104760, f_699081e6cd4e, f_6b3f191960c1, f_bbddcfa9ce7e, f_b55fc6685d75]
+noncomputable def all : List Fault := [f_da92eedfb8ba, f_d37093a6c8f4, f_71a436aafeee, f_7db5301d2ed3, f_0440c7a1507e, f_ea3b09bc9fc5, f_6fd1f4456198, f_e3e37e982325, f_e1f55552a60f, f_be488c3b7857, f_89cf33fa0d80, f_03b5f357e640, f_75212bbd7c04, f_ff49deada437, f_371a7debfd66, f_1c1968c70f0d, f_ae0245055aea, f_4105ee887a0d, f_bc29e8c0167c, f_19069703e3ce, f_a1ac26043722, f_f11c6701d46e, f_f279ab6c2104, f_dbb48ae0dbc6, f_6ddcb733356b, f_d2bcde638be7, f_4d21df67c534, f_cbfd33875654, f_6dead0969926, f_6fa5bc1df4af, f_94ae00e07307, f_820fa0c72bd1, f_3da9a36c7d95, f_810f23aa706a, f_206e49ff8a97, f_1c199b36bf08, f_9a3fb3f42d73, f_2f6903e70c55, f_5da0f8a7e5e4, f_5986508b8cf0, f_5834c06ad406, f_a385c4ccf7b1, f_6224e2c738e1, f_471bf5d98180, f_b9de63188d8c, f_cc02a9a645a7, f_54494a3a1a08, f_b53e509808f3, f_e15070a0478e, f_f0c90ed91d16, f_6e0a3ac2806a, f_d0a6426249c6, f_bb3c8fda1ac3, f_296dd21c3297, f_21f3472312df, f_f1262a104760, f_699081e6cd4e, f_6b3f191960c1, f_bbddcfa9ce7e, f_b55fc6685d75]
 
 end CzLaw.Faults.Circular.F0

@@ -1,80 +1,116 @@
-[
-  {
-    "family": "logic",
-    "kind": "circular",
-    "basis": "reading",
-    "faults": 60
+{
+  "corpus": {
+    "acts_analyzed": 18,
+    "total_in_force_regulations": 8954,
+    "total_in_force_laws": 3280,
+    "treaties_in_force": 4580,
+    "provisions_modeled": 34390,
+    "refs_checked": 22804,
+    "lean_proved_refs": 19309
   },
-  {
-    "family": "logic",
-    "kind": "conflictingDefinition",
-    "basis": "reading",
-    "faults": 2
+  "hierarchy": {
+    "constitutional_court": 3,
+    "constitution": 1,
+    "eu_law": 5,
+    "international_treaty": 6,
+    "total": 15
   },
-  {
-    "family": "numbering",
-    "kind": "designationGap",
-    "basis": "proved",
-    "faults": 82
-  },
-  {
-    "family": "numbering",
-    "kind": "duplicateDesignation",
-    "basis": "proved",
-    "faults": 208
-  },
-  {
-    "family": "outdated",
-    "kind": "expired",
-    "basis": "mechanical",
-    "faults": 4
-  },
-  {
-    "family": "outdated",
-    "kind": "staleName",
-    "basis": "mechanical",
-    "faults": 20
-  },
-  {
-    "family": "reference",
-    "kind": "danglingRef",
-    "basis": "proved",
-    "faults": 256
-  },
-  {
-    "family": "reference",
-    "kind": "refToInactive",
-    "basis": "mechanical",
-    "faults": 457
-  },
-  {
-    "family": "reference",
-    "kind": "wrongReference",
-    "basis": "mechanical",
-    "faults": 4
-  },
-  {
-    "family": "reference",
-    "kind": "wrongReference",
-    "basis": "proved",
-    "faults": 2
-  },
-  {
-    "family": "wording",
-    "kind": "extraWord",
-    "basis": "mechanical",
-    "faults": 23
-  },
-  {
-    "family": "wording",
-    "kind": "punctuation",
-    "basis": "mechanical",
-    "faults": 311
-  },
-  {
-    "family": "wording",
-    "kind": "punctuation",
-    "basis": "proved",
-    "faults": 551
-  }
-]
+  "rows": [
+    {
+      "family": "logic",
+      "kind": "circular",
+      "basis": "reading",
+      "faults": 60
+    },
+    {
+      "family": "logic",
+      "kind": "conflictingDefinition",
+      "basis": "reading",
+      "faults": 2
+    },
+    {
+      "family": "logic",
+      "kind": "contradiction",
+      "basis": "reading",
+      "faults": 6
+    },
+    {
+      "family": "logic",
+      "kind": "gap",
+      "basis": "reading",
+      "faults": 5
+    },
+    {
+      "family": "numbering",
+      "kind": "designationGap",
+      "basis": "proved",
+      "faults": 82
+    },
+    {
+      "family": "numbering",
+      "kind": "duplicateDesignation",
+      "basis": "proved",
+      "faults": 208
+    },
+    {
+      "family": "outdated",
+      "kind": "expired",
+      "basis": "mechanical",
+      "faults": 4
+    },
+    {
+      "family": "outdated",
+      "kind": "heldUnconstitutional",
+      "basis": "mechanical",
+      "faults": 3
+    },
+    {
+      "family": "outdated",
+      "kind": "staleName",
+      "basis": "mechanical",
+      "faults": 20
+    },
+    {
+      "family": "reference",
+      "kind": "danglingRef",
+      "basis": "proved",
+      "faults": 256
+    },
+    {
+      "family": "reference",
+      "kind": "refToInactive",
+      "basis": "mechanical",
+      "faults": 457
+    },
+    {
+      "family": "reference",
+      "kind": "wrongReference",
+      "basis": "mechanical",
+      "faults": 4
+    },
+    {
+      "family": "reference",
+      "kind": "wrongReference",
+      "basis": "proved",
+      "faults": 2
+    },
+    {
+      "family": "wording",
+      "kind": "extraWord",
+      "basis": "mechanical",
+      "faults": 23
+    },
+    {
+      "family": "wording",
+      "kind": "punctuation",
+      "basis": "mechanical",
+      "faults": 311
+    },
+    {
+      "family": "wording",
+      "kind": "punctuation",
+      "basis": "proved",
+      "faults": 551
+    }
+  ]
+}

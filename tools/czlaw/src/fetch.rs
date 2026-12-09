@@ -126,11 +126,13 @@ pub fn run_fetch(opts: &FetchOptions) -> Result<()> {
     let manifest_path = opts.root.join("build").join("manifest.json");
     fs::write(&manifest_path, serde_json::to_string_pretty(&manifest)?)?;
     eprintln!(
-        "[czlaw fetch] Manifest written: {} total acts, {} in-force PRAVPRED ({} core laws), {} repealed acts -> {}",
+        "[czlaw fetch] Manifest written: {} total acts, {} in-force PRAVPRED ({} core laws), {} treaties in force, {} repealed acts ({} repealed treaties) -> {}",
         manifest.total_acts,
         manifest.in_force_pravpred_count,
         manifest.in_force_laws_count,
+        manifest.treaties_in_force,
         manifest.repealed_map.len(),
+        manifest.repealed_treaties.len(),
         manifest_path.display()
     );
 
@@ -206,10 +208,10 @@ pub fn run_fetch(opts: &FetchOptions) -> Result<()> {
 
 /// Build `Manifest` from `002PravniAkt.json.gz` and `006PravniAktMetadata.json.gz`.
 pub fn build_manifest_from_gz(p002: &Path, p006: &Path, today: &str) -> Result<Manifest> {
-    let raw002: OpenDataWrapper<Raw002Act> = read_json_gz(p002)
-        .with_context(|| format!("reading {}", p002.display()))?;
-    let raw006: OpenDataWrapper<Raw006Meta> = read_json_gz(p006)
-        .with_context(|| format!("reading {}", p006.display()))?;
+    let raw002: OpenDataWrapper<Raw002Act> =
+        read_json_gz(p002).with_context(|| format!("reading {}", p002.display()))?;
+    let raw006: OpenDataWrapper<Raw006Meta> =
+        read_json_gz(p006).with_context(|| format!("reading {}", p006.display()))?;
 
     let total_acts = raw002.polozky.len();
 
@@ -237,7 +239,9 @@ pub fn build_manifest_from_gz(p002: &Path, p006: &Path, today: &str) -> Result<M
 
     let mut in_force_acts: Vec<ActMeta> = Vec::new();
     let mut repealed_map: BTreeMap<String, RepealedAct> = BTreeMap::new();
+    let mut repealed_treaties: HashMap<String, RepealedAct> = HashMap::new();
     let mut in_force_laws_count = 0usize;
+    let mut treaties_in_force = 0usize;
 
     for (iri, meta) in latest_meta {
         let act002 = act_by_iri.get(&iri);
@@ -245,10 +249,7 @@ pub fn build_manifest_from_gz(p002: &Path, p006: &Path, today: &str) -> Result<M
             .map(|a| a.sbirka.clone())
             .or_else(|| extract_collection_from_iri(&iri))
             .unwrap_or_else(|| "sb".to_string());
-        let year = meta
-            .rok
-            .or_else(|| act002.map(|a| a.rok))
-            .unwrap_or(0);
+        let year = meta.rok.or_else(|| act002.map(|a| a.rok)).unwrap_or(0);
         let number = meta
             .cislo
             .clone()
@@ -261,7 +262,13 @@ pub fn build_manifest_from_gz(p002: &Path, p006: &Path, today: &str) -> Result<M
             .akt_citace
             .clone()
             .or_else(|| act002.map(|a| a.citace.clone()))
-            .unwrap_or_else(|| format!("{number}/{year} Sb."));
+            .unwrap_or_else(|| {
+                if collection == "sm" {
+                    format!("{number}/{year} Sb. m. s.")
+                } else {
+                    format!("{number}/{year} Sb.")
+                }
+            });
         let title = meta
             .nazev
             .clone()
@@ -270,6 +277,7 @@ pub fn build_manifest_from_gz(p002: &Path, p006: &Path, today: &str) -> Result<M
 
         let typ = meta.typ.clone().unwrap_or_default();
         let podtyp = meta.podtyp.clone().unwrap_or_default();
+        let is_treaty = collection == "sm" || typ == "MEZINAKT";
 
         let is_repealed = is_past_date(meta.zruseni.as_deref(), today)
             || is_past_date(meta.ucinnost_do.as_deref(), today)
@@ -277,18 +285,19 @@ pub fn build_manifest_from_gz(p002: &Path, p006: &Path, today: &str) -> Result<M
 
         if is_repealed {
             let key = format!("{collection}/{year}/{number}");
-            repealed_map.insert(
-                key,
-                RepealedAct {
-                    collection: collection.clone(),
-                    year,
-                    number: number.clone(),
-                    citation: citation.clone(),
-                    title: title.clone(),
-                    effective_to: meta.ucinnost_do.clone(),
-                    repealed_on: meta.zruseni.clone(),
-                },
-            );
+            let rep = RepealedAct {
+                collection: collection.clone(),
+                year,
+                number: number.clone(),
+                citation: citation.clone(),
+                title: title.clone(),
+                effective_to: meta.ucinnost_do.clone(),
+                repealed_on: meta.zruseni.clone(),
+            };
+            if is_treaty {
+                repealed_treaties.insert(key.clone(), rep.clone());
+            }
+            repealed_map.insert(key, rep);
             continue;
         }
 
@@ -297,6 +306,10 @@ pub fn build_manifest_from_gz(p002: &Path, p006: &Path, today: &str) -> Result<M
             .as_deref()
             .map(|d| d <= today)
             .unwrap_or(true);
+
+        if is_treaty && started {
+            treaties_in_force += 1;
+        }
 
         if collection == "sb" && typ == "PRAVPRED" && started {
             if matches!(podtyp.as_str(), "ZAKON" | "ZAKONUST" | "OPATRSEN") {
@@ -327,8 +340,10 @@ pub fn build_manifest_from_gz(p002: &Path, p006: &Path, today: &str) -> Result<M
         total_acts,
         in_force_pravpred_count,
         in_force_laws_count,
+        treaties_in_force,
         in_force_acts,
         repealed_map,
+        repealed_treaties,
     })
 }
 
@@ -368,7 +383,11 @@ fn resolve_targets(
 
     if let Some(acts_str) = explicit_acts {
         let mut out = Vec::new();
-        for tok in acts_str.split(',').map(|s| s.trim()).filter(|s| !s.is_empty()) {
+        for tok in acts_str
+            .split(',')
+            .map(|s| s.trim())
+            .filter(|s| !s.is_empty())
+        {
             let (num, year) = parse_act_spec(tok)?;
             let key = format!("sb/{year}/{num}");
             if let Some(&meta) = by_key.get(&key) {
@@ -470,7 +489,8 @@ fn fetch_one_act(
     let meta_url = format!("{api_base}/dokumenty-sbirky/{enc_base}");
     let meta_cache = act_dir.join("meta.json");
 
-    let doc_meta_str = fetch_text_cached(client, &meta_url, &meta_cache, refresh, api_key, delay_ms)?;
+    let doc_meta_str =
+        fetch_text_cached(client, &meta_url, &meta_cache, refresh, api_key, delay_ms)?;
     let doc_meta: SbrDocMeta = serde_json::from_str(&doc_meta_str)
         .with_context(|| format!("parsing sbr-cache meta for {}", meta.citation))?;
 
@@ -491,9 +511,8 @@ fn fetch_one_act(
         let page_cache = act_dir.join(format!("page_{page_idx}.json"));
         let page_str =
             fetch_text_cached(client, &page_url, &page_cache, refresh, api_key, delay_ms)?;
-        let page: SbrFragmentPage = serde_json::from_str(&page_str).with_context(|| {
-            format!("parsing fragment page {page_idx} for {}", meta.citation)
-        })?;
+        let page: SbrFragmentPage = serde_json::from_str(&page_str)
+            .with_context(|| format!("parsing fragment page {page_idx} for {}", meta.citation))?;
         if page.pocet_stranek > 0 {
             total_pages = page.pocet_stranek;
         }
@@ -504,10 +523,7 @@ fn fetch_one_act(
     let title = if !meta.title.is_empty() {
         meta.title.clone()
     } else {
-        doc_meta
-            .nazev
-            .or(doc_meta.uplna_citace)
-            .unwrap_or_default()
+        doc_meta.nazev.or(doc_meta.uplna_citace).unwrap_or_default()
     };
 
     let version_date = version_stale

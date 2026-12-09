@@ -1,5 +1,6 @@
 import CzLaw.Faults.Circular.F0
 import CzLaw.Faults.ConflictingDefinition.F0
+import CzLaw.Faults.Contradiction.F0
 import CzLaw.Faults.DanglingRef.F0
 import CzLaw.Faults.DanglingRef.F1
 import CzLaw.Faults.DanglingRef.F2
@@ -9,6 +10,8 @@ import CzLaw.Faults.DuplicateDesignation.F1
 import CzLaw.Faults.DuplicateDesignation.F2
 import CzLaw.Faults.Expired.F0
 import CzLaw.Faults.ExtraWord.F0
+import CzLaw.Faults.Gap.F0
+import CzLaw.Faults.HeldUnconstitutional.F0
 import CzLaw.Faults.Punctuation.F0
 import CzLaw.Faults.Punctuation.F1
 import CzLaw.Faults.Punctuation.F2

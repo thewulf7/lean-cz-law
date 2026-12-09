@@ -12,7 +12,7 @@ pub struct SbrFragmentPage {
     pub pocet_stranek: usize,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize)]
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct SbrFragment {
     #[serde(default)]
     pub id: i64,
@@ -34,6 +34,12 @@ pub struct SbrFragment {
     pub je_ucinny: bool,
     #[serde(rename = "odkazyZFragmentu", default)]
     pub odkazy_z_fragmentu: Vec<SbrOdkaz>,
+    #[serde(rename = "maNalezyUS", default)]
+    pub ma_nalezy_us: bool,
+    #[serde(rename = "maDerogace", default)]
+    pub ma_derogace: bool,
+    #[serde(rename = "maKonsolidacniKonflikty", default)]
+    pub ma_konsolidacni_konflikty: bool,
 }
 
 fn default_true() -> bool {
@@ -73,9 +79,8 @@ pub fn strip_xhtml(xhtml: &str) -> String {
 /// Extract a map of `data-odkaz-id -> anchor_text` from fragment XHTML.
 pub fn extract_link_texts(xhtml: &str) -> HashMap<i64, String> {
     static LINK_RE: OnceLock<Regex> = OnceLock::new();
-    let re = LINK_RE.get_or_init(|| {
-        Regex::new(r#"<a\b[^>]*data-odkaz-id="(\d+)"[^>]*>(.*?)</a>"#).unwrap()
-    });
+    let re = LINK_RE
+        .get_or_init(|| Regex::new(r#"<a\b[^>]*data-odkaz-id="(\d+)"[^>]*>(.*?)</a>"#).unwrap());
     let mut out = HashMap::new();
     for cap in re.captures_iter(xhtml) {
         if let Ok(id) = cap[1].parse::<i64>() {
@@ -242,9 +247,8 @@ pub fn extract_defined_terms(
     anchor: &str,
 ) -> Vec<DefinedTerm> {
     static DEF_RE: OnceLock<Regex> = OnceLock::new();
-    let re = DEF_RE.get_or_init(|| {
-        Regex::new(r#"\(dále jen\s*[„"‚]([^“"‘)]{2,80})[“"‘]\)"#).unwrap()
-    });
+    let re =
+        DEF_RE.get_or_init(|| Regex::new(r#"\(dále jen\s*[„"‚]([^“"‘)]{2,80})[“"‘]\)"#).unwrap());
     let lower = text.to_lowercase();
     let scoped = lower.contains("pro účely této části")
         || lower.contains("pro účely této hlavy")
@@ -307,7 +311,10 @@ pub fn extract_regex_refs(
         let full = cap.get(0).unwrap();
         let words = full.as_str().trim().to_string();
         covered_ranges.push((full.start(), full.end()));
-        if structured_words.iter().any(|w| w.contains(&words) || words.contains(w.as_str())) {
+        if structured_words
+            .iter()
+            .any(|w| w.contains(&words) || words.contains(w.as_str()))
+        {
             continue;
         }
         let target_number = cap[4].to_string();
@@ -481,10 +488,31 @@ pub fn parse_act_fragments(
 
         let mut refs = Vec::new();
         let mut structured_words = Vec::new();
+        let mut eu_refs = Vec::new();
         for odkaz in &frag.odkazy_z_fragmentu {
             let Some(cil_url) = odkaz.cil.as_ref().and_then(|c| c.stale_url.as_deref()) else {
                 continue;
             };
+            let url_low = cil_url.to_lowercase();
+            if odkaz.kod_typu_vazby_odkazu == "PREDPEU"
+                || url_low.contains("eur-lex")
+                || url_low.contains("celex")
+                || url_low.starts_with("/eu/")
+                || url_low.contains("/eu/")
+            {
+                let words = link_texts
+                    .get(&odkaz.odkaz_base_id)
+                    .cloned()
+                    .unwrap_or_default();
+                let entry = if words.is_empty() {
+                    cil_url.to_string()
+                } else {
+                    format!("{words} ({cil_url})")
+                };
+                if !eu_refs.contains(&entry) {
+                    eu_refs.push(entry);
+                }
+            }
             let Some(parsed) = parse_stale_url(cil_url) else {
                 continue;
             };
@@ -540,8 +568,7 @@ pub fn parse_act_fragments(
             format!("§ {num}")
         };
 
-        let is_section_header =
-            (kind == "Paragraf" || kind == "Clanek") && subpath.is_empty();
+        let is_section_header = (kind == "Paragraf" || kind == "Clanek") && subpath.is_empty();
 
         if is_section_header {
             // Note: keep duplicates as separate Section entries so `duplicateDesignation` can detect them!
@@ -559,6 +586,10 @@ pub fn parse_act_fragments(
                 text: plain,
                 subdivisions: Vec::new(),
                 refs,
+                has_us_ruling: frag.ma_nalezy_us,
+                has_derogation: frag.ma_derogace,
+                has_consolidation_conflict: frag.ma_konsolidacni_konflikty,
+                eu_refs,
             });
             sec_index_by_key.insert((unit_key, in_annex), idx);
             continue;
@@ -590,6 +621,10 @@ pub fn parse_act_fragments(
                 text: String::new(),
                 subdivisions: Vec::new(),
                 refs: Vec::new(),
+                has_us_ruling: false,
+                has_derogation: false,
+                has_consolidation_conflict: false,
+                eu_refs: Vec::new(),
             });
             sec_index_by_key.insert((unit_key.clone(), in_annex), idx);
             idx
@@ -605,14 +640,17 @@ pub fn parse_act_fragments(
                 sec.text.push_str(&plain);
             }
             sec.refs.extend(refs);
+            sec.has_us_ruling |= frag.ma_nalezy_us;
+            sec.has_derogation |= frag.ma_derogace;
+            sec.has_consolidation_conflict |= frag.ma_konsolidacni_konflikty;
+            for er in eu_refs {
+                if !sec.eu_refs.contains(&er) {
+                    sec.eu_refs.push(er);
+                }
+            }
         } else {
-            let sub_desig = extract_leading_var(xhtml).unwrap_or_else(|| {
-                subpath
-                    .rsplit('/')
-                    .next()
-                    .unwrap_or(&subpath)
-                    .to_string()
-            });
+            let sub_desig = extract_leading_var(xhtml)
+                .unwrap_or_else(|| subpath.rsplit('/').next().unwrap_or(&subpath).to_string());
             sections[sec_idx].subdivisions.push(Subdivision {
                 path: subpath,
                 kind: kind.to_string(),
@@ -623,6 +661,10 @@ pub fn parse_act_fragments(
                 citation: frag_citation,
                 text: plain,
                 refs,
+                has_us_ruling: frag.ma_nalezy_us,
+                has_derogation: frag.ma_derogace,
+                has_consolidation_conflict: frag.ma_konsolidacni_konflikty,
+                eu_refs,
             });
         }
     }

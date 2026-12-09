@@ -10245,17 +10245,17 @@
     "words": "441/1990 Sb.",
     "target_citation": "441/1990 Sb.",
     "target_id": "/cz/sb/1990/441",
-    "explanation": "Active provision § 396 odst. 2 zákona č. 262/2006 Sb. references repealed act 441/1990 Sb. (repealed/ended 2009-04-24)",
+    "explanation": "Účinné ustanovení § 396 odst. 2 zákona č. 262/2006 Sb. odkazuje na zrušenou nebo neúčinnou mezinárodní smlouvu 441/1990 Sb. (ukončena 2009-04-24).",
     "severity": "high",
     "source": "262/2006 Sb.",
-    "where": "s396/2",
-    "cause": "repealed-target-act",
-    "shape": "cross-act",
+    "where": "international_treaty",
+    "cause": "repealed-international-treaty",
+    "shape": "international-treaty",
     "in_force": true,
     "lean_decl": "CzLaw.Faults.RefToInactive.F1.f_8b9444fb9410",
     "lean_file": "CzLaw/Faults/RefToInactive/F1.lean",
     "screen_note": "",
-    "featured": false
+    "featured": true
   },
   {
     "id": "f_ebba6da35617",

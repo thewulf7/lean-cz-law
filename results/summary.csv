@@ -1,9 +1,12 @@
 family,kind,basis,faults
 logic,circular,reading,60
 logic,conflictingDefinition,reading,2
+logic,contradiction,reading,6
+logic,gap,reading,5
 numbering,designationGap,proved,82
 numbering,duplicateDesignation,proved,208
 outdated,expired,mechanical,4
+outdated,heldUnconstitutional,mechanical,3
 outdated,staleName,mechanical,20
 reference,danglingRef,proved,256
 reference,refToInactive,mechanical,457

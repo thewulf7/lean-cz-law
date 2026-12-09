@@ -7,7 +7,7 @@ use czlaw::parse::{
     SbrOdkaz, SbrOdkazCil,
 };
 use rusqlite::Connection;
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, HashMap};
 use std::fs;
 use tempfile::tempdir;
 
@@ -31,8 +31,10 @@ fn empty_manifest_with_repealed() -> Manifest {
         total_acts: 46136,
         in_force_pravpred_count: 8954,
         in_force_laws_count: 3280,
+        treaties_in_force: 2409,
         in_force_acts: vec![],
         repealed_map,
+        repealed_treaties: HashMap::new(),
     }
 }
 
@@ -85,6 +87,7 @@ fn test_listina_prilohy_parsing() {
             zkracena_citace: Some("Čl. 1 usnesení č. 2/1993 Sb.".to_string()),
             je_ucinny: true,
             odkazy_z_fragmentu: vec![],
+            ..Default::default()
         },
         SbrFragment {
             id: 2,
@@ -99,6 +102,7 @@ fn test_listina_prilohy_parsing() {
             zkracena_citace: Some("Čl. 1 odst. 1 usnesení č. 2/1993 Sb.".to_string()),
             je_ucinny: true,
             odkazy_z_fragmentu: vec![],
+            ..Default::default()
         },
     ];
 
@@ -143,6 +147,7 @@ fn test_all_five_fault_families() {
             zkracena_citace: Some("§ 1 zákona č. 100/2020 Sb.".to_string()),
             je_ucinny: true,
             odkazy_z_fragmentu: vec![],
+            ..Default::default()
         },
         SbrFragment {
             id: 11,
@@ -191,6 +196,7 @@ fn test_all_five_fault_families() {
                     }),
                 },
             ],
+            ..Default::default()
         },
         // Duplicate (1) + gap to (3) inside § 1 -> numbering: duplicateDesignation + designationGap
         SbrFragment {
@@ -208,6 +214,7 @@ fn test_all_five_fault_families() {
             zkracena_citace: Some("§ 1 odst. 1 zákona č. 100/2020 Sb.".to_string()),
             je_ucinny: true,
             odkazy_z_fragmentu: vec![],
+            ..Default::default()
         },
         SbrFragment {
             id: 13,
@@ -224,6 +231,7 @@ fn test_all_five_fault_families() {
             zkracena_citace: Some("§ 1 odst. 3 zákona č. 100/2020 Sb.".to_string()),
             je_ucinny: true,
             odkazy_z_fragmentu: vec![],
+            ..Default::default()
         },
         // § 2 repealed
         SbrFragment {
@@ -237,6 +245,7 @@ fn test_all_five_fault_families() {
             zkracena_citace: Some("§ 2 zákona č. 100/2020 Sb.".to_string()),
             je_ucinny: false,
             odkazy_z_fragmentu: vec![],
+            ..Default::default()
         },
         // § 4 (creates section gap § 3!) with logic faults: circular definition, conflicting definition, impossibleRule, invertedRule, contradiction
         SbrFragment {
@@ -250,6 +259,7 @@ fn test_all_five_fault_families() {
             zkracena_citace: Some("§ 4 zákona č. 100/2020 Sb.".to_string()),
             je_ucinny: true,
             odkazy_z_fragmentu: vec![],
+            ..Default::default()
         },
         SbrFragment {
             id: 41,
@@ -265,6 +275,7 @@ fn test_all_five_fault_families() {
             zkracena_citace: Some("§ 4 odst. 1 zákona č. 100/2020 Sb.".to_string()),
             je_ucinny: true,
             odkazy_z_fragmentu: vec![],
+            ..Default::default()
         },
         SbrFragment {
             id: 42,
@@ -280,6 +291,7 @@ fn test_all_five_fault_families() {
             zkracena_citace: Some("§ 4 odst. 2 zákona č. 100/2020 Sb.".to_string()),
             je_ucinny: true,
             odkazy_z_fragmentu: vec![],
+            ..Default::default()
         },
     ];
 
@@ -304,30 +316,63 @@ fn test_all_five_fault_families() {
 
     let kinds: Vec<&str> = faults.iter().map(|f| f.kind.as_str()).collect();
     // Reference family
-    assert!(kinds.contains(&"danglingRef"), "missing danglingRef in {kinds:?}");
-    assert!(kinds.contains(&"refToInactive"), "missing refToInactive in {kinds:?}");
-    assert!(kinds.contains(&"wrongReference"), "missing wrongReference in {kinds:?}");
+    assert!(
+        kinds.contains(&"danglingRef"),
+        "missing danglingRef in {kinds:?}"
+    );
+    assert!(
+        kinds.contains(&"refToInactive"),
+        "missing refToInactive in {kinds:?}"
+    );
+    assert!(
+        kinds.contains(&"wrongReference"),
+        "missing wrongReference in {kinds:?}"
+    );
     // Numbering family
     assert!(
         kinds.contains(&"duplicateDesignation"),
         "missing duplicateDesignation in {kinds:?}"
     );
-    assert!(kinds.contains(&"designationGap"), "missing designationGap in {kinds:?}");
+    assert!(
+        kinds.contains(&"designationGap"),
+        "missing designationGap in {kinds:?}"
+    );
     // Wording family
-    assert!(kinds.contains(&"punctuation"), "missing punctuation in {kinds:?}");
-    assert!(kinds.contains(&"extraWord"), "missing extraWord in {kinds:?}");
-    assert!(kinds.contains(&"figureSlip"), "missing figureSlip in {kinds:?}");
+    assert!(
+        kinds.contains(&"punctuation"),
+        "missing punctuation in {kinds:?}"
+    );
+    assert!(
+        kinds.contains(&"extraWord"),
+        "missing extraWord in {kinds:?}"
+    );
+    assert!(
+        kinds.contains(&"figureSlip"),
+        "missing figureSlip in {kinds:?}"
+    );
     // Logic family
     assert!(
         kinds.contains(&"conflictingDefinition"),
         "missing conflictingDefinition in {kinds:?}"
     );
-    assert!(kinds.contains(&"impossibleRule"), "missing impossibleRule in {kinds:?}");
-    assert!(kinds.contains(&"invertedRule"), "missing invertedRule in {kinds:?}");
-    assert!(kinds.contains(&"contradiction"), "missing contradiction in {kinds:?}");
+    assert!(
+        kinds.contains(&"impossibleRule"),
+        "missing impossibleRule in {kinds:?}"
+    );
+    assert!(
+        kinds.contains(&"invertedRule"),
+        "missing invertedRule in {kinds:?}"
+    );
+    assert!(
+        kinds.contains(&"contradiction"),
+        "missing contradiction in {kinds:?}"
+    );
     // Outdated family
     assert!(kinds.contains(&"expired"), "missing expired in {kinds:?}");
-    assert!(kinds.contains(&"staleName"), "missing staleName in {kinds:?}");
+    assert!(
+        kinds.contains(&"staleName"),
+        "missing staleName in {kinds:?}"
+    );
 
     // Verify all 5 families present and e-sbirka.cz URLs populated
     for fam in ["reference", "numbering", "wording", "logic", "outdated"] {
@@ -358,7 +403,9 @@ fn test_all_five_fault_families() {
     assert!(f0.contains("theorem ok0 :"));
     assert!(f0.contains("by decide +kernel"));
     assert!(f0.contains("noncomputable def all : List Fault"));
-    assert!(faults.iter().all(|f| !f.lean_decl.is_empty() && !f.lean_file.is_empty()));
+    assert!(faults
+        .iter()
+        .all(|f| !f.lean_decl.is_empty() && !f.lean_file.is_empty()));
 
     // Exercise export
     export_all(dir.path(), &faults).unwrap();
@@ -431,6 +478,7 @@ fn test_circular_definitions_and_manifest_gz() {
             zkracena_citace: Some("§ 1 zákona č. 50/2022 Sb.".to_string()),
             je_ucinny: true,
             odkazy_z_fragmentu: vec![],
+            ..Default::default()
         },
         SbrFragment {
             id: 2,
@@ -446,6 +494,7 @@ fn test_circular_definitions_and_manifest_gz() {
             zkracena_citace: Some("§ 2 zákona č. 50/2022 Sb.".to_string()),
             je_ucinny: true,
             odkazy_z_fragmentu: vec![],
+            ..Default::default()
         },
     ];
     let act = parse_act_fragments(
@@ -496,4 +545,324 @@ fn test_circular_definitions_and_manifest_gz() {
     assert_eq!(manifest.in_force_pravpred_count, 1);
     assert_eq!(manifest.in_force_laws_count, 1);
     assert!(manifest.repealed_map.contains_key("sb/1964/40"));
+}
+
+#[test]
+fn test_hierarchy_detectors_and_summary_export() {
+    use czlaw::fetch::build_manifest_from_gz;
+    use flate2::write::GzEncoder;
+    use flate2::Compression;
+    use std::io::Write;
+
+    // 1. Verify treaty tracking in build_manifest_from_gz
+    let dir = tempdir().unwrap();
+    let p002 = dir.path().join("002PravniAkt.json.gz");
+    let p006 = dir.path().join("006PravniAktMetadata.json.gz");
+    let j002 = r#"{"položky":[
+        {"akt-iri":"esel-esb:eli/cz/sb/2021/300","akt-číslo-předpisu":"300","akt-rok-předpisu":2021,"akt-sbírka-kód":"sb","akt-citace":"300/2021 Sb.","akt-název-vyhlášený":"Testovací sankční zákon"},
+        {"akt-iri":"esel-esb:eli/cz/sm/2005/10","akt-číslo-předpisu":"10","akt-rok-předpisu":2005,"akt-sbírka-kód":"sm","akt-citace":"10/2005 Sb. m. s.","akt-název-vyhlášený":"Platná mezinárodní smlouva"},
+        {"akt-iri":"esel-esb:eli/cz/sm/1995/15","akt-číslo-předpisu":"15","akt-rok-předpisu":1995,"akt-sbírka-kód":"sm","akt-citace":"15/1995 Sb. m. s.","akt-název-vyhlášený":"Zrušená mezinárodní smlouva"}
+    ]}"#;
+    let j006 = r#"{"položky":[
+        {"akt-iri":"esel-esb:eli/cz/sb/2021/300","akt-citace":"300/2021 Sb.","metadata-id":1,"metadata-cislo-predpisu":"300","metadata-rok-předpisu":2021,"metadata-název":"Testovací sankční zákon","metadata-datum-účinnosti-od":"2021-01-01","metadata-datum-účinnosti-do":null,"metadata-datum-zrušení":null,"cis-esb-typ-právní-akt-položka":"PRAVPRED","cis-esb-podtyp-právní-akt-položka":"ZAKON"},
+        {"akt-iri":"esel-esb:eli/cz/sm/2005/10","akt-citace":"10/2005 Sb. m. s.","metadata-id":2,"metadata-cislo-predpisu":"10","metadata-rok-předpisu":2005,"metadata-název":"Platná mezinárodní smlouva","metadata-datum-účinnosti-od":"2005-05-01","metadata-datum-účinnosti-do":null,"metadata-datum-zrušení":null,"cis-esb-typ-právní-akt-položka":"MEZINAKT","cis-esb-podtyp-právní-akt-položka":"MEZSML"},
+        {"akt-iri":"esel-esb:eli/cz/sm/1995/15","akt-citace":"15/1995 Sb. m. s.","metadata-id":3,"metadata-cislo-predpisu":"15","metadata-rok-předpisu":1995,"metadata-název":"Zrušená mezinárodní smlouva","metadata-datum-účinnosti-od":"1995-01-01","metadata-datum-účinnosti-do":"2015-12-31","metadata-datum-zrušení":"2016-01-01","cis-esb-typ-právní-akt-položka":"MEZINAKT","cis-esb-podtyp-právní-akt-položka":"MEZSML"}
+    ]}"#;
+    for (path, payload) in [(&p002, j002), (&p006, j006)] {
+        let f = fs::File::create(path).unwrap();
+        let mut enc = GzEncoder::new(f, Compression::default());
+        enc.write_all(payload.as_bytes()).unwrap();
+        enc.finish().unwrap();
+    }
+    let manifest = build_manifest_from_gz(&p002, &p006, "2026-12-09").unwrap();
+    assert_eq!(manifest.treaties_in_force, 1);
+    assert!(manifest.repealed_treaties.contains_key("sm/1995/15"));
+
+    // 2. Build a synthetic act exercising all hierarchy detectors + valid internal ref
+    let frags = vec![
+        // § 1: Constitutional Court flags (maNalezyUS + maDerogace)
+        SbrFragment {
+            id: 100,
+            eli: "/eli/cz/sb/2021/300/2026-01-01/dokument/norma/par_1".to_string(),
+            stale_url: "/sb/2021/300/2026-01-01#par_1".to_string(),
+            kod_typu_fragmentu: "Paragraf".to_string(),
+            hloubka: 2,
+            xhtml: Some("<var>§ 1</var> Ustanovení dotčené nálezem Pl. ÚS 12/20.".to_string()),
+            zkracena_citace: Some("§ 1 zákona č. 300/2021 Sb.".to_string()),
+            je_ucinny: true,
+            ma_nalezy_us: true,
+            ma_derogace: true,
+            ..Default::default()
+        },
+        // § 2: Superseded EU directives (text + PREDPEU link) + valid ref to § 1
+        SbrFragment {
+            id: 101,
+            eli: "/eli/cz/sb/2021/300/2026-01-01/dokument/norma/par_2".to_string(),
+            stale_url: "/sb/2021/300/2026-01-01#par_2".to_string(),
+            kod_typu_fragmentu: "Paragraf".to_string(),
+            hloubka: 2,
+            xhtml: Some(
+                r##"<var>§ 2</var> Zpracování údajů se řídí směrnicí 95/46/ES, <a data-odkaz-id="77" href="#">směrnicí 2004/18/ES</a> a <a data-odkaz-id="78" href="#">§ 1</a>."##
+                    .to_string(),
+            ),
+            zkracena_citace: Some("§ 2 zákona č. 300/2021 Sb.".to_string()),
+            je_ucinny: true,
+            odkazy_z_fragmentu: vec![
+                SbrOdkaz {
+                    odkaz_id: 77,
+                    odkaz_base_id: 77,
+                    kod_typu_vazby_odkazu: "PREDPEU".to_string(),
+                    cil: Some(SbrOdkazCil {
+                        stale_url: Some("https://eur-lex.europa.eu/legal-content/CS/TXT/?uri=CELEX:32004L0018".to_string()),
+                    }),
+                },
+                SbrOdkaz {
+                    odkaz_id: 78,
+                    odkaz_base_id: 78,
+                    kod_typu_vazby_odkazu: "INTUSTAN".to_string(),
+                    cil: Some(SbrOdkazCil {
+                        stale_url: Some("/sb/2021/300/2026-01-01#par_1".to_string()),
+                    }),
+                },
+            ],
+            ..Default::default()
+        },
+        // § 3: Repealed international treaty (Sb. m. s.)
+        SbrFragment {
+            id: 102,
+            eli: "/eli/cz/sb/2021/300/2026-01-01/dokument/norma/par_3".to_string(),
+            stale_url: "/sb/2021/300/2026-01-01#par_3".to_string(),
+            kod_typu_fragmentu: "Paragraf".to_string(),
+            hloubka: 2,
+            xhtml: Some("<var>§ 3</var> Postupuje se podle smlouvy č. 15/1995 Sb. m. s.".to_string()),
+            zkracena_citace: Some("§ 3 zákona č. 300/2021 Sb.".to_string()),
+            je_ucinny: true,
+            ..Default::default()
+        },
+        // § 4: All 6 normative hierarchy tensions across subdivisions
+        SbrFragment {
+            id: 103,
+            eli: "/eli/cz/sb/2021/300/2026-01-01/dokument/norma/par_4".to_string(),
+            stale_url: "/sb/2021/300/2026-01-01#par_4".to_string(),
+            kod_typu_fragmentu: "Paragraf".to_string(),
+            hloubka: 2,
+            xhtml: Some("<var>§ 4</var>".to_string()),
+            zkracena_citace: Some("§ 4 zákona č. 300/2021 Sb.".to_string()),
+            je_ucinny: true,
+            ..Default::default()
+        },
+        SbrFragment {
+            id: 104,
+            eli: "/eli/cz/sb/2021/300/2026-01-01/dokument/norma/par_4/odst_1".to_string(),
+            stale_url: "/sb/2021/300/2026-01-01#par_4-odst_1".to_string(),
+            kod_typu_fragmentu: "Odstavec_Dc".to_string(),
+            hloubka: 3,
+            xhtml: Some("<var>(1)</var> Přezkoumání soudem je vyloučeno.".to_string()),
+            zkracena_citace: Some("§ 4 odst. 1 zákona č. 300/2021 Sb.".to_string()),
+            je_ucinny: true,
+            ..Default::default()
+        },
+        SbrFragment {
+            id: 105,
+            eli: "/eli/cz/sb/2021/300/2026-01-01/dokument/norma/par_4/odst_2".to_string(),
+            stale_url: "/sb/2021/300/2026-01-01#par_4-odst_2".to_string(),
+            kod_typu_fragmentu: "Odstavec_Dc".to_string(),
+            hloubka: 3,
+            xhtml: Some("<var>(2)</var> Pokuta se uloží i za jednání před nabytím účinnosti tohoto zákona.".to_string()),
+            zkracena_citace: Some("§ 4 odst. 2 zákona č. 300/2021 Sb.".to_string()),
+            je_ucinny: true,
+            ..Default::default()
+        },
+        SbrFragment {
+            id: 106,
+            eli: "/eli/cz/sb/2021/300/2026-01-01/dokument/norma/par_4/odst_3".to_string(),
+            stale_url: "/sb/2021/300/2026-01-01#par_4-odst_3".to_string(),
+            kod_typu_fragmentu: "Odstavec_Dc".to_string(),
+            hloubka: 3,
+            xhtml: Some("<var>(3)</var> Žadatelem může být pouze státní občan České republiky.".to_string()),
+            zkracena_citace: Some("§ 4 odst. 3 zákona č. 300/2021 Sb.".to_string()),
+            je_ucinny: true,
+            ..Default::default()
+        },
+        SbrFragment {
+            id: 107,
+            eli: "/eli/cz/sb/2021/300/2026-01-01/dokument/norma/par_4/odst_4".to_string(),
+            stale_url: "/sb/2021/300/2026-01-01#par_4-odst_4".to_string(),
+            kod_typu_fragmentu: "Odstavec_Dc".to_string(),
+            hloubka: 3,
+            xhtml: Some("<var>(4)</var> Orgán provádí automatizované zpracování údajů žadatelů.".to_string()),
+            zkracena_citace: Some("§ 4 odst. 4 zákona č. 300/2021 Sb.".to_string()),
+            je_ucinny: true,
+            ..Default::default()
+        },
+        SbrFragment {
+            id: 108,
+            eli: "/eli/cz/sb/2021/300/2026-01-01/dokument/norma/par_4/odst_5".to_string(),
+            stale_url: "/sb/2021/300/2026-01-01#par_4-odst_5".to_string(),
+            kod_typu_fragmentu: "Odstavec_Dc".to_string(),
+            hloubka: 3,
+            xhtml: Some("<var>(5)</var> Inspektor je oprávněn ke vstupu do obydlí kdykoli.".to_string()),
+            zkracena_citace: Some("§ 4 odst. 5 zákona č. 300/2021 Sb.".to_string()),
+            je_ucinny: true,
+            ..Default::default()
+        },
+        SbrFragment {
+            id: 109,
+            eli: "/eli/cz/sb/2021/300/2026-01-01/dokument/norma/par_4/odst_6".to_string(),
+            stale_url: "/sb/2021/300/2026-01-01#par_4-odst_6".to_string(),
+            kod_typu_fragmentu: "Odstavec_Dc".to_string(),
+            hloubka: 3,
+            xhtml: Some("<var>(6)</var> Ministerstvo stanoví vyhláškou další povinnosti a sankce.".to_string()),
+            zkracena_citace: Some("§ 4 odst. 6 zákona č. 300/2021 Sb.".to_string()),
+            je_ucinny: true,
+            ..Default::default()
+        },
+    ];
+
+    let act = parse_act_fragments(
+        "sb",
+        2021,
+        "300",
+        "300/2021 Sb.",
+        "Testovací sankční zákon",
+        "/sb/2021/300/2026-01-01",
+        Some("2026-01-01".to_string()),
+        &frags,
+    );
+    assert!(act.sections[0].has_us_ruling);
+    assert!(act.sections[0].has_derogation);
+    assert_eq!(act.sections[1].eu_refs.len(), 1);
+
+    // 3. Verify Constitution (1/1993) is never flagged by normative tension rules
+    let const_frags = vec![SbrFragment {
+        id: 200,
+        eli: "/eli/cz/sb/1993/1/2026-01-01/dokument/norma/cl_1".to_string(),
+        stale_url: "/sb/1993/1/2026-01-01#cl_1".to_string(),
+        kod_typu_fragmentu: "Clanek".to_string(),
+        hloubka: 2,
+        xhtml: Some(
+            "<var>Čl. 1</var> Prezidentem může být pouze státní občan České republiky.".to_string(),
+        ),
+        zkracena_citace: Some("Čl. 1 Ústavy ČR (1/1993 Sb.)".to_string()),
+        je_ucinny: true,
+        ..Default::default()
+    }];
+    let const_act = parse_act_fragments(
+        "sb",
+        1993,
+        "1",
+        "1/1993 Sb.",
+        "Ústava České republiky",
+        "/sb/1993/1/2026-01-01",
+        Some("2026-01-01".to_string()),
+        &const_frags,
+    );
+
+    let corpus = Corpus {
+        generated_at: "2026-12-09T00:00:00Z".to_string(),
+        corpus_name: "hierarchy-test".to_string(),
+        acts: vec![act, const_act],
+    };
+
+    let mut faults = check_corpus(&corpus, &manifest);
+
+    // Constitutional Court fault
+    assert!(
+        faults.iter().any(|f| f.kind == "heldUnconstitutional"
+            && f.where_field == "constitutional_court"
+            && f.basis == "mechanical"),
+        "expected heldUnconstitutional fault"
+    );
+
+    // Superseded EU Law faults (95/46/ES -> GDPR and 2004/18/ES -> 2014/24/EU)
+    assert!(
+        faults.iter().any(|f| f.kind == "staleName"
+            && f.where_field == "eu_law"
+            && f.target_id.contains("32016R0679")),
+        "expected GDPR superseded EU fault"
+    );
+    assert!(
+        faults.iter().any(|f| f.kind == "staleName"
+            && f.where_field == "eu_law"
+            && f.target_id.contains("32014L0024")),
+        "expected 2004/18/ES -> 2014/24/EU superseded EU fault"
+    );
+
+    // Repealed international treaty fault
+    assert!(
+        faults.iter().any(|f| f.kind == "refToInactive"
+            && f.where_field == "international_treaty"
+            && f.target_citation.contains("15/1995")),
+        "expected repealed international treaty fault"
+    );
+
+    // Normative tensions: all 6 causes present, none on 1/1993 Sb.
+    for cause in [
+        "judicial-review-exclusion",
+        "retroactive-sanction",
+        "citizenship-restriction",
+        "automated-biometric-safeguard-gap",
+        "property-or-home-intrusion",
+        "executive-decree-obligation",
+    ] {
+        let hit = faults.iter().find(|f| f.cause == cause);
+        assert!(hit.is_some(), "missing normative tension cause {cause}");
+        let f = hit.unwrap();
+        assert_eq!(f.basis, "reading");
+        assert!(!f.screen_note.is_empty());
+        assert_ne!(f.source, "1/1993 Sb.");
+    }
+    assert!(
+        !faults.iter().any(|f| f.source == "1/1993 Sb."),
+        "Constitution 1/1993 Sb. should not trigger normative tension rules"
+    );
+
+    // 4. Verify Lean codegen emits `.held` for heldUnconstitutional
+    let _stats = generate_lean_files(dir.path(), &corpus, &mut faults).unwrap();
+    let held_lean =
+        fs::read_to_string(dir.path().join("CzLaw/Faults/HeldUnconstitutional/F0.lean")).unwrap();
+    assert!(
+        held_lean.contains(".held ⟨"),
+        "expected .held evidence in Lean output:\n{held_lean}"
+    );
+
+    // 5. Write build/{corpus,manifest}.json and verify summary.json KPI + hierarchy export
+    let build_dir = dir.path().join("build");
+    fs::create_dir_all(&build_dir).unwrap();
+    fs::write(
+        build_dir.join("corpus.json"),
+        serde_json::to_string_pretty(&corpus).unwrap(),
+    )
+    .unwrap();
+    fs::write(
+        build_dir.join("manifest.json"),
+        serde_json::to_string_pretty(&manifest).unwrap(),
+    )
+    .unwrap();
+
+    export_all(dir.path(), &faults).unwrap();
+    let summary_val: serde_json::Value =
+        serde_json::from_str(&fs::read_to_string(dir.path().join("results/summary.json")).unwrap())
+            .unwrap();
+    assert_eq!(summary_val["corpus"]["acts_analyzed"], 2);
+    assert_eq!(summary_val["corpus"]["total_in_force_regulations"], 1);
+    assert_eq!(summary_val["corpus"]["total_in_force_laws"], 1);
+    assert_eq!(summary_val["corpus"]["treaties_in_force"], 1);
+    assert_eq!(summary_val["corpus"]["provisions_modeled"], 11); // 4 secs + 6 subs + 1 sec
+    assert!(summary_val["corpus"]["lean_proved_refs"].as_u64().unwrap() >= 1);
+    assert_eq!(summary_val["hierarchy"]["constitutional_court"], 1);
+    assert_eq!(summary_val["hierarchy"]["constitution"], 2);
+    assert_eq!(summary_val["hierarchy"]["eu_law"], 4); // 2 superseded EU + 2 EU tensions
+    assert_eq!(summary_val["hierarchy"]["international_treaty"], 3); // 1 repealed treaty + 2 treaty tensions
+    assert_eq!(summary_val["hierarchy"]["total"], 10);
+    assert!(summary_val["rows"].is_array());
+
+    // summary.csv unchanged header
+    let csv_head = fs::read_to_string(dir.path().join("results/summary.csv"))
+        .unwrap()
+        .lines()
+        .next()
+        .unwrap()
+        .to_string();
+    assert_eq!(csv_head, "family,kind,basis,faults");
 }

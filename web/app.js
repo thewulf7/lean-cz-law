@@ -25,6 +25,15 @@
     reading: "Čtením",
   };
 
+  const HIERARCHY_LAYER_LABELS = {
+    constitutional_court: "Nález ÚS",
+    constitution: "Ústava / LZPS",
+    eu_law: "Právo EU",
+    international_treaty: "Mez. smlouva",
+  };
+
+  const HIERARCHY_LAYER_KEYS = new Set(Object.keys(HIERARCHY_LAYER_LABELS));
+
   const VERDICTS = [
     { key: "confirm", icon: "✓", label: "Potvrdit" },
     { key: "false_positive", icon: "✗", label: "Falešný poplach" },
@@ -1968,6 +1977,7 @@
     const elSearch = document.getElementById("filter-search");
     const elFamily = document.getElementById("filter-family");
     const elKind = document.getElementById("filter-kind");
+    const elLayer = document.getElementById("f-layer");
     const elBasis = document.getElementById("filter-basis");
     const elAct = document.getElementById("filter-act");
     const elSeverity = document.getElementById("filter-severity");
@@ -1982,6 +1992,7 @@
       q: "",
       family: "",
       kind: "",
+      layer: "",
       basis: "",
       act: "",
       severity: "",
@@ -2035,6 +2046,10 @@
         state.kind = params.get("kind");
         elKind.value = state.kind;
       }
+      if (params.get("layer") && elLayer) {
+        state.layer = params.get("layer");
+        elLayer.value = state.layer;
+      }
       if (params.get("basis") && elBasis) {
         state.basis = params.get("basis");
         elBasis.value = state.basis;
@@ -2054,6 +2069,14 @@
       const filtered = faults.filter((f) => {
         if (state.family && f.family !== state.family) return false;
         if (state.kind && f.kind !== state.kind) return false;
+        if (state.layer) {
+          const whereKey = String(f.where || "").trim();
+          if (state.layer === "hierarchy_any") {
+            if (!HIERARCHY_LAYER_KEYS.has(whereKey)) return false;
+          } else if (whereKey !== state.layer) {
+            return false;
+          }
+        }
         if (state.basis && f.basis !== state.basis) return false;
         if (state.act && f._act !== state.act) return false;
         if (state.severity && String(f.severity || "").toLowerCase() !== state.severity) return false;
@@ -2097,6 +2120,11 @@
 
     function renderDetailDrawer(f) {
       const url = formatSafeUrl(f.official_url);
+      const targetUrl = formatSafeUrl(f.target_id);
+      const whereKey = String(f.where || "").trim();
+      const whereLabel = HIERARCHY_LAYER_LABELS[whereKey]
+        ? `${HIERARCHY_LAYER_LABELS[whereKey]} (${whereKey})`
+        : f.where || "—";
       const hasLean = Boolean(f.lean_file || f.lean_decl);
       const quoteHtml = highlightQuote(f.words, f.target_citation, state.q);
 
@@ -2110,7 +2138,7 @@
         ["Cílová citace", f.target_citation || "—", true],
         ["Cílové ID", f.target_id || "—", true],
         ["Zdroj", f.source || "—", false],
-        ["Umístění (where)", f.where || "—", false],
+        ["Vrstva / umístění (where)", whereLabel, false],
         ["Příčina (cause)", f.cause || "—", false],
         ["Tvar (shape)", f.shape || "—", false],
       ];
@@ -2122,6 +2150,13 @@
         )
         .join("");
 
+      const targetLinkLabel =
+        targetUrl && targetUrl.toLowerCase().includes("eur-lex.europa.eu")
+          ? "Otevřít v EUR-Lex ↗"
+          : targetUrl && targetUrl.toLowerCase().includes("e-sbirka.cz")
+            ? "Nadřazená norma v e-Sbírce ↗"
+            : "Otevřít zdroj normy ↗";
+
       const leanSection = hasLean
         ? `<div class="lean-box">
              <p class="detail-section-label">Lean 4 formální provenience</p>
@@ -2130,6 +2165,7 @@
              <div class="citation-links">
                ${f.lean_decl ? `<button type="button" class="btn btn-xs btn-copy" data-copy="${esc(f.lean_decl)}">Kopírovat lean_decl</button>` : ""}
                ${url ? `<a class="btn btn-xs" href="${esc(url)}" target="_blank" rel="noopener noreferrer">Otevřít v e-Sbírce ↗</a>` : ""}
+               ${targetUrl ? `<a class="btn btn-xs" href="${esc(targetUrl)}" target="_blank" rel="noopener noreferrer">${esc(targetLinkLabel)}</a>` : ""}
              </div>
            </div>`
         : `<div class="lean-box no-lean">
@@ -2137,6 +2173,7 @@
              <p class="fault-explanation">Tato chyba není svázána s Lean 4 theorem deklarací (základ: <strong>${esc(BASIS_LABELS[f.basis] || f.basis || "—")}</strong>).</p>
              <div class="citation-links">
                ${url ? `<a class="btn btn-xs" href="${esc(url)}" target="_blank" rel="noopener noreferrer">Otevřít v e-Sbírce ↗</a>` : ""}
+               ${targetUrl ? `<a class="btn btn-xs" href="${esc(targetUrl)}" target="_blank" rel="noopener noreferrer">${esc(targetLinkLabel)}</a>` : ""}
              </div>
            </div>`;
 
@@ -2237,11 +2274,25 @@
           .join(" ");
 
         const provBits = [];
+        const targetUrl = formatSafeUrl(f.target_id);
+        const whereKey = String(f.where || "").trim();
+        const layerPillHtml = HIERARCHY_LAYER_KEYS.has(whereKey)
+          ? `<span class="badge badge-layer layer-${esc(whereKey)}">${esc(HIERARCHY_LAYER_LABELS[whereKey])}</span>`
+          : "";
+
         if (f.lean_decl) {
           provBits.push(`<span class="lean-chip" title="${esc(f.lean_decl)}">⊢ ${esc(f.lean_decl)}</span>`);
         }
         if (f.target_citation) {
-          provBits.push(`<div class="mono" style="margin-top:0.25rem;color:var(--ink-secondary)">→ ${esc(f.target_citation)}</div>`);
+          provBits.push(
+            `<div class="mono" style="margin-top:0.25rem;color:var(--ink-secondary)">→ ${esc(f.target_citation)}${
+              targetUrl
+                ? ` <a href="${esc(targetUrl)}" target="_blank" rel="noopener noreferrer">${
+                    targetUrl.toLowerCase().includes("eur-lex.europa.eu") ? "EUR-Lex ↗" : "↗"
+                  }</a>`
+                : ""
+            }</div>`
+          );
         }
         if (!provBits.length) {
           provBits.push(`<span class="mono" style="color:var(--ink-muted)">—</span>`);
@@ -2264,6 +2315,7 @@
               <div style="display:flex;flex-direction:column;gap:0.25rem;align-items:flex-start">
                 <span class="badge badge-family">${esc(familyLabel)}</span>
                 <span class="badge badge-kind">${esc(f.kind || "—")}</span>
+                ${layerPillHtml}
               </div>
             </td>
             <td class="cell-summary">
@@ -2302,6 +2354,7 @@
       state.q = faultId;
       state.family = "";
       state.kind = "";
+      state.layer = "";
       state.basis = "";
       state.act = "";
       state.severity = "";
@@ -2310,6 +2363,7 @@
       if (elSearch) elSearch.value = faultId;
       if (elFamily) elFamily.value = "";
       if (elKind) elKind.value = "";
+      if (elLayer) elLayer.value = "";
       if (elBasis) elBasis.value = "";
       if (elAct) elAct.value = "";
       if (elSeverity) elSeverity.value = "";
@@ -2322,11 +2376,57 @@
       }
     }
 
+    function filterByLayer(layerKey) {
+      state.q = "";
+      state.family = "";
+      state.kind = "";
+      state.layer = layerKey || "";
+      state.basis = "";
+      state.act = "";
+      state.severity = "";
+      state.page = 1;
+      if (elSearch) elSearch.value = "";
+      if (elFamily) elFamily.value = "";
+      if (elKind) elKind.value = "";
+      if (elLayer) elLayer.value = state.layer;
+      if (elBasis) elBasis.value = "";
+      if (elAct) elAct.value = "";
+      if (elSeverity) elSeverity.value = "";
+      render();
+      if (elTableWrap && typeof elTableWrap.scrollIntoView === "function") {
+        elTableWrap.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+
     appState.explorerApi = {
       render,
       updateRowBadges,
       openFaultById,
+      filterByLayer,
     };
+
+    // Hierarchy section interactive bindings (filter summary cards, layer chips, card drawer open)
+    document.addEventListener("click", (ev) => {
+      const layerTrigger = ev.target.closest("[data-filter-layer]");
+      if (layerTrigger) {
+        const layerKey = layerTrigger.getAttribute("data-filter-layer") || "";
+        filterByLayer(layerKey);
+        return;
+      }
+
+      const openTrigger = ev.target.closest("[data-open-fault]");
+      if (openTrigger) {
+        const fid = openTrigger.getAttribute("data-open-fault");
+        if (fid) openFaultById(fid);
+        return;
+      }
+
+      const card = ev.target.closest(".hierarchy-card[data-fault-id]");
+      if (card && !ev.target.closest("a, button, input, select, textarea")) {
+        const fid = card.getAttribute("data-fault-id");
+        if (fid) openFaultById(fid);
+      }
+    });
 
     // Event bindings
     if (elSearch) {
@@ -2352,6 +2452,7 @@
 
     bindFilter(elFamily, "family");
     bindFilter(elKind, "kind");
+    bindFilter(elLayer, "layer");
     bindFilter(elBasis, "basis");
     bindFilter(elAct, "act");
     bindFilter(elSeverity, "severity");
@@ -2370,6 +2471,7 @@
         state.q = "";
         state.family = "";
         state.kind = "";
+        state.layer = "";
         state.basis = "";
         state.act = "";
         state.severity = "";
@@ -2379,6 +2481,7 @@
         if (elSearch) elSearch.value = "";
         if (elFamily) elFamily.value = "";
         if (elKind) elKind.value = "";
+        if (elLayer) elLayer.value = "";
         if (elBasis) elBasis.value = "";
         if (elAct) elAct.value = "";
         if (elSeverity) elSeverity.value = "";

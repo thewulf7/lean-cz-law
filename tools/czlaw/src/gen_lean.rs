@@ -92,7 +92,10 @@ pub fn escape_lean_string(s: &str) -> String {
 /// Exact Rust mirror of `CzLaw.Kernel.Index.keyOf`:
 /// leading non-digit prefix followed by leading digits (e.g. `"s123a"` -> `"s123"`, `"c1"` -> `"c1"`).
 pub fn section_group_key(unit_key: &str) -> String {
-    let pfx: String = unit_key.chars().take_while(|c| !c.is_ascii_digit()).collect();
+    let pfx: String = unit_key
+        .chars()
+        .take_while(|c| !c.is_ascii_digit())
+        .collect();
     let digits: String = unit_key
         .chars()
         .skip_while(|c| !c.is_ascii_digit())
@@ -124,7 +127,8 @@ pub fn generate_lean_files(
     // Map (act_key, unit_key) -> SectionLocation
     let mut sec_loc_map: HashMap<(String, String), SectionLocation> = HashMap::new();
     // Map act_key -> (act_mod, act_citation, Vec<(first_key, last_key)> per shard)
-    let mut act_index_info: HashMap<String, (String, String, Vec<(String, String)>)> = HashMap::new();
+    let mut act_index_info: HashMap<String, (String, String, Vec<(String, String)>)> =
+        HashMap::new();
 
     // Pass 1: Emit `CzLaw/Acts/A<year>_<num>/S<k>.lean` and `Index.lean`
     for act in &corpus.acts {
@@ -281,10 +285,7 @@ pub fn generate_lean_files(
         }
         idx_buf.push_str(&format!("\nnamespace CzLaw.Acts.{act_mod}\n"));
         idx_buf.push_str("open CzLaw\n\n");
-        let part_refs: Vec<String> = shard_names
-            .iter()
-            .map(|s| format!("{s}.index"))
-            .collect();
+        let part_refs: Vec<String> = shard_names.iter().map(|s| format!("{s}.index")).collect();
         idx_buf.push_str(&format!(
             "noncomputable def index : Index :=\n  ⟨\"{}\", [{}], by decide +kernel⟩\n\n",
             escape_lean_string(&act.prefix()),
@@ -303,21 +304,21 @@ pub fn generate_lean_files(
         let act_dir = acts_dir.join(&act_mod);
 
         // Collect all valid in-corpus references (src live/valid, dst live)
-        let mut valid_refs: Vec<(String, String, Option<usize>, String, String, Option<usize>, BTreeSet<String>)> =
-            Vec::new();
+        let mut valid_refs: Vec<(
+            String,
+            String,
+            Option<usize>,
+            String,
+            String,
+            Option<usize>,
+            BTreeSet<String>,
+        )> = Vec::new();
 
         for sec in &act.sections {
             let Some(src_loc) = sec_loc_map.get(&(act.key(), sec.unit_key.clone())) else {
                 continue;
             };
-            collect_valid_refs(
-                act,
-                src_loc,
-                "",
-                &sec.refs,
-                &sec_loc_map,
-                &mut valid_refs,
-            );
+            collect_valid_refs(act, src_loc, "", &sec.refs, &sec_loc_map, &mut valid_refs);
             for sub in &sec.subdivisions {
                 collect_valid_refs(
                     act,
@@ -414,8 +415,7 @@ pub fn generate_lean_files(
                     imports.insert(imp);
                 }
 
-                let (ev_expr, ev_imps) =
-                    resolve_evidence_expr(f, &sec_loc_map, &act_index_info);
+                let (ev_expr, ev_imps) = resolve_evidence_expr(f, &sec_loc_map, &act_index_info);
                 for imp in ev_imps {
                     imports.insert(imp);
                 }
@@ -480,7 +480,15 @@ fn collect_valid_refs(
     src_subpath: &str,
     refs: &[crate::model::RawRef],
     sec_loc_map: &HashMap<(String, String), SectionLocation>,
-    out: &mut Vec<(String, String, Option<usize>, String, String, Option<usize>, BTreeSet<String>)>,
+    out: &mut Vec<(
+        String,
+        String,
+        Option<usize>,
+        String,
+        String,
+        Option<usize>,
+        BTreeSet<String>,
+    )>,
 ) {
     let src_idx = if src_subpath.is_empty() {
         None
@@ -831,6 +839,53 @@ fn resolve_evidence_expr(
                     escape_lean_string(&term),
                     escape_lean_string(&why)
                 ),
+                imps,
+            )
+        }
+        Some(LeanEvidence::Held { case, holding }) => {
+            let parts: Vec<&str> = f.provision_id.trim_start_matches('/').split('/').collect();
+            if parts.len() >= 5 {
+                let act_key = format!("{}/{}/{}", parts[1], parts[2], parts[3]);
+                let unit_key = parts[4].to_string();
+                let subpath = if parts.len() > 5 {
+                    parts[5..].join("/")
+                } else {
+                    String::new()
+                };
+                if let Some(loc) = sec_loc_map.get(&(act_key, unit_key)) {
+                    let sec_live = loc.sec_ref.status.is_live();
+                    let (final_sub, idx, sub_live) = if subpath.is_empty() {
+                        (String::new(), None, true)
+                    } else if let Some(i) = loc.sec_ref.sub_index(&subpath) {
+                        (
+                            subpath,
+                            Some(i),
+                            loc.sec_ref.subdivisions[i].status.is_live(),
+                        )
+                    } else {
+                        (String::new(), None, false)
+                    };
+                    if sec_live && sub_live {
+                        let imp = format!("CzLaw.Acts.{}.S{}", loc.act_mod, loc.shard_idx);
+                        imps.push(imp.clone());
+                        let c = non_empty_note(case, "Ústavní soud ČR");
+                        let h = non_empty_note(holding, &fallback_note);
+                        return (
+                            format!(
+                                ".held ⟨{imp}.{}, \"{}\", {}⟩ \"{}\" \"{}\"",
+                                loc.decl_name,
+                                escape_lean_string(&final_sub),
+                                fmt_opt_nat(idx),
+                                escape_lean_string(&c),
+                                escape_lean_string(&h)
+                            ),
+                            imps,
+                        );
+                    }
+                }
+            }
+            (
+                format!(".compilerNote \"{}\"", escape_lean_string(&fallback_note)),
                 imps,
             )
         }

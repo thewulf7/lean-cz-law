@@ -1,0 +1,9 @@
+# Tasks: Constitutional, EU Law & International Treaty Conflict Analysis (`002`)
+
+- [X] T001 Capture e-Sbírka `maNalezyUS`, `maDerogace`, `maKonsolidacniKonflikty`, `PREDPEU` EU links, and `MEZINAKT`/`Sb. m. s.` treaty catalog in `tools/czlaw/src/{model,parse,fetch}.rs`
+- [X] T002 Implement `tools/czlaw/src/hierarchy.rs` covering Constitutional Court derogations (`heldUnconstitutional`), repealed/superseded EU directives/regulations (`eu_law`), repealed international treaties (`international_treaty`), and structured Constitutional/EU/Art. 10 Treaty normative tension readings (`constitution`, `eu_law`, `international_treaty`), wired into `tools/czlaw/src/check.rs`
+- [X] T003 [P] Add unit tests in `tools/czlaw/tests/unit_tests.rs` verifying Constitutional Court, superseded EU directive (`95/46/ES` -> GDPR `2016/679`), repealed treaty, and normative constitutional/ECHR tension detection
+- [X] T004 Export accurate corpus KPI stats (`provisions_modeled`, `refs_proved`, `acts_analyzed`, `treaties_in_force`, `hierarchy` breakdown) in `tools/czlaw/src/export.rs` and align `CzLaw` Lean codegen in `tools/czlaw/src/gen_lean.rs` for `Evidence.held`
+- [X] T005 [P] Add **Kolize s Ústavou, právem EU a mezinárodními smlouvami** highlight section, Norm Layer filter (`where` = `constitution` / `constitutional_court` / `eu_law` / `international_treaty`), and fix KPI binding (`Modelovaná ustanovení`, `Lean-ověřené odkazy`) in `web/{render_site.mjs,app.js,styles.css}`
+- [X] T006 Re-run `czlaw fetch --corpus starter` (using cached raw JSON), `czlaw check`, `czlaw gen-lean`, `./tools/run_lake.sh && ./tools/audit.sh`, `czlaw export`, and `node web/render_site.mjs --results-dir results`
+- [X] T007 Commit & push to `thewulf7/lean-cz-law`, deploy live to `homyak` -> `https://zurnalka.cz`, purge Cloudflare cache, verify live rendered page + non-zero KPIs + hierarchy findings, and close GitHub issue `#6`

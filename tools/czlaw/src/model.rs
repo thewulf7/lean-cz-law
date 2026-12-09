@@ -1,6 +1,6 @@
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, HashMap};
 
 /// Exact 18 starter acts specified for `--corpus starter`.
 pub const STARTER_ACTS: &[(&str, i32, &str)] = &[
@@ -99,9 +99,14 @@ pub struct Manifest {
     pub total_acts: usize,
     pub in_force_pravpred_count: usize,
     pub in_force_laws_count: usize,
+    #[serde(default)]
+    pub treaties_in_force: usize,
     pub in_force_acts: Vec<ActMeta>,
     /// Keyed by "sb/<year>/<num>" (e.g. "sb/1964/40")
     pub repealed_map: BTreeMap<String, RepealedAct>,
+    /// Keyed by "sm/<year>/<num>" (or "<col>/<year>/<num>") for repealed international treaties
+    #[serde(default)]
+    pub repealed_treaties: HashMap<String, RepealedAct>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -161,6 +166,14 @@ pub struct Section {
     pub text: String,
     pub subdivisions: Vec<Subdivision>,
     pub refs: Vec<RawRef>,
+    #[serde(default)]
+    pub has_us_ruling: bool,
+    #[serde(default)]
+    pub has_derogation: bool,
+    #[serde(default)]
+    pub has_consolidation_conflict: bool,
+    #[serde(default)]
+    pub eu_refs: Vec<String>,
 }
 
 impl Section {
@@ -186,6 +199,14 @@ pub struct Subdivision {
     pub citation: String,
     pub text: String,
     pub refs: Vec<RawRef>,
+    #[serde(default)]
+    pub has_us_ruling: bool,
+    #[serde(default)]
+    pub has_derogation: bool,
+    #[serde(default)]
+    pub has_consolidation_conflict: bool,
+    #[serde(default)]
+    pub eu_refs: Vec<String>,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
@@ -448,6 +469,10 @@ pub enum LeanEvidence {
         other_unit: String,
         other_subpath: String,
         msg: String,
+    },
+    Held {
+        case: String,
+        holding: String,
     },
 }
 

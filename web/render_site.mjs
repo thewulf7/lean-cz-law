@@ -90,6 +90,35 @@ const BASIS_META = [
   },
 ];
 
+const HIERARCHY_LAYERS = [
+  {
+    key: "constitutional_court",
+    labelCs: "Nálezy Ústavního soudu",
+    shortLabel: "Nález ÚS",
+    sublabel: "Derogace a nálezy ÚS evidované v e-Sbírce",
+  },
+  {
+    key: "constitution",
+    labelCs: "Ústava ČR a Listina",
+    shortLabel: "Ústava / LZPS",
+    sublabel: "Ústava (1/1993 Sb.) a Listina (2/1993 Sb.)",
+  },
+  {
+    key: "eu_law",
+    labelCs: "Právo EU (směrnice a nařízení)",
+    shortLabel: "Právo EU",
+    sublabel: "Zrušené směrnice a přímo použitelné právo EU",
+  },
+  {
+    key: "international_treaty",
+    labelCs: "Mezinárodní smlouvy (čl. 10)",
+    shortLabel: "Mez. smlouva",
+    sublabel: "EÚLP, MPOPP, Úmluva o právech dítěte a Sb. m. s.",
+  },
+];
+
+const HIERARCHY_LAYER_MAP = Object.fromEntries(HIERARCHY_LAYERS.map((l) => [l.key, l]));
+
 const SCHEMA_COLUMNS = [
   "id",
   "family",
@@ -227,6 +256,7 @@ function loadInputs(resultsDir) {
   // Aggregate metrics from faults + merge with summary.json metadata
   const byFamily = Object.fromEntries(FAMILIES.map((f) => [f.key, 0]));
   const byBasis = { proved: 0, mechanical: 0, reading: 0 };
+  const byHierarchy = Object.fromEntries(HIERARCHY_LAYERS.map((l) => [l.key, 0]));
   const byKindMap = new Map();
   const actSet = new Set();
 
@@ -236,6 +266,11 @@ function loadInputs(resultsDir) {
 
     if (byBasis[f.basis] !== undefined) byBasis[f.basis]++;
     else byBasis[f.basis] = 1;
+
+    const whereKey = String(f.where || "").trim();
+    if (byHierarchy[whereKey] !== undefined) {
+      byHierarchy[whereKey]++;
+    }
 
     const kindKey = `${f.family}::${f.kind}::${f.basis}`;
     byKindMap.set(kindKey, (byKindMap.get(kindKey) || 0) + 1);
@@ -256,15 +291,55 @@ function loadInputs(resultsDir) {
           });
 
   const metaObj = rawSummary && !Array.isArray(rawSummary) ? rawSummary : {};
+  const corpusObj =
+    metaObj.corpus && typeof metaObj.corpus === "object" && !Array.isArray(metaObj.corpus)
+      ? metaObj.corpus
+      : {};
+  const hierarchyObj =
+    metaObj.hierarchy && typeof metaObj.hierarchy === "object" && !Array.isArray(metaObj.hierarchy)
+      ? metaObj.hierarchy
+      : {};
+
+  const hierarchyCounts = {};
+  let computedHierarchyTotal = 0;
+  for (const layer of HIERARCHY_LAYERS) {
+    const val = Number(hierarchyObj[layer.key] ?? byHierarchy[layer.key] ?? 0);
+    hierarchyCounts[layer.key] = val;
+    computedHierarchyTotal += val;
+  }
+  hierarchyCounts.total = Number(hierarchyObj.total ?? computedHierarchyTotal);
+
+  const corpusLabel =
+    typeof metaObj.corpus === "string" && metaObj.corpus.trim()
+      ? metaObj.corpus.trim()
+      : typeof metaObj.corpus_name === "string" && metaObj.corpus_name.trim()
+        ? metaObj.corpus_name.trim()
+        : "e-Sbírka ČR";
+
+  const leanProvedRefs = Number(
+    corpusObj.lean_proved_refs ||
+      corpusObj.refs_proved ||
+      corpusObj.refs_checked ||
+      metaObj.lean_proved_refs ||
+      metaObj.refs_proved ||
+      metaObj.refs_checked ||
+      0
+  );
 
   const summary = {
-    acts_analyzed: Number(metaObj.acts_analyzed ?? actSet.size),
-    total_in_force_regulations: Number(metaObj.total_in_force_regulations ?? TOTAL_IN_FORCE_CZ_REGULATIONS),
-    provisions_modeled: Number(metaObj.provisions_modeled ?? 0),
-    lean_proved_refs: Number(metaObj.lean_proved_refs ?? 0),
+    acts_analyzed: Number(corpusObj.acts_analyzed ?? metaObj.acts_analyzed ?? actSet.size),
+    total_in_force_regulations: Number(
+      corpusObj.total_in_force_regulations ?? metaObj.total_in_force_regulations ?? TOTAL_IN_FORCE_CZ_REGULATIONS
+    ),
+    total_in_force_laws: Number(corpusObj.total_in_force_laws ?? metaObj.total_in_force_laws ?? 0),
+    treaties_in_force: Number(corpusObj.treaties_in_force ?? metaObj.treaties_in_force ?? 0),
+    provisions_modeled: Number(corpusObj.provisions_modeled ?? metaObj.provisions_modeled ?? 0),
+    refs_checked: Number(corpusObj.refs_checked ?? metaObj.refs_checked ?? leanProvedRefs),
+    lean_proved_refs: leanProvedRefs,
     total_faults: Number(metaObj.total_faults ?? faults.length),
     generated_at: metaObj.generated_at || new Date().toISOString().slice(0, 10),
-    corpus: metaObj.corpus || "e-Sbírka ČR",
+    corpus: corpusLabel,
+    hierarchy: hierarchyCounts,
     by_family: byFamily,
     by_basis: byBasis,
     rows: summaryRows.sort((a, b) => Number(b.faults || 0) - Number(a.faults || 0)),
@@ -358,6 +433,17 @@ function renderExplorerHtml({ showFamilyFilter, title, subtitle }) {
             </select>
           </div>
           <div class="control-group">
+            <label for="f-layer">Vrstva práva</label>
+            <select id="f-layer">
+              <option value="">Všechny vrstvy</option>
+              <option value="hierarchy_any">Všechny hierarchické kolize (Ústava / EU / smlouvy)</option>
+              <option value="constitutional_court">Nálezy Ústavního soudu</option>
+              <option value="constitution">Ústava ČR a Listina (1/1993, 2/1993)</option>
+              <option value="eu_law">Právo EU (EUR-Lex)</option>
+              <option value="international_treaty">Mezinárodní smlouvy (čl. 10)</option>
+            </select>
+          </div>
+          <div class="control-group">
             <label for="filter-basis">Základ důkazu</label>
             <select id="filter-basis">
               <option value="">Všechny základy</option>
@@ -417,6 +503,164 @@ function renderExplorerHtml({ showFamilyFilter, title, subtitle }) {
         </div>
         <div id="pagination-bar" class="pagination-bar"></div>
       </div>
+    </section>`;
+}
+
+function formatSafeExternalUrl(url) {
+  if (!url) return "";
+  const trimmed = String(url).trim();
+  if (/^https?:\/\//i.test(trimmed)) return trimmed;
+  if (trimmed.startsWith("/sb/")) return `https://www.e-sbirka.cz${trimmed}`;
+  return "";
+}
+
+function externalLinkLabel(url) {
+  const lower = String(url || "").toLowerCase();
+  if (lower.includes("eur-lex.europa.eu")) return "EUR-Lex ↗";
+  if (lower.includes("e-sbirka.cz")) return "e-Sbírka ↗";
+  return "Zdroj normy ↗";
+}
+
+function selectFeaturedHierarchyFaults(faults) {
+  const severityRank = { critical: 4, high: 3, medium: 2, low: 1, info: 0 };
+  const basisRank = { proved: 3, mechanical: 2, reading: 1 };
+
+  const sortBucket = (list) =>
+    [...list].sort((a, b) => {
+      if (a.featured !== b.featured) return a.featured ? -1 : 1;
+      const br = (basisRank[b.basis] || 0) - (basisRank[a.basis] || 0);
+      if (br !== 0) return br;
+      const sr =
+        (severityRank[String(b.severity || "").toLowerCase()] || 0) -
+        (severityRank[String(a.severity || "").toLowerCase()] || 0);
+      if (sr !== 0) return sr;
+      return String(a.citation || "").localeCompare(String(b.citation || ""), "cs", { numeric: true });
+    });
+
+  const selected = [];
+  const seen = new Set();
+
+  // Pick up to 2 top findings per layer first for balanced coverage across all 4 layers
+  for (const layer of HIERARCHY_LAYERS) {
+    const bucket = sortBucket(faults.filter((f) => String(f.where || "").trim() === layer.key));
+    for (const item of bucket.slice(0, 2)) {
+      if (!seen.has(item.id)) {
+        seen.add(item.id);
+        selected.push(item);
+      }
+    }
+  }
+
+  // Fill remaining slots up to 8 if some layers had fewer than 2
+  if (selected.length < 8) {
+    const rest = sortBucket(
+      faults.filter((f) => HIERARCHY_LAYER_MAP[String(f.where || "").trim()] && !seen.has(f.id))
+    );
+    for (const item of rest) {
+      if (selected.length >= 8) break;
+      seen.add(item.id);
+      selected.push(item);
+    }
+  }
+
+  return selected;
+}
+
+function renderHierarchyCard(f) {
+  const layerKey = String(f.where || "").trim();
+  const layer = HIERARCHY_LAYER_MAP[layerKey] || {
+    key: layerKey || "constitution",
+    labelCs: layerKey || "Hierarchická kolize",
+    shortLabel: layerKey || "Kolize",
+  };
+  const basisObj = BASIS_META.find((b) => b.key === f.basis);
+  const statuteUrl = formatSafeExternalUrl(f.official_url);
+  const superiorUrl = formatSafeExternalUrl(f.target_id);
+  const sevLower = String(f.severity || "").toLowerCase();
+  const epistemicLabel =
+    f.basis === "mechanical"
+      ? "Mechanická kontrola (deterministická)"
+      : f.basis === "proved"
+        ? "Lean-dokázáno (formální jádro)"
+        : "Právní čtení (vyžaduje odbornou revizi)";
+
+  return `<article class="hierarchy-card layer-${escapeHtml(layer.key)} basis-${escapeHtml(f.basis)}" data-fault-id="${escapeHtml(f.id)}">
+    <div class="hierarchy-card-head">
+      <div class="fault-card-badges">
+        <button type="button" class="badge badge-layer layer-${escapeHtml(layer.key)}" data-filter-layer="${escapeHtml(layer.key)}" title="Filtrovat vrstvu: ${escapeHtml(layer.labelCs)}">${escapeHtml(layer.shortLabel)}</button>
+        <span class="badge badge-${escapeHtml(f.basis)}">${escapeHtml(basisObj ? basisObj.labelCs : f.basis)}</span>
+        <span class="badge badge-kind">${escapeHtml(f.kind)}</span>
+        ${sevLower ? `<span class="badge badge-sev-${escapeHtml(sevLower)}">${escapeHtml(f.severity)}</span>` : ""}
+      </div>
+      <div class="hierarchy-card-actions">
+        <button type="button" class="btn btn-xs" data-open-fault="${escapeHtml(f.id)}">Detail &amp; PR recenze →</button>
+      </div>
+    </div>
+    <div class="hierarchy-compare">
+      <div class="hierarchy-col hierarchy-col-statute">
+        <div class="hierarchy-col-head">
+          <span class="hierarchy-col-kicker">Český zákon (e-Sbírka)</span>
+          ${statuteUrl ? `<a class="hierarchy-ext-link" href="${escapeHtml(statuteUrl)}" target="_blank" rel="noopener noreferrer">e-Sbírka ↗</a>` : ""}
+        </div>
+        <h3 class="hierarchy-citation">${escapeHtml(f.citation || f.provision_id || f.id)}</h3>
+        ${f.words ? `<blockquote class="fault-quote">${highlightFeaturedWords(f.words, f.target_citation)}</blockquote>` : ""}
+      </div>
+      <div class="hierarchy-col hierarchy-col-superior">
+        <div class="hierarchy-col-head">
+          <span class="hierarchy-col-kicker">Nadřazená norma</span>
+          ${superiorUrl ? `<a class="hierarchy-ext-link" href="${escapeHtml(superiorUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(externalLinkLabel(superiorUrl))}</a>` : ""}
+        </div>
+        <div class="hierarchy-superior-citation">${escapeHtml(f.target_citation || f.target_id || "—")}</div>
+        ${f.explanation ? `<p class="fault-explanation">${escapeHtml(f.explanation)}</p>` : ""}
+        <div class="hierarchy-screen-note is-${escapeHtml(f.basis)}">
+          <span class="hierarchy-epistemic-tag">${escapeHtml(epistemicLabel)}</span>
+          ${f.screen_note ? `<span class="hierarchy-screen-text">${escapeHtml(f.screen_note)}</span>` : ""}
+        </div>
+      </div>
+    </div>
+  </article>`;
+}
+
+function renderHierarchySection(faults, summary) {
+  const hierarchyCounts = summary.hierarchy || {};
+  const featuredHierarchy = selectFeaturedHierarchyFaults(faults);
+  const totalHierarchy = Number(hierarchyCounts.total || 0);
+
+  if (totalHierarchy === 0 && featuredHierarchy.length === 0) {
+    return "";
+  }
+
+  const summaryCardsHtml = HIERARCHY_LAYERS.map((layer) => {
+    const count = Number(hierarchyCounts[layer.key] || 0);
+    return `<button type="button" class="hierarchy-layer-card layer-${escapeHtml(layer.key)}" data-filter-layer="${escapeHtml(layer.key)}">
+      <div class="hierarchy-layer-top">
+        <span class="badge badge-layer layer-${escapeHtml(layer.key)}">${escapeHtml(layer.shortLabel)}</span>
+        <span class="hierarchy-layer-cta">Filtrovat ↓</span>
+      </div>
+      <div class="hierarchy-layer-count">${fmtNum(count)}</div>
+      <div class="hierarchy-layer-title">${escapeHtml(layer.labelCs)}</div>
+      <div class="hierarchy-layer-sub">${escapeHtml(layer.sublabel)}</div>
+    </button>`;
+  }).join("\n        ");
+
+  return `<section id="hierarchy-section" class="section-block hierarchy-section">
+      <div class="section-head">
+        <h2>Kolize s Ústavou, právem EU a mezinárodními smlouvami</h2>
+        <div class="hierarchy-head-meta">
+          <span class="section-note">Kliknutím na vrstvu filtrujete katalog · deterministické nálezy jsou striktně odděleny od právního čtení</span>
+          <button type="button" class="btn btn-xs" data-filter-layer="hierarchy_any">Všechny hierarchické kolize (${fmtNum(totalHierarchy)}) ↓</button>
+        </div>
+      </div>
+      <div class="hierarchy-summary-grid" aria-label="Přehled kolizí podle vrstvy práva">
+        ${summaryCardsHtml}
+      </div>
+      ${
+        featuredHierarchy.length > 0
+          ? `<div class="hierarchy-cards-list">
+        ${featuredHierarchy.map(renderHierarchyCard).join("\n        ")}
+      </div>`
+          : ""
+      }
     </section>`;
 }
 
@@ -681,6 +925,8 @@ function renderIndexPage(resultsDir, faults, summary) {
         </div>
       </div>
     </section>
+
+    ${renderHierarchySection(faults, summary)}
 
     ${
       featuredCandidates.length > 0

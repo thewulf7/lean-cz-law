@@ -1,8 +1,8 @@
-use crate::model::{Family, FaultRecord, SCHEMA_COLUMNS};
+use crate::model::{Corpus, Family, FaultRecord, Manifest, Section, SCHEMA_COLUMNS};
 use anyhow::{Context, Result};
 use rusqlite::{params, Connection};
 use serde::Serialize;
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, HashMap};
 use std::fs;
 use std::path::Path;
 
@@ -12,6 +12,33 @@ pub struct SummaryRow {
     pub kind: String,
     pub basis: String,
     pub faults: usize,
+}
+
+#[derive(Debug, Clone, Default, Serialize)]
+pub struct CorpusKpi {
+    pub acts_analyzed: usize,
+    pub total_in_force_regulations: usize,
+    pub total_in_force_laws: usize,
+    pub treaties_in_force: usize,
+    pub provisions_modeled: usize,
+    pub refs_checked: usize,
+    pub lean_proved_refs: usize,
+}
+
+#[derive(Debug, Clone, Default, Serialize)]
+pub struct HierarchySummary {
+    pub constitutional_court: usize,
+    pub constitution: usize,
+    pub eu_law: usize,
+    pub international_treaty: usize,
+    pub total: usize,
+}
+
+#[derive(Debug, Clone, Serialize)]
+pub struct SummaryJson {
+    pub corpus: CorpusKpi,
+    pub hierarchy: HierarchySummary,
+    pub rows: Vec<SummaryRow>,
 }
 
 pub fn run_export(root: &Path) -> Result<()> {
@@ -73,9 +100,10 @@ pub fn export_all(root: &Path, faults: &[FaultRecord]) -> Result<()> {
     // 4. Summary: results/summary.{csv,json}
     let summary = build_summary(faults);
     write_summary_csv(&results_dir.join("summary.csv"), &summary)?;
+    let summary_json = build_summary_json(root, faults, &summary);
     fs::write(
         results_dir.join("summary.json"),
-        serde_json::to_string_pretty(&summary)?,
+        serde_json::to_string_pretty(&summary_json)?,
     )?;
 
     // 5. SQLite: results/faults.sqlite
@@ -103,6 +131,107 @@ pub fn build_summary(faults: &[FaultRecord]) -> Vec<SummaryRow> {
             faults,
         })
         .collect()
+}
+
+pub fn build_summary_json(root: &Path, faults: &[FaultRecord], rows: &[SummaryRow]) -> SummaryJson {
+    let manifest_path = root.join("build").join("manifest.json");
+    let manifest: Option<Manifest> = fs::read_to_string(&manifest_path)
+        .ok()
+        .and_then(|s| serde_json::from_str(&s).ok());
+
+    let corpus_path = root.join("build").join("corpus.json");
+    let corpus: Option<Corpus> = fs::read_to_string(&corpus_path)
+        .ok()
+        .and_then(|s| serde_json::from_str(&s).ok());
+
+    let mut kpi = CorpusKpi::default();
+    if let Some(m) = &manifest {
+        kpi.total_in_force_regulations = m.in_force_pravpred_count;
+        kpi.total_in_force_laws = m.in_force_laws_count;
+        kpi.treaties_in_force = m.treaties_in_force;
+    }
+    if let Some(c) = &corpus {
+        kpi.acts_analyzed = c.acts.len();
+        let mut sec_map: HashMap<(String, String), &Section> = HashMap::new();
+        for act in &c.acts {
+            let act_key = act.key();
+            for sec in &act.sections {
+                sec_map
+                    .entry((act_key.clone(), sec.unit_key.clone()))
+                    .or_insert(sec);
+            }
+        }
+        for act in &c.acts {
+            for sec in &act.sections {
+                kpi.provisions_modeled += 1 + sec.subdivisions.len();
+                kpi.refs_checked += sec.refs.len();
+                kpi.lean_proved_refs += count_lean_valid_refs(sec, "", &sec.refs, &sec_map);
+                for sub in &sec.subdivisions {
+                    kpi.refs_checked += sub.refs.len();
+                    kpi.lean_proved_refs +=
+                        count_lean_valid_refs(sec, &sub.path, &sub.refs, &sec_map);
+                }
+            }
+        }
+    }
+
+    let constitutional_court = faults
+        .iter()
+        .filter(|f| f.where_field == "constitutional_court")
+        .count();
+    let constitution = faults
+        .iter()
+        .filter(|f| f.where_field == "constitution")
+        .count();
+    let eu_law = faults.iter().filter(|f| f.where_field == "eu_law").count();
+    let international_treaty = faults
+        .iter()
+        .filter(|f| f.where_field == "international_treaty")
+        .count();
+    let hierarchy = HierarchySummary {
+        constitutional_court,
+        constitution,
+        eu_law,
+        international_treaty,
+        total: constitutional_court + constitution + eu_law + international_treaty,
+    };
+
+    SummaryJson {
+        corpus: kpi,
+        hierarchy,
+        rows: rows.to_vec(),
+    }
+}
+
+fn count_lean_valid_refs(
+    src_sec: &Section,
+    src_subpath: &str,
+    refs: &[crate::model::RawRef],
+    sec_map: &HashMap<(String, String), &Section>,
+) -> usize {
+    if !src_subpath.is_empty() && src_sec.sub_index(src_subpath).is_none() {
+        return 0;
+    }
+    let mut valid = 0usize;
+    for r in refs {
+        if r.target_unit.is_empty() {
+            continue;
+        }
+        let Some(dst_sec) = sec_map.get(&(r.target_act_key(), r.target_unit.clone())) else {
+            continue;
+        };
+        if !dst_sec.status.is_live() {
+            continue;
+        }
+        if !r.target_subpath.is_empty() {
+            match dst_sec.sub_index(&r.target_subpath) {
+                Some(i) if dst_sec.subdivisions[i].status.is_live() => {}
+                _ => continue,
+            }
+        }
+        valid += 1;
+    }
+    valid
 }
 
 fn write_csv(path: &Path, faults: &[FaultRecord]) -> Result<()> {
@@ -248,9 +377,8 @@ fn write_sqlite(path: &Path, faults: &[FaultRecord], summary: &[SummaryRow]) -> 
         }
     }
     {
-        let mut s_stmt = tx.prepare(
-            "INSERT INTO summary (family, kind, basis, faults) VALUES (?1, ?2, ?3, ?4)",
-        )?;
+        let mut s_stmt = tx
+            .prepare("INSERT INTO summary (family, kind, basis, faults) VALUES (?1, ?2, ?3, ?4)")?;
         for r in summary {
             s_stmt.execute(params![r.family, r.kind, r.basis, r.faults as i64])?;
         }
