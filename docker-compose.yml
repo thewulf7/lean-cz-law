@@ -1,0 +1,25 @@
+# Žurnálka — Ladění českých zákonů (zurnalka.cz)
+# Homelab deployment stack.
+#
+# Cloudflare Tunnel (cloudflared) ingress configuration:
+#   ingress:
+#     - hostname: zurnalka.cz
+#       service: http://localhost:8088
+#     - hostname: www.zurnalka.cz
+#       service: http://localhost:8088
+
+services:
+  zurnalka-czlaw:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: zurnalka-czlaw
+    ports:
+      - "8088:8080"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8080/healthz >/dev/null 2>&1 || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 5s
