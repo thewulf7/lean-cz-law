@@ -418,7 +418,7 @@ pub enum LeanEvidence {
     },
     NotAmong {
         target_act: String,
-        target_num: String,
+        target_unit: String,
     },
     Inactive {
         target_act: String,
@@ -433,6 +433,7 @@ pub enum LeanEvidence {
     },
     Gap {
         prev: String,
+        skipped: String,
         next: String,
     },
     Parens,

@@ -255,8 +255,12 @@ fn check_refs_in_provision(
             && r.target_subpath == src_subpath
         {
             let w_low = r.words.to_lowercase();
+            let is_heading_match = r.origin == crate::model::RefOrigin::Regex
+                && src_subpath.is_empty()
+                && src_text.trim_start().starts_with(r.words.trim());
             // Exclude legitimate reflexive pronouns ("tohoto odstavce", "tohoto paragrafu")
-            if !w_low.contains("tohoto") && !w_low.contains("této") {
+            // and regex matches on the section's own leading heading ("§ 1 ...").
+            if !is_heading_match && !w_low.contains("tohoto") && !w_low.contains("této") {
                 out.push(make_fault(
                     FaultKind::WrongReference,
                     Basis::Mechanical,
@@ -349,7 +353,7 @@ fn check_refs_in_provision(
                         true,
                         Some(LeanEvidence::NotAmong {
                             target_act: tgt_act_key.clone(),
-                            target_num: r.target_unit[1..].to_string(),
+                            target_unit: r.target_unit.clone(),
                         }),
                     ));
                 }
@@ -540,7 +544,7 @@ fn check_numbering_family(act: &Act, out: &mut Vec<FaultRecord>) {
         if *entry == 2 {
             out.push(make_fault(
                 FaultKind::DuplicateDesignation,
-                Basis::Proved,
+                Basis::Mechanical,
                 act,
                 &sec.unit_key,
                 "",
@@ -557,8 +561,8 @@ fn check_numbering_family(act: &Act, out: &mut Vec<FaultRecord>) {
                 "duplicate-section",
                 "section",
                 sec.status.is_live(),
-                Some(LeanEvidence::Duplicate {
-                    subpath: String::new(),
+                Some(LeanEvidence::CompilerNote {
+                    msg: format!("duplicate section {} in {}", sec.designation, act.citation),
                 }),
             ));
         }
@@ -632,6 +636,7 @@ fn check_numbering_family(act: &Act, out: &mut Vec<FaultRecord>) {
                     sec.status.is_live(),
                     Some(LeanEvidence::Gap {
                         prev: prev.to_string(),
+                        skipped: missing.to_string(),
                         next: next.to_string(),
                     }),
                 ));
@@ -672,9 +677,9 @@ fn check_numbering_family(act: &Act, out: &mut Vec<FaultRecord>) {
                 "numbering-gap",
                 "section",
                 sec_next.status.is_live(),
-                Some(LeanEvidence::Gap {
-                    prev: prev.to_string(),
-                    next: next.to_string(),
+                Some(LeanEvidence::NotAmong {
+                    target_act: act.key(),
+                    target_unit: format!("s{missing}"),
                 }),
             ));
         }
@@ -708,6 +713,33 @@ fn check_wording_family(act: &Act, out: &mut Vec<FaultRecord>) {
     }
 }
 
+/// Exact Rust mirror of `CzLaw.Kernel.Words.unbalancedParens`.
+pub fn lean_unbalanced_parens(s: &str) -> bool {
+    let mut quote: Option<char> = None;
+    let mut depth: usize = 0;
+    for c in s.chars() {
+        if let Some(end_q) = quote {
+            if c == end_q {
+                quote = None;
+            }
+        } else if c == '„' {
+            quote = Some('“');
+        } else if c == '“' {
+            quote = Some('”');
+        } else if c == '"' {
+            quote = Some('"');
+        } else if c == '(' {
+            depth += 1;
+        } else if c == ')' {
+            if depth == 0 {
+                return true;
+            }
+            depth -= 1;
+        }
+    }
+    depth != 0
+}
+
 fn check_wording_text(
     act: &Act,
     unit_key: &str,
@@ -728,33 +760,51 @@ fn check_wording_text(
     });
     let body = lead_re.replace(text, "");
 
-    // Also mask inline `písm. a)` / `písm. a) až c)` / `bodu 1)` closing parens which are standard Czech legal syntax
+    // Mask inline Czech letter/number list syntax such as `písm. a)`, `písm. a) až c)`, `a), b) a c)`, `bodu 1)`
     static PISM_RE: OnceLock<Regex> = OnceLock::new();
     let pism_re = PISM_RE.get_or_init(|| {
-        Regex::new(r"(?i)\b(?:písm\.|písmen[aeyu]?|písmeno|písmenem)\s+[a-z]{1,2}\)").unwrap()
+        Regex::new(r"(?i)(?:\b(?:písm\.|písmen[aeyu]?|písmeno|písmenem|bod[uey]?|odst\.)\s+|[a-z]\)\s*(?:,|a|až|nebo|či)\s+)[a-z]{1,2}\)").unwrap()
     });
-    let parens_body = pism_re.replace_all(&body, " ");
-
-    // 3a. Unbalanced parentheses (kernel-provable via Evidence.parens!)
-    let mut depth: i32 = 0;
-    let mut min_depth: i32 = 0;
-    for ch in parens_body.chars() {
-        match ch {
-            '(' => depth += 1,
-            ')' => {
-                depth -= 1;
-                if depth < min_depth {
-                    min_depth = depth;
-                }
-            }
-            _ => {}
+    let mut parens_body = body.to_string();
+    for _ in 0..4 {
+        let next = pism_re.replace_all(&parens_body, " ").to_string();
+        if next == parens_body {
+            break;
         }
+        parens_body = next;
     }
-    if depth != 0 || min_depth < 0 {
-        let excerpt: String = text.chars().take(180).collect();
+    // Also mask standalone Czech letter list items like ` a),` or ` c) ` or ` a)` at end
+    static STANDALONE_PISM_RE: OnceLock<Regex> = OnceLock::new();
+    let standalone_re = STANDALONE_PISM_RE.get_or_init(|| {
+        Regex::new(r"(?:^|[\s,])(?:[a-z]{1,2}\)|[1-9]\d?\))(?:[\s,.;:]|$)").unwrap()
+    });
+    for _ in 0..4 {
+        let next = standalone_re.replace_all(&parens_body, " ").to_string();
+        if next == parens_body {
+            break;
+        }
+        parens_body = next;
+    }
+
+    // 3a. Unbalanced parentheses (kernel-provable via Evidence.parens when Lean's unbalancedParens agrees!)
+    if lean_unbalanced_parens(&parens_body) {
+        // Use full text when short enough for fast Lean kernel reduction, else fall back to Mechanical
+        let char_len = text.chars().count();
+        let (excerpt, basis, evidence) = if char_len <= 320 && lean_unbalanced_parens(text) {
+            (text.to_string(), Basis::Proved, LeanEvidence::Parens)
+        } else {
+            let ex: String = text.chars().take(180).collect();
+            (
+                ex,
+                Basis::Mechanical,
+                LeanEvidence::CompilerNote {
+                    msg: format!("unbalanced parentheses in {}", citation),
+                },
+            )
+        };
         out.push(make_fault(
             FaultKind::Punctuation,
-            Basis::Proved,
+            basis,
             act,
             unit_key,
             subpath,
@@ -763,15 +813,12 @@ fn check_wording_text(
             &excerpt,
             "",
             "",
-            format!(
-                "Unbalanced parentheses in {} (final balance={}, min_depth={})",
-                citation, depth, min_depth
-            ),
+            format!("Unbalanced parentheses in {}", citation),
             "low",
             "unbalanced-parens",
             "punctuation",
             true,
-            Some(LeanEvidence::Parens),
+            Some(evidence),
         ));
     }
 

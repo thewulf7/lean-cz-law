@@ -1,0 +1,14 @@
+family,kind,basis,faults
+logic,circular,reading,60
+logic,conflictingDefinition,reading,2
+numbering,designationGap,proved,82
+numbering,duplicateDesignation,proved,208
+outdated,expired,mechanical,4
+outdated,staleName,mechanical,20
+reference,danglingRef,proved,256
+reference,refToInactive,mechanical,457
+reference,wrongReference,mechanical,4
+reference,wrongReference,proved,2
+wording,extraWord,mechanical,23
+wording,punctuation,mechanical,311
+wording,punctuation,proved,551

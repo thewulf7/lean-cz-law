@@ -1,0 +1,80 @@
+[
+  {
+    "family": "logic",
+    "kind": "circular",
+    "basis": "reading",
+    "faults": 60
+  },
+  {
+    "family": "logic",
+    "kind": "conflictingDefinition",
+    "basis": "reading",
+    "faults": 2
+  },
+  {
+    "family": "numbering",
+    "kind": "designationGap",
+    "basis": "proved",
+    "faults": 82
+  },
+  {
+    "family": "numbering",
+    "kind": "duplicateDesignation",
+    "basis": "proved",
+    "faults": 208
+  },
+  {
+    "family": "outdated",
+    "kind": "expired",
+    "basis": "mechanical",
+    "faults": 4
+  },
+  {
+    "family": "outdated",
+    "kind": "staleName",
+    "basis": "mechanical",
+    "faults": 20
+  },
+  {
+    "family": "reference",
+    "kind": "danglingRef",
+    "basis": "proved",
+    "faults": 256
+  },
+  {
+    "family": "reference",
+    "kind": "refToInactive",
+    "basis": "mechanical",
+    "faults": 457
+  },
+  {
+    "family": "reference",
+    "kind": "wrongReference",
+    "basis": "mechanical",
+    "faults": 4
+  },
+  {
+    "family": "reference",
+    "kind": "wrongReference",
+    "basis": "proved",
+    "faults": 2
+  },
+  {
+    "family": "wording",
+    "kind": "extraWord",
+    "basis": "mechanical",
+    "faults": 23
+  },
+  {
+    "family": "wording",
+    "kind": "punctuation",
+    "basis": "mechanical",
+    "faults": 311
+  },
+  {
+    "family": "wording",
+    "kind": "punctuation",
+    "basis": "proved",
+    "faults": 551
+  }
+]

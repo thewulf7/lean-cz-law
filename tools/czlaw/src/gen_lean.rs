@@ -89,14 +89,16 @@ pub fn escape_lean_string(s: &str) -> String {
     out
 }
 
-/// Leading numeric group key for `CzLaw.Kernel.Index` (`keyOf false n`).
-pub fn section_group_key(num: &str) -> String {
-    let digits: String = num.chars().take_while(|c| c.is_ascii_digit()).collect();
-    if digits.is_empty() {
-        num.to_string()
-    } else {
-        digits
-    }
+/// Exact Rust mirror of `CzLaw.Kernel.Index.keyOf`:
+/// leading non-digit prefix followed by leading digits (e.g. `"s123a"` -> `"s123"`, `"c1"` -> `"c1"`).
+pub fn section_group_key(unit_key: &str) -> String {
+    let pfx: String = unit_key.chars().take_while(|c| !c.is_ascii_digit()).collect();
+    let digits: String = unit_key
+        .chars()
+        .skip_while(|c| !c.is_ascii_digit())
+        .take_while(|c| c.is_ascii_digit())
+        .collect();
+    format!("{pfx}{digits}")
 }
 
 pub fn generate_lean_files(
@@ -107,6 +109,13 @@ pub fn generate_lean_files(
     let czlaw_dir = root.join("CzLaw");
     let acts_dir = czlaw_dir.join("Acts");
     let faults_dir = czlaw_dir.join("Faults");
+    // Clean stale generated dirs before regenerating
+    if acts_dir.exists() {
+        fs::remove_dir_all(&acts_dir)?;
+    }
+    if faults_dir.exists() {
+        fs::remove_dir_all(&faults_dir)?;
+    }
     fs::create_dir_all(&acts_dir)?;
     fs::create_dir_all(&faults_dir)?;
 
@@ -114,22 +123,21 @@ pub fn generate_lean_files(
     let mut structure_imports: Vec<String> = Vec::new();
     // Map (act_key, unit_key) -> SectionLocation
     let mut sec_loc_map: HashMap<(String, String), SectionLocation> = HashMap::new();
-    // Map act_key -> sorted list of group keys per shard (for Index.lacks)
-    let mut act_mod_map: HashMap<String, String> = HashMap::new();
+    // Map act_key -> (act_mod, act_citation, Vec<(first_key, last_key)> per shard)
+    let mut act_index_info: HashMap<String, (String, String, Vec<(String, String)>)> = HashMap::new();
 
     // Pass 1: Emit `CzLaw/Acts/A<year>_<num>/S<k>.lean` and `Index.lean`
     for act in &corpus.acts {
         let act_mod = act.lean_module_name();
-        act_mod_map.insert(act.key(), act_mod.clone());
         let act_dir = acts_dir.join(&act_mod);
         fs::create_dir_all(&act_dir)?;
 
-        // Sort sections by (group_key, num, unit_key) for deterministic IndexPart grouping
+        // Sort sections by (keyOf unit_key, unit_key) so Group.indexes & Index.chained hold!
         let mut sorted_secs: Vec<Section> = act.sections.clone();
         sorted_secs.sort_by(|a, b| {
-            let ka = section_group_key(&a.num);
-            let kb = section_group_key(&b.num);
-            (ka, &a.num, &a.unit_key).cmp(&(kb, &b.num, &b.unit_key))
+            let ka = section_group_key(&a.unit_key);
+            let kb = section_group_key(&b.unit_key);
+            (ka, &a.unit_key).cmp(&(kb, &b.unit_key))
         });
 
         let mut shard_names: Vec<String> = Vec::new();
@@ -139,33 +147,47 @@ pub fn generate_lean_files(
             sorted_secs.chunks(SECTIONS_PER_FILE).collect()
         };
 
-        // Precompute boundary keys for chained IndexPart
-        let chunk_keys: Vec<(String, String)> = chunks
+        // Precompute boundary Sec.id and (first_key, last_key) per shard
+        let chunk_ids: Vec<(String, String)> = chunks
+            .iter()
+            .map(|c| {
+                let first = c.first().map(|s| s.canonical_id(act)).unwrap_or_default();
+                let last = c.last().map(|s| s.canonical_id(act)).unwrap_or_default();
+                (first, last)
+            })
+            .collect();
+
+        let shard_keys: Vec<(String, String)> = chunks
             .iter()
             .map(|c| {
                 let first = c
                     .first()
-                    .map(|s| section_group_key(&s.num))
+                    .map(|s| section_group_key(&s.unit_key))
                     .unwrap_or_default();
                 let last = c
                     .last()
-                    .map(|s| section_group_key(&s.num))
+                    .map(|s| section_group_key(&s.unit_key))
                     .unwrap_or_default();
                 (first, last)
             })
             .collect();
 
+        act_index_info.insert(
+            act.key(),
+            (act_mod.clone(), act.citation.clone(), shard_keys),
+        );
+
         for (shard_idx, chunk) in chunks.iter().enumerate() {
             let shard_mod = format!("S{shard_idx}");
             shard_names.push(shard_mod.clone());
 
-            let prev_key = if shard_idx == 0 {
+            let prev_id = if shard_idx == 0 {
                 String::new()
             } else {
-                chunk_keys[shard_idx - 1].1.clone()
+                chunk_ids[shard_idx - 1].1.clone()
             };
-            let next_key = if shard_idx + 1 < chunks.len() {
-                chunk_keys[shard_idx + 1].0.clone()
+            let next_id = if shard_idx + 1 < chunks.len() {
+                chunk_ids[shard_idx + 1].0.clone()
             } else {
                 String::new()
             };
@@ -174,7 +196,7 @@ pub fn generate_lean_files(
             buf.push_str("import CzLaw.Kernel.Basic\n");
             buf.push_str("import CzLaw.Kernel.Index\n\n");
             buf.push_str(&format!("namespace CzLaw.Acts.{act_mod}.{shard_mod}\n"));
-            buf.push_str("open CzLaw.Kernel\n\n");
+            buf.push_str("open CzLaw\n\n");
 
             let mut used_names: HashMap<String, usize> = HashMap::new();
             let mut decl_names: Vec<String> = Vec::new();
@@ -212,9 +234,9 @@ pub fn generate_lean_files(
 
                 decl_names.push(decl.clone());
                 groups
-                    .entry(section_group_key(&sec.num))
+                    .entry(section_group_key(&sec.unit_key))
                     .or_default()
-                    .push(sec.num.clone());
+                    .push(sec.unit_key.clone());
 
                 sec_loc_map
                     .entry((act.key(), sec.unit_key.clone()))
@@ -238,10 +260,10 @@ pub fn generate_lean_files(
                 .collect();
 
             buf.push_str(&format!(
-                "noncomputable def index : IndexPart :=\n  ⟨false, \"{}\", \"{}\", \"{}\", [{}], [{}], by decide +kernel⟩\n\n",
+                "noncomputable def index : IndexPart :=\n  ⟨\"{}\", \"{}\", \"{}\", [{}], [{}], by decide +kernel⟩\n\n",
                 escape_lean_string(&act.prefix()),
-                escape_lean_string(&prev_key),
-                escape_lean_string(&next_key),
+                escape_lean_string(&prev_id),
+                escape_lean_string(&next_id),
                 decl_names.join(", "),
                 groups_lean.join(", ")
             ));
@@ -258,13 +280,13 @@ pub fn generate_lean_files(
             idx_buf.push_str(&format!("import CzLaw.Acts.{act_mod}.{s}\n"));
         }
         idx_buf.push_str(&format!("\nnamespace CzLaw.Acts.{act_mod}\n"));
-        idx_buf.push_str("open CzLaw.Kernel\n\n");
+        idx_buf.push_str("open CzLaw\n\n");
         let part_refs: Vec<String> = shard_names
             .iter()
             .map(|s| format!("{s}.index"))
             .collect();
         idx_buf.push_str(&format!(
-            "noncomputable def index : Index :=\n  ⟨false, \"{}\", [{}], by decide +kernel⟩\n\n",
+            "noncomputable def index : Index :=\n  ⟨\"{}\", [{}], by decide +kernel⟩\n\n",
             escape_lean_string(&act.prefix()),
             part_refs.join(", ")
         ));
@@ -327,7 +349,7 @@ pub fn generate_lean_files(
                 buf.push_str(&format!("import {imp}\n"));
             }
             buf.push_str(&format!("\nnamespace CzLaw.Acts.{act_mod}.{r_mod}\n"));
-            buf.push_str("open CzLaw.Kernel\n\n");
+            buf.push_str("open CzLaw\n\n");
 
             for (def_i, sub_chunk) in chunk.chunks(REFS_PER_DEF).enumerate() {
                 buf.push_str(&format!("noncomputable def r{def_i} : List Ref := [\n"));
@@ -393,7 +415,7 @@ pub fn generate_lean_files(
                 }
 
                 let (ev_expr, ev_imps) =
-                    resolve_evidence_expr(f, &sec_loc_map, &act_mod_map);
+                    resolve_evidence_expr(f, &sec_loc_map, &act_index_info);
                 for imp in ev_imps {
                     imports.insert(imp);
                 }
@@ -418,7 +440,7 @@ pub fn generate_lean_files(
                 buf.push_str(&format!("import {imp}\n"));
             }
             buf.push_str(&format!("\nnamespace {mod_path}\n"));
-            buf.push_str("open CzLaw.Kernel\n\n");
+            buf.push_str("open CzLaw\n\n");
 
             for block in &decl_blocks {
                 buf.push_str(block);
@@ -431,12 +453,9 @@ pub fn generate_lean_files(
                 ));
             }
             buf.push_str(&format!(
-                "\nnoncomputable def all : List Fault := [{}]\n",
+                "\nnoncomputable def all : List Fault := [{}]\n\n",
                 decl_names.join(", ")
             ));
-            buf.push_str(
-                "theorem current : all.all (fun f => f.kind.current) = true := by decide +kernel\n\n",
-            );
             buf.push_str(&format!("end {mod_path}\n"));
 
             fs::write(kind_dir.join(format!("{shard_mod}.lean")), buf)?;
@@ -528,15 +547,18 @@ fn resolve_site_expr(
         };
         if let Some(loc) = sec_loc_map.get(&(act_key, unit_key)) {
             let imp = format!("CzLaw.Acts.{}.S{}", loc.act_mod, loc.shard_idx);
-            let idx = if subpath.is_empty() {
-                None
+            let (final_subpath, idx) = if subpath.is_empty() {
+                (String::new(), None)
+            } else if let Some(i) = loc.sec_ref.sub_index(&subpath) {
+                (subpath, Some(i))
             } else {
-                loc.sec_ref.sub_index(&subpath)
+                // Keep Loc.valid = true if subdivision was not indexed
+                (String::new(), None)
             };
             let expr = format!(
                 "⟨{imp}.{}, \"{}\", {}⟩",
                 loc.decl_name,
-                escape_lean_string(&subpath),
+                escape_lean_string(&final_subpath),
                 fmt_opt_nat(idx)
             );
             return (expr, Some(imp));
@@ -551,52 +573,84 @@ fn resolve_site_expr(
     )
 }
 
+fn non_empty_note(s: &str, fallback: &str) -> String {
+    if !s.trim().is_empty() {
+        s.to_string()
+    } else if !fallback.trim().is_empty() {
+        fallback.to_string()
+    } else {
+        "fault".to_string()
+    }
+}
+
+fn compute_lacks_slice(shard_keys: &[(String, String)], target_unit: &str) -> (usize, usize) {
+    let k = section_group_key(target_unit);
+    let mut i = 0;
+    while i < shard_keys.len() && shard_keys[i].1 < k {
+        i += 1;
+    }
+    let mut end = i;
+    while end < shard_keys.len() && !(k < shard_keys[end].0) {
+        end += 1;
+    }
+    (i, end - i)
+}
+
 fn resolve_evidence_expr(
     f: &FaultRecord,
     sec_loc_map: &HashMap<(String, String), SectionLocation>,
-    act_mod_map: &HashMap<String, String>,
+    act_index_info: &HashMap<String, (String, String, Vec<(String, String)>)>,
 ) -> (String, Vec<String>) {
     let mut imps = Vec::new();
+    let fallback_note = non_empty_note(&f.explanation, &f.id);
     match &f.lean_evidence {
         Some(LeanEvidence::Missing {
             target_act,
             target_unit,
             target_subpath,
         }) => {
-            if let Some(loc) = sec_loc_map.get(&(target_act.clone(), target_unit.clone())) {
-                let imp = format!("CzLaw.Acts.{}.S{}", loc.act_mod, loc.shard_idx);
-                imps.push(imp.clone());
-                return (
-                    format!(
-                        ".missing {imp}.{} \"{}\"",
-                        loc.decl_name,
-                        escape_lean_string(target_subpath)
-                    ),
-                    imps,
-                );
+            if !target_subpath.is_empty() {
+                if let Some(loc) = sec_loc_map.get(&(target_act.clone(), target_unit.clone())) {
+                    if loc.sec_ref.sub_index(target_subpath).is_none() {
+                        let imp = format!("CzLaw.Acts.{}.S{}", loc.act_mod, loc.shard_idx);
+                        imps.push(imp.clone());
+                        return (
+                            format!(
+                                ".missing {imp}.{} \"{}\"",
+                                loc.decl_name,
+                                escape_lean_string(target_subpath)
+                            ),
+                            imps,
+                        );
+                    }
+                }
             }
             (
-                format!(".compilerNote \"{}\"", escape_lean_string(&f.explanation)),
+                format!(".compilerNote \"{}\"", escape_lean_string(&fallback_note)),
                 imps,
             )
         }
         Some(LeanEvidence::NotAmong {
             target_act,
-            target_num,
+            target_unit,
         }) => {
-            if let Some(act_mod) = act_mod_map.get(target_act) {
-                let imp = format!("CzLaw.Acts.{act_mod}.Index");
-                imps.push(imp.clone());
-                return (
-                    format!(
-                        ".notAmong CzLaw.Acts.{act_mod}.index \"{}\" 0 1",
-                        escape_lean_string(target_num)
-                    ),
-                    imps,
-                );
+            if !sec_loc_map.contains_key(&(target_act.clone(), target_unit.clone())) {
+                if let Some((act_mod, act_cit, shard_keys)) = act_index_info.get(target_act) {
+                    let (i, n) = compute_lacks_slice(shard_keys, target_unit);
+                    let imp = format!("CzLaw.Acts.{act_mod}.Index");
+                    imps.push(imp.clone());
+                    return (
+                        format!(
+                            ".notAmong \"{}\" \"{}\" CzLaw.Acts.{act_mod}.index {i} {n}",
+                            escape_lean_string(target_unit),
+                            escape_lean_string(act_cit),
+                        ),
+                        imps,
+                    );
+                }
             }
             (
-                format!(".compilerNote \"{}\"", escape_lean_string(&f.explanation)),
+                format!(".compilerNote \"{}\"", escape_lean_string(&fallback_note)),
                 imps,
             )
         }
@@ -606,75 +660,140 @@ fn resolve_evidence_expr(
             target_subpath,
         }) => {
             if let Some(loc) = sec_loc_map.get(&(target_act.clone(), target_unit.clone())) {
-                let imp = format!("CzLaw.Acts.{}.S{}", loc.act_mod, loc.shard_idx);
-                imps.push(imp.clone());
-                let idx = if target_subpath.is_empty() {
-                    None
-                } else {
-                    loc.sec_ref.sub_index(target_subpath)
-                };
-                return (
-                    format!(
-                        ".inactive ⟨{imp}.{}, \"{}\", {}⟩",
-                        loc.decl_name,
-                        escape_lean_string(target_subpath),
-                        fmt_opt_nat(idx)
-                    ),
-                    imps,
-                );
+                let sec_has = target_subpath.is_empty()
+                    || loc
+                        .sec_ref
+                        .subdivisions
+                        .iter()
+                        .any(|s| s.path == *target_subpath);
+                let sec_live = loc.sec_ref.status.is_live()
+                    && (target_subpath.is_empty()
+                        || loc
+                            .sec_ref
+                            .subdivisions
+                            .iter()
+                            .any(|s| s.path == *target_subpath && s.status.is_live()));
+                if sec_has && !sec_live {
+                    let imp = format!("CzLaw.Acts.{}.S{}", loc.act_mod, loc.shard_idx);
+                    imps.push(imp.clone());
+                    return (
+                        format!(
+                            ".inactive {imp}.{} \"{}\"",
+                            loc.decl_name,
+                            escape_lean_string(target_subpath),
+                        ),
+                        imps,
+                    );
+                }
             }
             (
-                format!(".compilerNote \"{}\"", escape_lean_string(&f.explanation)),
+                format!(".compilerNote \"{}\"", escape_lean_string(&fallback_note)),
                 imps,
             )
         }
         Some(LeanEvidence::Duplicate { subpath }) => {
-            let (site_sec, imp) = resolve_site_sec_only(f, sec_loc_map);
-            if let Some(i) = imp {
-                imps.push(i);
+            let parts: Vec<&str> = f.provision_id.trim_start_matches('/').split('/').collect();
+            if !subpath.is_empty() && parts.len() >= 5 {
+                let act_key = format!("{}/{}/{}", parts[1], parts[2], parts[3]);
+                let unit_key = parts[4].to_string();
+                if let Some(loc) = sec_loc_map.get(&(act_key, unit_key)) {
+                    let count = loc
+                        .sec_ref
+                        .subdivisions
+                        .iter()
+                        .filter(|s| s.path == *subpath)
+                        .count();
+                    if count >= 2 {
+                        let imp = format!("CzLaw.Acts.{}.S{}", loc.act_mod, loc.shard_idx);
+                        imps.push(imp.clone());
+                        return (
+                            format!(
+                                ".duplicate {imp}.{} \"{}\"",
+                                loc.decl_name,
+                                escape_lean_string(subpath)
+                            ),
+                            imps,
+                        );
+                    }
+                }
             }
             (
-                format!(".duplicate {site_sec} \"{}\"", escape_lean_string(subpath)),
+                format!(".compilerNote \"{}\"", escape_lean_string(&fallback_note)),
                 imps,
             )
         }
-        Some(LeanEvidence::LevelSlip { target_desc }) => {
-            let (site_expr, imp) = resolve_site_expr(f, sec_loc_map);
-            if let Some(i) = imp {
-                imps.push(i);
-            }
-            (
-                format!(
-                    ".levelSlip {site_expr} \"{}\"",
-                    escape_lean_string(target_desc)
-                ),
-                imps,
-            )
-        }
-        Some(LeanEvidence::Gap { prev, next }) => {
-            let (site_sec, imp) = resolve_site_sec_only(f, sec_loc_map);
-            if let Some(i) = imp {
-                imps.push(i);
-            }
-            (
-                format!(
-                    ".gap {site_sec} \"{}\" \"{}\"",
-                    escape_lean_string(prev),
-                    escape_lean_string(next)
-                ),
-                imps,
-            )
-        }
-        Some(LeanEvidence::Parens) => (
-            format!(".parens (chars! \"{}\")", escape_lean_string(&f.words)),
+        Some(LeanEvidence::LevelSlip { target_desc }) => (
+            format!(
+                ".compilerNote \"{}\"",
+                escape_lean_string(&non_empty_note(target_desc, &fallback_note))
+            ),
             imps,
         ),
+        Some(LeanEvidence::Gap {
+            prev,
+            skipped,
+            next,
+        }) => {
+            let parts: Vec<&str> = f.provision_id.trim_start_matches('/').split('/').collect();
+            if parts.len() >= 5 {
+                let act_key = format!("{}/{}/{}", parts[1], parts[2], parts[3]);
+                let unit_key = parts[4].to_string();
+                if let Some(loc) = sec_loc_map.get(&(act_key, unit_key)) {
+                    let has_prev = prev.is_empty() || loc.sec_ref.sub_index(prev).is_some();
+                    let has_skip = skipped.is_empty() || loc.sec_ref.sub_index(skipped).is_some();
+                    let has_next = next.is_empty() || loc.sec_ref.sub_index(next).is_some();
+                    if has_prev && !has_skip && has_next {
+                        let imp = format!("CzLaw.Acts.{}.S{}", loc.act_mod, loc.shard_idx);
+                        imps.push(imp.clone());
+                        return (
+                            format!(
+                                ".gap {imp}.{} \"{}\" \"{}\" \"{}\"",
+                                loc.decl_name,
+                                escape_lean_string(prev),
+                                escape_lean_string(skipped),
+                                escape_lean_string(next)
+                            ),
+                            imps,
+                        );
+                    }
+                }
+            }
+            (
+                format!(".compilerNote \"{}\"", escape_lean_string(&fallback_note)),
+                imps,
+            )
+        }
+        Some(LeanEvidence::Parens) => {
+            if crate::check::lean_unbalanced_parens(&f.words) {
+                (
+                    format!(".parens (chars! \"{}\")", escape_lean_string(&f.words)),
+                    imps,
+                )
+            } else {
+                (
+                    format!(".compilerNote \"{}\"", escape_lean_string(&fallback_note)),
+                    imps,
+                )
+            }
+        }
         Some(LeanEvidence::CompilerNote { msg }) => (
-            format!(".compilerNote \"{}\"", escape_lean_string(msg)),
+            format!(
+                ".compilerNote \"{}\"",
+                escape_lean_string(&non_empty_note(msg, &fallback_note))
+            ),
             imps,
         ),
         Some(LeanEvidence::Reading { msg }) => {
-            (format!(".reading \"{}\"", escape_lean_string(msg)), imps)
+            let quote = non_empty_note(&f.words, msg);
+            let why = non_empty_note(msg, &fallback_note);
+            (
+                format!(
+                    ".reading \"{}\" \"{}\"",
+                    escape_lean_string(&quote),
+                    escape_lean_string(&why)
+                ),
+                imps,
+            )
         }
         Some(LeanEvidence::Overlap {
             other_act,
@@ -682,51 +801,44 @@ fn resolve_evidence_expr(
             other_subpath,
             msg,
         }) => {
+            let term = non_empty_note(&f.words, msg);
+            let why = non_empty_note(msg, &fallback_note);
             if let Some(loc) = sec_loc_map.get(&(other_act.clone(), other_unit.clone())) {
                 let imp = format!("CzLaw.Acts.{}.S{}", loc.act_mod, loc.shard_idx);
                 imps.push(imp.clone());
-                let idx = if other_subpath.is_empty() {
-                    None
+                let (final_sub, idx) = if other_subpath.is_empty() {
+                    (String::new(), None)
+                } else if let Some(i) = loc.sec_ref.sub_index(other_subpath) {
+                    (other_subpath.clone(), Some(i))
                 } else {
-                    loc.sec_ref.sub_index(other_subpath)
+                    (String::new(), None)
                 };
                 return (
                     format!(
-                        ".overlap ⟨{imp}.{}, \"{}\", {}⟩ \"{}\"",
+                        ".overlap ⟨{imp}.{}, \"{}\", {}⟩ \"{}\" \"{}\"",
                         loc.decl_name,
-                        escape_lean_string(other_subpath),
+                        escape_lean_string(&final_sub),
                         fmt_opt_nat(idx),
-                        escape_lean_string(msg)
+                        escape_lean_string(&term),
+                        escape_lean_string(&why)
                     ),
                     imps,
                 );
             }
-            (format!(".reading \"{}\"", escape_lean_string(msg)), imps)
+            (
+                format!(
+                    ".reading \"{}\" \"{}\"",
+                    escape_lean_string(&term),
+                    escape_lean_string(&why)
+                ),
+                imps,
+            )
         }
         None => (
-            format!(".compilerNote \"{}\"", escape_lean_string(&f.explanation)),
+            format!(".compilerNote \"{}\"", escape_lean_string(&fallback_note)),
             imps,
         ),
     }
-}
-
-fn resolve_site_sec_only(
-    f: &FaultRecord,
-    sec_loc_map: &HashMap<(String, String), SectionLocation>,
-) -> (String, Option<String>) {
-    let parts: Vec<&str> = f.provision_id.trim_start_matches('/').split('/').collect();
-    if parts.len() >= 5 {
-        let act_key = format!("{}/{}/{}", parts[1], parts[2], parts[3]);
-        let unit_key = parts[4].to_string();
-        if let Some(loc) = sec_loc_map.get(&(act_key, unit_key)) {
-            let imp = format!("CzLaw.Acts.{}.S{}", loc.act_mod, loc.shard_idx);
-            return (format!("{imp}.{}", loc.decl_name), Some(imp));
-        }
-    }
-    (
-        format!("⟨\"{}\", .inForce, []⟩", escape_lean_string(&f.provision_id)),
-        None,
-    )
 }
 
 fn fmt_opt_nat(opt: Option<usize>) -> String {

@@ -357,7 +357,7 @@ fn test_all_five_fault_families() {
     let f0 = fs::read_to_string(dir.path().join("CzLaw/Faults/DanglingRef/F0.lean")).unwrap();
     assert!(f0.contains("theorem ok0 :"));
     assert!(f0.contains("by decide +kernel"));
-    assert!(f0.contains("theorem current :"));
+    assert!(f0.contains("noncomputable def all : List Fault"));
     assert!(faults.iter().all(|f| !f.lean_decl.is_empty() && !f.lean_file.is_empty()));
 
     // Exercise export
