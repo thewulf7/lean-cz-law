@@ -1,0 +1,373 @@
+openapi: 3.1.0
+info:
+  title: "Žurnálka (zurnalka.cz) Interactive Review API"
+  version: "1.0.0"
+  description: >
+    Native Rust/Axum 0.8 API for user accounts, PR-style finding reviews,
+    community-suggested findings, and moderation on zurnalka.cz.
+servers:
+  - url: https://zurnalka.cz
+  - url: http://localhost:8088
+
+paths:
+  /healthz:
+    get:
+      summary: Health check (DB + static assets ready)
+      responses:
+        "200":
+          description: "ok"
+
+  /api/v1/auth/providers:
+    get:
+      summary: List enabled authentication providers
+      responses:
+        "200":
+          description: "JSON object with local and github booleans"
+
+  /api/v1/auth/register:
+    post:
+      summary: Register a new user (role=user) and set HttpOnly session cookie
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, display_name, password]
+              properties:
+                email:
+                  type: string
+                  format: email
+                display_name:
+                  type: string
+                  minLength: 2
+                  maxLength: 40
+                password:
+                  type: string
+                  minLength: 10
+                  maxLength: 128
+                bio:
+                  type: string
+                  maxLength: 240
+      responses:
+        "201":
+          description: Created user profile
+        "400":
+          description: Validation error
+        "409":
+          description: Email or display name already taken
+        "429":
+          description: Rate limited
+
+  /api/v1/auth/login:
+    post:
+      summary: Sign in with email and password
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, password]
+              properties:
+                email:
+                  type: string
+                password:
+                  type: string
+      responses:
+        "200":
+          description: Signed in, session cookie set
+        "401":
+          description: Invalid credentials (generic)
+        "403":
+          description: Account suspended
+        "429":
+          description: Rate limited
+
+  /api/v1/auth/logout:
+    post:
+      summary: Revoke current session and clear cookie
+      responses:
+        "204":
+          description: Logged out
+
+  /api/v1/auth/me:
+    get:
+      summary: Get currently signed-in user (or 401 if anonymous)
+      responses:
+        "200":
+          description: Private self profile (includes email, role, bio)
+        "401":
+          description: Not signed in
+    patch:
+      summary: Update own display_name, bio, or password (requires current_password for password change)
+      responses:
+        "200":
+          description: Updated profile
+        "400":
+          description: Validation error
+        "401":
+          description: Unauthorized
+
+  /api/v1/auth/github/start:
+    get:
+      summary: Start optional GitHub OAuth flow (501 if not configured)
+      responses:
+        "302":
+          description: Redirect to GitHub authorize
+        "501":
+          description: GitHub OAuth not configured
+
+  /api/v1/auth/github/callback:
+    get:
+      summary: Complete GitHub OAuth flow and issue session cookie
+      responses:
+        "302":
+          description: Redirect back to /
+
+  /api/v1/findings/summary:
+    get:
+      summary: Bulk review counts (comments + verdict tallies) keyed by fault_id for explorer badges
+      responses:
+        "200":
+          description: "Map of fault_id to comment_count, verdict tallies, and locked flag"
+
+  /api/v1/findings/{fault_id}/thread:
+    get:
+      summary: Fetch public comments, replies, vote counts, verdict tally, lock status, and caller verdict/votes
+      parameters:
+        - name: fault_id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Thread payload
+
+  /api/v1/findings/{fault_id}/comments:
+    post:
+      summary: Post top-level comment or reply (with optional PR-style verdict)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [body]
+              properties:
+                body:
+                  type: string
+                  minLength: 1
+                  maxLength: 4000
+                parent_id:
+                  type: string
+                  nullable: true
+                verdict:
+                  type: string
+                  nullable: true
+                  enum: [confirm, false_positive, needs_context, fixed_in_amendment]
+      responses:
+        "201":
+          description: Created comment
+        "401":
+          description: Sign-in required
+        "423":
+          description: Thread locked
+
+  /api/v1/findings/{fault_id}/verdict:
+    put:
+      summary: Set or update caller's active review verdict on a finding
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [verdict]
+              properties:
+                verdict:
+                  type: string
+                  enum: [confirm, false_positive, needs_context, fixed_in_amendment]
+      responses:
+        "200":
+          description: Updated verdict tally
+
+  /api/v1/comments/{comment_id}:
+    patch:
+      summary: Edit own comment body
+      responses:
+        "200":
+          description: Updated comment
+        "403":
+          description: Not comment author
+    delete:
+      summary: Soft-delete own comment
+      responses:
+        "204":
+          description: Deleted
+        "403":
+          description: Not comment author
+
+  /api/v1/comments/{comment_id}/vote:
+    post:
+      summary: Toggle caller's upvote on a comment
+      responses:
+        "200":
+          description: "JSON object with voted boolean and votes integer"
+
+  /api/v1/comments/{comment_id}/moderate:
+    post:
+      summary: Hide or restore a comment (reviewer/admin only)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [action, reason]
+              properties:
+                action:
+                  type: string
+                  enum: [hide, restore]
+                reason:
+                  type: string
+                  minLength: 3
+                  maxLength: 500
+      responses:
+        "200":
+          description: Updated comment
+        "403":
+          description: Reviewer or admin role required
+
+  /api/v1/threads/{target_type}/{target_id}/lock:
+    post:
+      summary: Lock or unlock a thread (reviewer/admin only)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [locked]
+              properties:
+                locked:
+                  type: boolean
+                reason:
+                  type: string
+                  maxLength: 500
+      responses:
+        "200":
+          description: Lock status
+        "403":
+          description: Reviewer or admin role required
+
+  /api/v1/suggestions:
+    get:
+      summary: List community-suggested findings (public sees approved and pending)
+      responses:
+        "200":
+          description: List of suggestions
+    post:
+      summary: Submit a new Czech statutory finding proposal (signed-in users)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [act_citation, provision_citation, official_url, words, family, kind, explanation]
+              properties:
+                act_citation:
+                  type: string
+                provision_citation:
+                  type: string
+                official_url:
+                  type: string
+                  format: uri
+                words:
+                  type: string
+                  minLength: 5
+                  maxLength: 2000
+                family:
+                  type: string
+                  enum: [reference, numbering, wording, logic, outdated]
+                kind:
+                  type: string
+                explanation:
+                  type: string
+                  minLength: 10
+                  maxLength: 4000
+      responses:
+        "201":
+          description: Created pending suggestion
+        "400":
+          description: Validation error (e.g. non-e-sbirka URL)
+
+  /api/v1/suggestions/{suggestion_id}/decision:
+    post:
+      summary: Approve or reject a community submission (reviewer/admin only)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [decision]
+              properties:
+                decision:
+                  type: string
+                  enum: [approved, rejected]
+                note:
+                  type: string
+                  maxLength: 1000
+      responses:
+        "200":
+          description: Updated suggestion
+        "400":
+          description: Missing note on reject
+        "403":
+          description: Reviewer or admin role required
+
+  /api/v1/admin/users:
+    get:
+      summary: List users for role and suspension management (admin only)
+      responses:
+        "200":
+          description: User list (admin-only view)
+        "403":
+          description: Admin role required
+
+  /api/v1/admin/users/{user_id}:
+    patch:
+      summary: Change user role or suspend/unsuspend account (admin only)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                role:
+                  type: string
+                  enum: [user, reviewer, admin]
+                status:
+                  type: string
+                  enum: [active, suspended]
+                reason:
+                  type: string
+                  maxLength: 500
+      responses:
+        "200":
+          description: Updated user
+        "403":
+          description: Admin role required
+
+  /api/v1/admin/audit:
+    get:
+      summary: Recent moderation audit events (reviewer/admin only)
+      responses:
+        "200":
+          description: Audit log entries
+        "403":
+          description: Reviewer or admin role required
