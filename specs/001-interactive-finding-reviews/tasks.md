@@ -128,7 +128,7 @@
 - [X] T027 Re-render `results/` via `node web/render_site.mjs --results-dir results` and run all pre-merge quality gates (`cd tools/zurnalka-api && cargo fmt --all && cargo test && cargo build --release`, `cd tools/czlaw && cargo test`, `node --check web/app.js web/render_site.mjs`, `./tools/run_lake.sh && ./tools/audit.sh`)
 - [X] T028 Update `README.md` with interactive review architecture, environment variables (`ZURNALKA_ADMIN_*`, optional `GITHUB_CLIENT_*`), and homelab persistent volume notes in `README.md`
 - [X] T029 Commit all changes cleanly to `main`, push to `https://github.com/thewulf7/lean-cz-law`, and update GitHub issue `#5`
-- [ ] T030 Deploy updated `zurnalka-czlaw` container to `homyak` (`~/docker/zurnalka`, configuring operator admin credentials in untracked `.env`), verify live `https://zurnalka.cz/healthz`, `https://zurnalka.cz/api/v1/auth/providers`, and `https://zurnalka.cz/api/v1/findings/summary`, and close GitHub issue `#5`
+- [X] T030 Deploy updated `zurnalka-czlaw` container to `homyak` (`~/docker/zurnalka`, configuring operator admin credentials in untracked `.env`), verify live `https://zurnalka.cz/healthz`, `https://zurnalka.cz/api/v1/auth/providers`, and `https://zurnalka.cz/api/v1/findings/summary`, and close GitHub issue `#5`
 
 ---
 
