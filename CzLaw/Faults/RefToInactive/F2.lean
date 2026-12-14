@@ -10,6 +10,78 @@ import CzLaw.Acts.A2012_89.S7
 namespace CzLaw.Faults.RefToInactive.F2
 open CzLaw
 
+noncomputable def f_0f85035e7b53 : Fault :=
+  { id := "f_0f85035e7b53"
+    kind := .refToInactive
+    site := ⟨CzLaw.Acts.A2009_280.S0.s265, "1", some 0⟩
+    words := "Zákon č. 337/1992 Sb., o správě daní a poplatků"
+    evidence := .compilerNote "target act 337/1992 Sb. repealed on 2011-01-01"
+    note := "Active provision § 265 bod 1 zákona č. 280/2009 Sb. references repealed act 337/1992 Sb. (repealed/ended 2011-01-01)" }
+
+noncomputable def f_32e62ef2ed18 : Fault :=
+  { id := "f_32e62ef2ed18"
+    kind := .refToInactive
+    site := ⟨CzLaw.Acts.A2009_280.S0.s265, "2", some 1⟩
+    words := "zákon č. 337/1992 Sb., o správě daní a poplatků"
+    evidence := .compilerNote "target act 337/1992 Sb. repealed on 2011-01-01"
+    note := "Active provision § 265 bod 2 zákona č. 280/2009 Sb. references repealed act 337/1992 Sb. (repealed/ended 2011-01-01)" }
+
+noncomputable def f_8d7ebe80fd0e : Fault :=
+  { id := "f_8d7ebe80fd0e"
+    kind := .refToInactive
+    site := ⟨CzLaw.Acts.A2009_280.S0.s265, "2", some 1⟩
+    words := "Zákon č. 255/1994 Sb."
+    evidence := .compilerNote "target act 255/1994 Sb. repealed on 2011-01-01"
+    note := "Active provision § 265 bod 2 zákona č. 280/2009 Sb. references repealed act 255/1994 Sb. (repealed/ended 2011-01-01)" }
+
+noncomputable def f_01b127f3673d : Fault :=
+  { id := "f_01b127f3673d"
+    kind := .refToInactive
+    site := ⟨CzLaw.Acts.A2009_280.S0.s265, "3", some 2⟩
+    words := "zákon č. 337/1992 Sb., o správě daní a poplatků"
+    evidence := .compilerNote "target act 337/1992 Sb. repealed on 2011-01-01"
+    note := "Active provision § 265 bod 3 zákona č. 280/2009 Sb. references repealed act 337/1992 Sb. (repealed/ended 2011-01-01)" }
+
+noncomputable def f_061cc90a77b8 : Fault :=
+  { id := "f_061cc90a77b8"
+    kind := .refToInactive
+    site := ⟨CzLaw.Acts.A2009_280.S0.s265, "3", some 2⟩
+    words := "Zákon č. 323/1996 Sb."
+    evidence := .compilerNote "target act 323/1996 Sb. repealed on 2011-01-01"
+    note := "Active provision § 265 bod 3 zákona č. 280/2009 Sb. references repealed act 323/1996 Sb. (repealed/ended 2011-01-01)" }
+
+noncomputable def f_2ade81d06abc : Fault :=
+  { id := "f_2ade81d06abc"
+    kind := .refToInactive
+    site := ⟨CzLaw.Acts.A2009_280.S0.s265, "4", some 3⟩
+    words := "Vyhláška č. 299/1993 Sb., kterou se zmocňují územní finanční orgány k promíjení příslušenství daně"
+    evidence := .compilerNote "target act 299/1993 Sb. repealed on 2011-01-01"
+    note := "Active provision § 265 bod 4 zákona č. 280/2009 Sb. references repealed act 299/1993 Sb. (repealed/ended 2011-01-01)" }
+
+noncomputable def f_9c1a74ee23fe : Fault :=
+  { id := "f_9c1a74ee23fe"
+    kind := .refToInactive
+    site := ⟨CzLaw.Acts.A2009_280.S0.s265, "5", some 4⟩
+    words := "Vyhláška č. 209/2003 Sb., kterou se mění vyhláška č. 299/1993 Sb., kterou se zmocňují územní finanční orgány k promíjení příslušenství daně"
+    evidence := .compilerNote "target act 209/2003 Sb. repealed on 2011-01-01"
+    note := "Active provision § 265 bod 5 zákona č. 280/2009 Sb. references repealed act 209/2003 Sb. (repealed/ended 2011-01-01)" }
+
+noncomputable def f_d2a145d2e8c1 : Fault :=
+  { id := "f_d2a145d2e8c1"
+    kind := .refToInactive
+    site := ⟨CzLaw.Acts.A2009_280.S0.s265, "6", some 5⟩
+    words := "Vyhláška č. 25/1994 Sb., o formě provádění evidence daní a o převodu daní jejich příjemcům"
+    evidence := .compilerNote "target act 25/1994 Sb. repealed on 2011-01-01"
+    note := "Active provision § 265 bod 6 zákona č. 280/2009 Sb. references repealed act 25/1994 Sb. (repealed/ended 2011-01-01)" }
+
+noncomputable def f_778cff680804 : Fault :=
+  { id := "f_778cff680804"
+    kind := .refToInactive
+    site := ⟨CzLaw.Acts.A2009_280.S0.s265, "7", some 6⟩
+    words := "vyhláška č. 25/1994 Sb., o formě provádění evidence daní a o převodu daní jejich příjemcům"
+    evidence := .compilerNote "target act 25/1994 Sb. repealed on 2011-01-01"
+    note := "Active provision § 265 bod 7 zákona č. 280/2009 Sb. references repealed act 25/1994 Sb. (repealed/ended 2011-01-01)" }
+
 noncomputable def f_ff6b435083bf : Fault :=
   { id := "f_ff6b435083bf"
     kind := .refToInactive
@@ -738,89 +810,17 @@ noncomputable def f_98f098603ecb : Fault :=
     evidence := .compilerNote "target act 248/1995 Sb. repealed on 2014-01-01"
     note := "Active provision § 3080 bod 163 zákona č. 89/2012 Sb. references repealed act 248/1995 Sb. (repealed/ended 2014-01-01)" }
 
-noncomputable def f_c0f2ba2edb0e : Fault :=
-  { id := "f_c0f2ba2edb0e"
-    kind := .refToInactive
-    site := ⟨CzLaw.Acts.A2012_89.S7.s3080, "164", some 163⟩
-    words := "Zákon č. 208/2002 Sb., kterým se mění zákon č. 248/1995 Sb., o obecně prospěšných společnostech a o změně a doplnění některých zákonů"
-    evidence := .compilerNote "target act 208/2002 Sb. repealed on 2014-01-01"
-    note := "Active provision § 3080 bod 164 zákona č. 89/2012 Sb. references repealed act 208/2002 Sb. (repealed/ended 2014-01-01)" }
+theorem ok0 : [f_0f85035e7b53, f_32e62ef2ed18, f_8d7ebe80fd0e, f_01b127f3673d, f_061cc90a77b8, f_2ade81d06abc, f_9c1a74ee23fe, f_d2a145d2e8c1, f_778cff680804, f_ff6b435083bf].all Fault.ok = true := by decide +kernel
+theorem ok1 : [f_5a2a5ba7b58e, f_58c6fbad8bd2, f_18b7b6c55a91, f_84ef694bd936, f_64da940430d0, f_5d3e0d4e0208, f_1db8851da1fd, f_3c3118897dc6, f_a14927f7cae8, f_8639e6d3b279].all Fault.ok = true := by decide +kernel
+theorem ok2 : [f_cc104c7e6fde, f_5ee1b44eada3, f_0d22170955a2, f_df175a97e6f2, f_77bbb77a3648, f_7f98e78f74d2, f_828e75f9a4bd, f_4fbd9f3cec0c, f_12905a5319ef, f_cf7ff6e2b67e].all Fault.ok = true := by decide +kernel
+theorem ok3 : [f_b69fe33e5f18, f_a7933bb785d1, f_3d9db1993d13, f_8981a4097911, f_ee6756fa8138, f_40e455cfb725, f_4f3f99ae2494, f_c4250e516a95, f_d118237f5526, f_d8c9c9f385a5].all Fault.ok = true := by decide +kernel
+theorem ok4 : [f_c79da6443eac, f_40a2655f2258, f_1a83c406732c, f_392c235b9615, f_b7e1f25ffeed, f_c2e02575133a, f_0ba82ff3a248, f_b4f5ec2117e9, f_c9c0862763b6, f_4a1e3953fcf9].all Fault.ok = true := by decide +kernel
+theorem ok5 : [f_ce0bee5c64de, f_e8d71e85454e, f_3de368862550, f_92b04fe7f173, f_898e9a8026da, f_17c21c3a2a93, f_24acfb9f23f4, f_a46a5ab89ba6, f_f4dccf66ad6e, f_d220a2ca1ad6].all Fault.ok = true := by decide +kernel
+theorem ok6 : [f_00667a50052e, f_f863731fb7ff, f_d1af541dabd3, f_d5623e246812, f_2b7b21911425, f_f2f6a8275199, f_26fc872d160d, f_31bc311f68cb, f_5505d22761d4, f_5b55246d01f8].all Fault.ok = true := by decide +kernel
+theorem ok7 : [f_ee9dddba7da1, f_2f42d7864d4a, f_c042d9ae9131, f_c791c1e3073b, f_779379f17734, f_80c76a5a32e1, f_b9e508e67b51, f_d963f4905f7b, f_af0df1cf0808, f_4b56eedbd359].all Fault.ok = true := by decide +kernel
+theorem ok8 : [f_c763d4912b0e, f_7190405ccd38, f_faa01cbd4507, f_d9964e307727, f_e4f3ed58e95e, f_f9e6e4c7c76b, f_a199ec6ea508, f_b65e8a2229ef, f_b8014bd0a6da, f_df6c1623b2e6].all Fault.ok = true := by decide +kernel
+theorem ok9 : [f_e81b9790e2f7, f_254a7a478bae, f_ae8e3e04bdae, f_d91aecd7a694, f_7de6cd4ced29, f_9bb1c468de4f, f_c54dd4431a65, f_5c6967828ace, f_93a5272aa3d3, f_98f098603ecb].all Fault.ok = true := by decide +kernel
 
-noncomputable def f_4ec6fc29c0e6 : Fault :=
-  { id := "f_4ec6fc29c0e6"
-    kind := .refToInactive
-    site := ⟨CzLaw.Acts.A2012_89.S7.s3080, "170", some 169⟩
-    words := "Zákon č. 231/2010 Sb., kterým se mění zákon č. 248/1995 Sb., o obecně prospěšných společnostech a o změně a doplnění některých zákonů, ve znění pozdějších předpisů"
-    evidence := .compilerNote "target act 231/2010 Sb. repealed on 2014-01-01"
-    note := "Active provision § 3080 bod 170 zákona č. 89/2012 Sb. references repealed act 231/2010 Sb. (repealed/ended 2014-01-01)" }
-
-noncomputable def f_da22679289a4 : Fault :=
-  { id := "f_da22679289a4"
-    kind := .refToInactive
-    site := ⟨CzLaw.Acts.A2012_89.S7.s3080, "171", some 170⟩
-    words := "Zákon č. 59/1998 Sb., o odpovědnosti za škodu způsobenou vadou výrobku"
-    evidence := .compilerNote "target act 59/1998 Sb. repealed on 2014-01-01"
-    note := "Active provision § 3080 bod 171 zákona č. 89/2012 Sb. references repealed act 59/1998 Sb. (repealed/ended 2014-01-01)" }
-
-noncomputable def f_d32045693f50 : Fault :=
-  { id := "f_d32045693f50"
-    kind := .refToInactive
-    site := ⟨CzLaw.Acts.A2012_89.S7.s3080, "172", some 171⟩
-    words := "Zákon č. 209/2000 Sb., kterým se mění zákon č. 59/1998 Sb., o odpovědnosti za škodu způsobenou vadou výrobku"
-    evidence := .compilerNote "target act 209/2000 Sb. repealed on 2014-01-01"
-    note := "Active provision § 3080 bod 172 zákona č. 89/2012 Sb. references repealed act 209/2000 Sb. (repealed/ended 2014-01-01)" }
-
-noncomputable def f_6f5e1de2be64 : Fault :=
-  { id := "f_6f5e1de2be64"
-    kind := .refToInactive
-    site := ⟨CzLaw.Acts.A2012_89.S7.s3080, "179", some 178⟩
-    words := "Zákon č. 158/2010 Sb., kterým se mění zákon č. 227/1997 Sb., o nadacích a nadačních fondech a o změně a doplnění některých souvisejících zákonů (zákon o nadacích a nadačních fondech), ve znění pozdějších předpisů"
-    evidence := .compilerNote "target act 158/2010 Sb. repealed on 2014-01-01"
-    note := "Active provision § 3080 bod 179 zákona č. 89/2012 Sb. references repealed act 158/2010 Sb. (repealed/ended 2014-01-01)" }
-
-noncomputable def f_346ae860b0d2 : Fault :=
-  { id := "f_346ae860b0d2"
-    kind := .refToInactive
-    site := ⟨CzLaw.Acts.A2012_89.S7.s3080, "182", some 181⟩
-    words := "Zákon č. 102/1992 Sb."
-    evidence := .compilerNote "target act 102/1992 Sb. repealed on 2014-01-01"
-    note := "Active provision § 3080 bod 182 zákona č. 89/2012 Sb. references repealed act 102/1992 Sb. (repealed/ended 2014-01-01)" }
-
-noncomputable def f_82396dbeec5c : Fault :=
-  { id := "f_82396dbeec5c"
-    kind := .refToInactive
-    site := ⟨CzLaw.Acts.A2012_89.S7.s3080, "182", some 181⟩
-    words := "zákona č. 509/1991 Sb., kterým se mění, doplňuje a upravuje občanský zákoník"
-    evidence := .compilerNote "target act 509/1991 Sb. repealed on 2014-01-01"
-    note := "Active provision § 3080 bod 182 zákona č. 89/2012 Sb. references repealed act 509/1991 Sb. (repealed/ended 2014-01-01)" }
-
-noncomputable def f_a3ebdcdf324d : Fault :=
-  { id := "f_a3ebdcdf324d"
-    kind := .refToInactive
-    site := ⟨CzLaw.Acts.A2012_89.S7.s3080, "187", some 186⟩
-    words := "o cenných papírech"
-    evidence := .compilerNote "target act 591/1992 Sb. repealed on 2014-01-01"
-    note := "Active provision § 3080 bod 187 zákona č. 89/2012 Sb. references repealed act 591/1992 Sb. (repealed/ended 2014-01-01)" }
-
-noncomputable def f_cf4005be29cf : Fault :=
-  { id := "f_cf4005be29cf"
-    kind := .refToInactive
-    site := ⟨CzLaw.Acts.A2012_89.S7.s3080, "187", some 186⟩
-    words := "Zákon č. 591/1992 Sb."
-    evidence := .compilerNote "target act 591/1992 Sb. repealed on 2014-01-01"
-    note := "Active provision § 3080 bod 187 zákona č. 89/2012 Sb. references repealed act 591/1992 Sb. (repealed/ended 2014-01-01)" }
-
-theorem ok0 : [f_ff6b435083bf, f_5a2a5ba7b58e, f_58c6fbad8bd2, f_18b7b6c55a91, f_84ef694bd936, f_64da940430d0, f_5d3e0d4e0208, f_1db8851da1fd, f_3c3118897dc6, f_a14927f7cae8].all Fault.ok = true := by decide +kernel
-theorem ok1 : [f_8639e6d3b279, f_cc104c7e6fde, f_5ee1b44eada3, f_0d22170955a2, f_df175a97e6f2, f_77bbb77a3648, f_7f98e78f74d2, f_828e75f9a4bd, f_4fbd9f3cec0c, f_12905a5319ef].all Fault.ok = true := by decide +kernel
-theorem ok2 : [f_cf7ff6e2b67e, f_b69fe33e5f18, f_a7933bb785d1, f_3d9db1993d13, f_8981a4097911, f_ee6756fa8138, f_40e455cfb725, f_4f3f99ae2494, f_c4250e516a95, f_d118237f5526].all Fault.ok = true := by decide +kernel
-theorem ok3 : [f_d8c9c9f385a5, f_c79da6443eac, f_40a2655f2258, f_1a83c406732c, f_392c235b9615, f_b7e1f25ffeed, f_c2e02575133a, f_0ba82ff3a248, f_b4f5ec2117e9, f_c9c0862763b6].all Fault.ok = true := by decide +kernel
-theorem ok4 : [f_4a1e3953fcf9, f_ce0bee5c64de, f_e8d71e85454e, f_3de368862550, f_92b04fe7f173, f_898e9a8026da, f_17c21c3a2a93, f_24acfb9f23f4, f_a46a5ab89ba6, f_f4dccf66ad6e].all Fault.ok = true := by decide +kernel
-theorem ok5 : [f_d220a2ca1ad6, f_00667a50052e, f_f863731fb7ff, f_d1af541dabd3, f_d5623e246812, f_2b7b21911425, f_f2f6a8275199, f_26fc872d160d, f_31bc311f68cb, f_5505d22761d4].all Fault.ok = true := by decide +kernel
-theorem ok6 : [f_5b55246d01f8, f_ee9dddba7da1, f_2f42d7864d4a, f_c042d9ae9131, f_c791c1e3073b, f_779379f17734, f_80c76a5a32e1, f_b9e508e67b51, f_d963f4905f7b, f_af0df1cf0808].all Fault.ok = true := by decide +kernel
-theorem ok7 : [f_4b56eedbd359, f_c763d4912b0e, f_7190405ccd38, f_faa01cbd4507, f_d9964e307727, f_e4f3ed58e95e, f_f9e6e4c7c76b, f_a199ec6ea508, f_b65e8a2229ef, f_b8014bd0a6da].all Fault.ok = true := by decide +kernel
-theorem ok8 : [f_df6c1623b2e6, f_e81b9790e2f7, f_254a7a478bae, f_ae8e3e04bdae, f_d91aecd7a694, f_7de6cd4ced29, f_9bb1c468de4f, f_c54dd4431a65, f_5c6967828ace, f_93a5272aa3d3].all Fault.ok = true := by decide +kernel
-theorem ok9 : [f_98f098603ecb, f_c0f2ba2edb0e, f_4ec6fc29c0e6, f_da22679289a4, f_d32045693f50, f_6f5e1de2be64, f_346ae860b0d2, f_82396dbeec5c, f_a3ebdcdf324d, f_cf4005be29cf].all Fault.ok = true := by decide +kernel
-
-noncomputable def all : List Fault := [f_ff6b435083bf, f_5a2a5ba7b58e, f_58c6fbad8bd2, f_18b7b6c55a91, f_84ef694bd936, f_64da940430d0, f_5d3e0d4e0208, f_1db8851da1fd, f_3c3118897dc6, f_a14927f7cae8, f_8639e6d3b279, f_cc104c7e6fde, f_5ee1b44eada3, f_0d22170955a2, f_df175a97e6f2, f_77bbb77a3648, f_7f98e78f74d2, f_828e75f9a4bd, f_4fbd9f3cec0c, f_12905a5319ef, f_cf7ff6e2b67e, f_b69fe33e5f18, f_a7933bb785d1, f_3d9db1993d13, f_8981a4097911, f_ee6756fa8138, f_40e455cfb725, f_4f3f99ae2494, f_c4250e516a95, f_d118237f5526, f_d8c9c9f385a5, f_c79da6443eac, f_40a2655f2258, f_1a83c406732c, f_392c235b9615, f_b7e1f25ffeed, f_c2e02575133a, f_0ba82ff3a248, f_b4f5ec2117e9, f_c9c0862763b6, f_4a1e3953fcf9, f_ce0bee5c64de, f_e8d71e85454e, f_3de368862550, f_92b04fe7f173, f_898e9a8026da, f_17c21c3a2a93, f_24acfb9f23f4, f_a46a5ab89ba6, f_f4dccf66ad6e, f_d220a2ca1ad6, f_00667a50052e, f_f863731fb7ff, f_d1af541dabd3, f_d5623e246812, f_2b7b21911425, f_f2f6a8275199, f_26fc872d160d, f_31bc311f68cb, f_5505d22761d4, f_5b55246d01f8, f_ee9dddba7da1, f_2f42d7864d4a, f_c042d9ae9131, f_c791c1e3073b, f_779379f17734, f_80c76a5a32e1, f_b9e508e67b51, f_d963f4905f7b, f_af0df1cf0808, f_4b56eedbd359, f_c763d4912b0e, f_7190405ccd38, f_faa01cbd4507, f_d9964e307727, f_e4f3ed58e95e, f_f9e6e4c7c76b, f_a199ec6ea508, f_b65e8a2229ef, f_b8014bd0a6da, f_df6c1623b2e6, f_e81b9790e2f7, f_254a7a478bae, f_ae8e3e04bdae, f_d91aecd7a694, f_7de6cd4ced29, f_9bb1c468de4f, f_c54dd4431a65, f_5c6967828ace, f_93a5272aa3d3, f_98f098603ecb, f_c0f2ba2edb0e, f_4ec6fc29c0e6, f_da22679289a4, f_d32045693f50, f_6f5e1de2be64, f_346ae860b0d2, f_82396dbeec5c, f_a3ebdcdf324d, f_cf4005be29cf]
+noncomputable def all : List Fault := [f_0f85035e7b53, f_32e62ef2ed18, f_8d7ebe80fd0e, f_01b127f3673d, f_061cc90a77b8, f_2ade81d06abc, f_9c1a74ee23fe, f_d2a145d2e8c1, f_778cff680804, f_ff6b435083bf, f_5a2a5ba7b58e, f_58c6fbad8bd2, f_18b7b6c55a91, f_84ef694bd936, f_64da940430d0, f_5d3e0d4e0208, f_1db8851da1fd, f_3c3118897dc6, f_a14927f7cae8, f_8639e6d3b279, f_cc104c7e6fde, f_5ee1b44eada3, f_0d22170955a2, f_df175a97e6f2, f_77bbb77a3648, f_7f98e78f74d2, f_828e75f9a4bd, f_4fbd9f3cec0c, f_12905a5319ef, f_cf7ff6e2b67e, f_b69fe33e5f18, f_a7933bb785d1, f_3d9db1993d13, f_8981a4097911, f_ee6756fa8138, f_40e455cfb725, f_4f3f99ae2494, f_c4250e516a95, f_d118237f5526, f_d8c9c9f385a5, f_c79da6443eac, f_40a2655f2258, f_1a83c406732c, f_392c235b9615, f_b7e1f25ffeed, f_c2e02575133a, f_0ba82ff3a248, f_b4f5ec2117e9, f_c9c0862763b6, f_4a1e3953fcf9, f_ce0bee5c64de, f_e8d71e85454e, f_3de368862550, f_92b04fe7f173, f_898e9a8026da, f_17c21c3a2a93, f_24acfb9f23f4, f_a46a5ab89ba6, f_f4dccf66ad6e, f_d220a2ca1ad6, f_00667a50052e, f_f863731fb7ff, f_d1af541dabd3, f_d5623e246812, f_2b7b21911425, f_f2f6a8275199, f_26fc872d160d, f_31bc311f68cb, f_5505d22761d4, f_5b55246d01f8, f_ee9dddba7da1, f_2f42d7864d4a, f_c042d9ae9131, f_c791c1e3073b, f_779379f17734, f_80c76a5a32e1, f_b9e508e67b51, f_d963f4905f7b, f_af0df1cf0808, f_4b56eedbd359, f_c763d4912b0e, f_7190405ccd38, f_faa01cbd4507, f_d9964e307727, f_e4f3ed58e95e, f_f9e6e4c7c76b, f_a199ec6ea508, f_b65e8a2229ef, f_b8014bd0a6da, f_df6c1623b2e6, f_e81b9790e2f7, f_254a7a478bae, f_ae8e3e04bdae, f_d91aecd7a694, f_7de6cd4ced29, f_9bb1c468de4f, f_c54dd4431a65, f_5c6967828ace, f_93a5272aa3d3, f_98f098603ecb]
 
 end CzLaw.Faults.RefToInactive.F2

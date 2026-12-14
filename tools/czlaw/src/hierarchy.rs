@@ -894,6 +894,100 @@ fn check_normative_tensions(
             }
         }
     }
+
+    // Rule 7a: Nationality-targeted suspension of citizenship proceedings -> constitution
+    {
+        const RULE_ID: &str = "citizenship-nationality-suspension";
+        static SUSP_RE: OnceLock<Regex> = OnceLock::new();
+        let susp_re = SUSP_RE.get_or_init(|| {
+            Regex::new(r"(?i)řízení\s+o\s+(?:žádosti\s+o\s+udělení|prohlášení\s+o\s+nabytí)\s+státního\s+občanství").unwrap()
+        });
+        let suspends = lower.contains("se přeruší") || lower.contains("přerušen");
+        let nationality_targeted =
+            lower.contains("státní občan") || lower.contains("státního občana");
+        if suspends
+            && nationality_targeted
+            && tension_counts.get(RULE_ID).copied().unwrap_or(0) < MAX_TENSION_PER_RULE_PER_ACT
+        {
+            if let Some(m) = susp_re.find(text) {
+                *tension_counts.entry(RULE_ID).or_insert(0) += 1;
+                let words = snippet_around(text, m.start(), m.end(), 100);
+                out.push(make_hierarchy_fault(
+                    FaultKind::Contradiction,
+                    Basis::Reading,
+                    "constitution",
+                    act,
+                    unit_key,
+                    subpath,
+                    anchor,
+                    citation,
+                    &words,
+                    "Čl. 1 & Čl. 3 odst. 1 Listiny (2/1993 Sb.), Čl. 1 odst. 1 Ústavy ČR & Čl. 8 + 14 EÚLP (209/1992 Sb.)",
+                    "/cz/sb/1993/2/c3/1",
+                    format!(
+                        "Ustanovení {} plošně přerušuje řízení o nabytí státního občanství podle státní příslušnosti žadatele (včetně již zahájených řízení); napětí se zákazem diskriminace (čl. 3 odst. 1 Listiny, čl. 14 EÚLP), ochranou legitimního očekávání (čl. 1 odst. 1 Ústavy ČR) a právem na soukromý život (čl. 8 EÚLP).",
+                        citation
+                    ),
+                    "high",
+                    RULE_ID,
+                    "hierarchy-tension",
+                    SCREEN_NOTE_DOCTRINAL,
+                    true,
+                    Some(LeanEvidence::Reading {
+                        msg: format!(
+                            "plošné přerušení řízení o občanství podle státní příslušnosti v napětí s čl. 3 odst. 1 Listiny a čl. 14 EÚLP ({})",
+                            citation
+                        ),
+                    }),
+                ));
+            }
+        }
+    }
+
+    // Rule 7b: Mandatory renunciation of prior citizenship (potentially impossible condition) -> international_treaty
+    {
+        const RULE_ID: &str = "citizenship-renunciation-condition";
+        static REN_RE: OnceLock<Regex> = OnceLock::new();
+        let ren_re = REN_RE.get_or_init(|| {
+            Regex::new(r"(?i)doklad\s+o\s+pozbytí\s+státního\s+občanství").unwrap()
+        });
+        if lower.contains("státního občanství")
+            && tension_counts.get(RULE_ID).copied().unwrap_or(0) < MAX_TENSION_PER_RULE_PER_ACT
+        {
+            if let Some(m) = ren_re.find(text) {
+                *tension_counts.entry(RULE_ID).or_insert(0) += 1;
+                let words = snippet_around(text, m.start(), m.end(), 100);
+                out.push(make_hierarchy_fault(
+                    FaultKind::Contradiction,
+                    Basis::Reading,
+                    "international_treaty",
+                    act,
+                    unit_key,
+                    subpath,
+                    anchor,
+                    citation,
+                    &words,
+                    "Čl. 5 & Čl. 16 Evropské úmluvy o státním občanství (76/2004 Sb. m. s.) & Čl. 3 odst. 1 Listiny",
+                    "https://www.e-sbirka.cz/sm/2004/76",
+                    format!(
+                        "Ustanovení {} podmiňuje nabytí českého občanství předložením dokladu o pozbytí dosavadního státního občanství konkrétního státu; čl. 16 Evropské úmluvy o státním občanství (76/2004 Sb. m. s.) zakazuje vyžadovat pozbytí jiného občanství, pokud to není možné nebo rozumně požadovatelné, a čl. 5 zakazuje diskriminaci.",
+                        citation
+                    ),
+                    "high",
+                    RULE_ID,
+                    "hierarchy-tension",
+                    SCREEN_NOTE_DOCTRINAL,
+                    true,
+                    Some(LeanEvidence::Reading {
+                        msg: format!(
+                            "podmínka pozbytí dosavadního občanství v napětí s čl. 5 a 16 Evropské úmluvy o státním občanství 76/2004 Sb. m. s. ({})",
+                            citation
+                        ),
+                    }),
+                ));
+            }
+        }
+    }
 }
 
 fn snippet_around(text: &str, start: usize, end: usize, radius: usize) -> String {

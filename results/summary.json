@@ -1,38 +1,38 @@
 {
   "corpus": {
-    "acts_analyzed": 18,
+    "acts_analyzed": 21,
     "total_in_force_regulations": 8954,
     "total_in_force_laws": 3280,
     "treaties_in_force": 4580,
-    "provisions_modeled": 34390,
-    "refs_checked": 22804,
-    "lean_proved_refs": 19309
+    "provisions_modeled": 38208,
+    "refs_checked": 26364,
+    "lean_proved_refs": 21823
   },
   "hierarchy": {
     "constitutional_court": 3,
-    "constitution": 1,
+    "constitution": 4,
     "eu_law": 5,
-    "international_treaty": 6,
-    "total": 15
+    "international_treaty": 10,
+    "total": 22
   },
   "rows": [
     {
       "family": "logic",
       "kind": "circular",
       "basis": "reading",
-      "faults": 60
+      "faults": 81
     },
     {
       "family": "logic",
       "kind": "conflictingDefinition",
       "basis": "reading",
-      "faults": 2
+      "faults": 4
     },
     {
       "family": "logic",
       "kind": "contradiction",
       "basis": "reading",
-      "faults": 6
+      "faults": 13
     },
     {
       "family": "logic",
@@ -44,13 +44,13 @@
       "family": "numbering",
       "kind": "designationGap",
       "basis": "proved",
-      "faults": 82
+      "faults": 97
     },
     {
       "family": "numbering",
       "kind": "duplicateDesignation",
       "basis": "proved",
-      "faults": 208
+      "faults": 257
     },
     {
       "family": "outdated",
@@ -68,19 +68,25 @@
       "family": "outdated",
       "kind": "staleName",
       "basis": "mechanical",
-      "faults": 20
+      "faults": 25
     },
     {
       "family": "reference",
       "kind": "danglingRef",
       "basis": "proved",
-      "faults": 256
+      "faults": 361
     },
     {
       "family": "reference",
       "kind": "refToInactive",
       "basis": "mechanical",
-      "faults": 457
+      "faults": 483
+    },
+    {
+      "family": "reference",
+      "kind": "refToInactive",
+      "basis": "proved",
+      "faults": 2
     },
     {
       "family": "reference",
@@ -92,7 +98,7 @@
       "family": "reference",
       "kind": "wrongReference",
       "basis": "proved",
-      "faults": 2
+      "faults": 5
     },
     {
       "family": "wording",
@@ -104,13 +110,13 @@
       "family": "wording",
       "kind": "punctuation",
       "basis": "mechanical",
-      "faults": 311
+      "faults": 467
     },
     {
       "family": "wording",
       "kind": "punctuation",
       "basis": "proved",
-      "faults": 551
+      "faults": 742
     }
   ]
 }

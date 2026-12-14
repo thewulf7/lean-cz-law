@@ -4,6 +4,7 @@ import CzLaw.Faults.Contradiction.F0
 import CzLaw.Faults.DanglingRef.F0
 import CzLaw.Faults.DanglingRef.F1
 import CzLaw.Faults.DanglingRef.F2
+import CzLaw.Faults.DanglingRef.F3
 import CzLaw.Faults.DesignationGap.F0
 import CzLaw.Faults.DuplicateDesignation.F0
 import CzLaw.Faults.DuplicateDesignation.F1
@@ -21,6 +22,10 @@ import CzLaw.Faults.Punctuation.F5
 import CzLaw.Faults.Punctuation.F6
 import CzLaw.Faults.Punctuation.F7
 import CzLaw.Faults.Punctuation.F8
+import CzLaw.Faults.Punctuation.F9
+import CzLaw.Faults.Punctuation.F10
+import CzLaw.Faults.Punctuation.F11
+import CzLaw.Faults.Punctuation.F12
 import CzLaw.Faults.RefToInactive.F0
 import CzLaw.Faults.RefToInactive.F1
 import CzLaw.Faults.RefToInactive.F2

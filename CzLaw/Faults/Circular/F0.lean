@@ -8,6 +8,7 @@ import CzLaw.Acts.A1963_99.S0
 import CzLaw.Acts.A1963_99.S1
 import CzLaw.Acts.A1992_586.S0
 import CzLaw.Acts.A1999_106.S0
+import CzLaw.Acts.A1999_326.S0
 import CzLaw.Acts.A2000_128.S0
 import CzLaw.Acts.A2000_129.S0
 import CzLaw.Acts.A2004_500.S0
@@ -22,9 +23,11 @@ import CzLaw.Acts.A2012_89.S4
 import CzLaw.Acts.A2012_89.S8
 import CzLaw.Acts.A2012_90.S0
 import CzLaw.Acts.A2012_90.S1
+import CzLaw.Acts.A2013_186.S0
 import CzLaw.Acts.A2019_110.S0
 import CzLaw.Acts.A2021_283.S0
 import CzLaw.Acts.A2021_283.S1
+import CzLaw.Acts.A2022_65.S0
 
 namespace CzLaw.Faults.Circular.F0
 open CzLaw
@@ -189,6 +192,78 @@ noncomputable def f_19069703e3ce : Fault :=
     evidence := .reading "ákladě zákona vedou a spravují registry, evidence, seznamy nebo rejstříky obsahující informace , které jsou na základě zákona každému přístupné (dále jen „registr“)" "circular definition of 'registr'"
     note := "Circular self-definition of term „registr“ in § 5a odst. 1 zákona č. 106/1999 Sb." }
 
+noncomputable def f_cd7cbc24afc3 : Fault :=
+  { id := "f_cd7cbc24afc3"
+    kind := .circular
+    site := ⟨CzLaw.Acts.A1999_326.S0.s1, "1", some 0⟩
+    words := "(1) Tento zákon upravuje v návaznosti na přímo použitelný předpis Evropské unie 1 ) podmínky vstupu cizince na území České republiky (dále jen „území“)"
+    evidence := .reading "(1) Tento zákon upravuje v návaznosti na přímo použitelný předpis Evropské unie 1 ) podmínky vstupu cizince na území České republiky (dále jen „území“)" "circular definition of 'území'"
+    note := "Circular self-definition of term „území“ in § 1 odst. 1 zákona č. 326/1999 Sb." }
+
+noncomputable def f_105918351c12 : Fault :=
+  { id := "f_105918351c12"
+    kind := .circular
+    site := ⟨CzLaw.Acts.A1999_326.S0.s105, "1/d", some 4⟩
+    words := "d) o rozvodu, zrušení registrovaného partnerství (dále jen „ partnerství “)"
+    evidence := .reading "d) o rozvodu, zrušení registrovaného partnerství (dále jen „ partnerství “)" "circular definition of 'partnerství'"
+    note := "Circular self-definition of term „partnerství“ in § 105 odst. 1 písm. d) zákona č. 326/1999 Sb." }
+
+noncomputable def f_8b55c9b5b980 : Fault :=
+  { id := "f_8b55c9b5b980"
+    kind := .circular
+    site := ⟨CzLaw.Acts.A1999_326.S0.s108, "1/i", some 11⟩
+    words := "i) evropský cestovní doklad pro návrat neoprávněně pobývajících státních příslušníků třetích zemí 59 ) (dále jen „evropský cestovní doklad pro návrat“)"
+    evidence := .reading "i) evropský cestovní doklad pro návrat neoprávněně pobývajících státních příslušníků třetích zemí 59 ) (dále jen „evropský cestovní doklad pro návrat“)" "circular definition of 'evropský cestovní doklad pro návrat'"
+    note := "Circular self-definition of term „evropský cestovní doklad pro návrat“ in § 108 odst. 1 písm. i) zákona č. 326/1999 Sb." }
+
+noncomputable def f_d8f4c0f0d0d3 : Fault :=
+  { id := "f_d8f4c0f0d0d3"
+    kind := .circular
+    site := ⟨CzLaw.Acts.A1999_326.S0.s130, "3", some 2⟩
+    words := "(3) Zařízení se dělí na část s mírným režimem zajištění (dále jen „část s mírným režimem“)"
+    evidence := .reading "(3) Zařízení se dělí na část s mírným režimem zajištění (dále jen „část s mírným režimem“)" "circular definition of 'část s mírným režimem'"
+    note := "Circular self-definition of term „část s mírným režimem“ in § 130 odst. 3 zákona č. 326/1999 Sb." }
+
+noncomputable def f_40be063d8c21 : Fault :=
+  { id := "f_40be063d8c21"
+    kind := .circular
+    site := ⟨CzLaw.Acts.A1999_326.S0.s160a, "c", some 2⟩
+    words := "c) odbor cizinecké policie krajského ředitelství policie (dále jen „odbor cizinecké policie “)"
+    evidence := .reading "c) odbor cizinecké policie krajského ředitelství policie (dále jen „odbor cizinecké policie “)" "circular definition of 'odbor cizinecké policie'"
+    note := "Circular self-definition of term „odbor cizinecké policie“ in § 160a písm. c) zákona č. 326/1999 Sb." }
+
+noncomputable def f_6fb632401471 : Fault :=
+  { id := "f_6fb632401471"
+    kind := .circular
+    site := ⟨CzLaw.Acts.A1999_326.S0.s163, "2/g", some 38⟩
+    words := "g) vyžaduje opis z evidence přestupků vedené Rejstříkem trestů (dále jen „evidence přestupků“)"
+    evidence := .reading "g) vyžaduje opis z evidence přestupků vedené Rejstříkem trestů (dále jen „evidence přestupků“)" "circular definition of 'evidence přestupků'"
+    note := "Circular self-definition of term „evidence přestupků“ in § 163 odst. 2 písm. g) zákona č. 326/1999 Sb." }
+
+noncomputable def f_9b58bcfd713e : Fault :=
+  { id := "f_9b58bcfd713e"
+    kind := .circular
+    site := ⟨CzLaw.Acts.A1999_326.S0.s170a, "1", some 0⟩
+    words := "(1) Zřizuje se Komise pro rozhodování ve věcech pobytu cizinců (dále jen „komise“)"
+    evidence := .reading "(1) Zřizuje se Komise pro rozhodování ve věcech pobytu cizinců (dále jen „komise“)" "circular definition of 'komise'"
+    note := "Circular self-definition of term „komise“ in § 170a odst. 1 zákona č. 326/1999 Sb." }
+
+noncomputable def f_c9065b7ec781 : Fault :=
+  { id := "f_c9065b7ec781"
+    kind := .circular
+    site := ⟨CzLaw.Acts.A1999_326.S0.s49c, "1", some 0⟩
+    words := "(1) Ministerstvo informuje na požádání Úřad Vysokého komisaře Organizace spojených národů pro uprchlíky (dále jen „Úřad Vysokého komisaře“)"
+    evidence := .reading "(1) Ministerstvo informuje na požádání Úřad Vysokého komisaře Organizace spojených národů pro uprchlíky (dále jen „Úřad Vysokého komisaře“)" "circular definition of 'Úřad Vysokého komisaře'"
+    note := "Circular self-definition of term „Úřad Vysokého komisaře“ in § 49c odst. 1 zákona č. 326/1999 Sb." }
+
+noncomputable def f_5d1074c31111 : Fault :=
+  { id := "f_5d1074c31111"
+    kind := .circular
+    site := ⟨CzLaw.Acts.A1999_326.S0.s6, "4", some 3⟩
+    words := "Prvotní prověřování policie provádí zpravidla na pracovišti policie. Je-li prvotní prověřování prováděno v zařízení pro zajištění cizinců (dále jen „zařízení“)"
+    evidence := .reading "Prvotní prověřování policie provádí zpravidla na pracovišti policie. Je-li prvotní prověřování prováděno v zařízení pro zajištění cizinců (dále jen „zařízení“)" "circular definition of 'zařízení'"
+    note := "Circular self-definition of term „zařízení“ in § 6 odst. 4 zákona č. 326/1999 Sb." }
+
 noncomputable def f_a1ac26043722 : Fault :=
   { id := "f_a1ac26043722"
     kind := .circular
@@ -252,14 +327,6 @@ noncomputable def f_cbfd33875654 : Fault :=
     words := "(1) Řízení o žádosti je zahájeno dnem, kdy žádost nebo jiný návrh, kterým se zahajuje řízení (dále jen „žádost“)"
     evidence := .reading "(1) Řízení o žádosti je zahájeno dnem, kdy žádost nebo jiný návrh, kterým se zahajuje řízení (dále jen „žádost“)" "circular definition of 'žádost'"
     note := "Circular self-definition of term „žádost“ in § 44 odst. 1 zákona č. 500/2004 Sb." }
-
-noncomputable def f_6dead0969926 : Fault :=
-  { id := "f_6dead0969926"
-    kind := .circular
-    site := ⟨CzLaw.Acts.A2006_182.S0.s21, "1", some 0⟩
-    words := "(1) Insolvenční správce se ustanovuje ze seznamu insolvenčních správců , který vede Ministerstvo spravedlnosti (dále jen „ministerstvo“)"
-    evidence := .reading "(1) Insolvenční správce se ustanovuje ze seznamu insolvenčních správců , který vede Ministerstvo spravedlnosti (dále jen „ministerstvo“)" "mutual cycle 'ministerstvo' <-> 'seznam'"
-    note := "Mutually circular definitions between „ministerstvo“ (§ 21 odst. 1 zákona č. 182/2006 Sb.) and „seznam“ (§ 418h odst. 1 zákona č. 182/2006 Sb.)" }
 
 noncomputable def f_6fa5bc1df4af : Fault :=
   { id := "f_6fa5bc1df4af"
@@ -332,6 +399,14 @@ noncomputable def f_2f6903e70c55 : Fault :=
     words := "(1) Ministerstvo vede seznam akreditovaných osob (dále jen „seznam“)"
     evidence := .reading "(1) Ministerstvo vede seznam akreditovaných osob (dále jen „seznam“)" "circular definition of 'seznam'"
     note := "Circular self-definition of term „seznam“ in § 418h odst. 1 zákona č. 182/2006 Sb." }
+
+noncomputable def f_374529f9cf57 : Fault :=
+  { id := "f_374529f9cf57"
+    kind := .circular
+    site := ⟨CzLaw.Acts.A2006_182.S1.s418h, "1", some 0⟩
+    words := "(1) Ministerstvo vede seznam akreditovaných osob (dále jen „seznam“)"
+    evidence := .reading "(1) Ministerstvo vede seznam akreditovaných osob (dále jen „seznam“)" "mutual cycle 'seznam' <-> 'ministerstvo'"
+    note := "Mutually circular definitions between „seznam“ (§ 418h odst. 1 zákona č. 182/2006 Sb.) and „ministerstvo“ (§ 21 odst. 1 zákona č. 182/2006 Sb.)" }
 
 noncomputable def f_5da0f8a7e5e4 : Fault :=
   { id := "f_5da0f8a7e5e4"
@@ -469,6 +544,62 @@ noncomputable def f_21f3472312df : Fault :=
     evidence := .reading "h) práva a povinnosti člena družstva (dále jen „člen“)" "circular definition of 'člen'"
     note := "Circular self-definition of term „člen“ in § 553 písm. h) zákona č. 90/2012 Sb." }
 
+noncomputable def f_19678818bca7 : Fault :=
+  { id := "f_19678818bca7"
+    kind := .circular
+    site := ⟨CzLaw.Acts.A2013_186.S0.s1, "", none⟩
+    words := "České republiky, prokazování a zjišťování státního občanství České republiky, vydávání osvědčení o státním občanství České republiky (dále jen „osvědčení“)"
+    evidence := .reading "České republiky, prokazování a zjišťování státního občanství České republiky, vydávání osvědčení o státním občanství České republiky (dále jen „osvědčení“)" "circular definition of 'osvědčení'"
+    note := "Circular self-definition of term „osvědčení“ in § 1 zákona č. 186/2013 Sb." }
+
+noncomputable def f_74b222fcfbab : Fault :=
+  { id := "f_74b222fcfbab"
+    kind := .circular
+    site := ⟨CzLaw.Acts.A2013_186.S0.s10, "", none⟩
+    words := "é republiky v řízení zahájeném z moci úřední anebo na návrh, který za dítě podá zákonný zástupce dítěte nebo opatrovník, Ministerstvo vnitra (dále jen „ministerstvo“)"
+    evidence := .reading "é republiky v řízení zahájeném z moci úřední anebo na návrh, který za dítě podá zákonný zástupce dítěte nebo opatrovník, Ministerstvo vnitra (dále jen „ministerstvo“)" "circular definition of 'ministerstvo'"
+    note := "Circular self-definition of term „ministerstvo“ in § 10 zákona č. 186/2013 Sb." }
+
+noncomputable def f_a4dff0367907 : Fault :=
+  { id := "f_a4dff0367907"
+    kind := .circular
+    site := ⟨CzLaw.Acts.A2013_186.S0.s15, "1/e", some 5⟩
+    words := "e) jeho manžel nebo registrovaný partner 8 ) (dále jen „partner“)"
+    evidence := .reading "e) jeho manžel nebo registrovaný partner 8 ) (dále jen „partner“)" "circular definition of 'partner'"
+    note := "Circular self-definition of term „partner“ in § 15 odst. 1 písm. e) zákona č. 186/2013 Sb." }
+
+noncomputable def f_6ace65df53d9 : Fault :=
+  { id := "f_6ace65df53d9"
+    kind := .circular
+    site := ⟨CzLaw.Acts.A2013_186.S0.s19, "b", some 1⟩
+    words := "b) oddací list nebo doklad o vzniku registrovaného partnerství 8 ) (dále jen „partnerství“)"
+    evidence := .reading "b) oddací list nebo doklad o vzniku registrovaného partnerství 8 ) (dále jen „partnerství“)" "circular definition of 'partnerství'"
+    note := "Circular self-definition of term „partnerství“ in § 19 písm. b) zákona č. 186/2013 Sb." }
+
+noncomputable def f_3720c17bc01c : Fault :=
+  { id := "f_3720c17bc01c"
+    kind := .circular
+    site := ⟨CzLaw.Acts.A2013_186.S0.s3, "g", some 6⟩
+    words := "g) v souvislosti se svěřením do ústavní, pěstounské nebo jiné formy náhradní péče (dále jen „náhradní péče“)"
+    evidence := .reading "g) v souvislosti se svěřením do ústavní, pěstounské nebo jiné formy náhradní péče (dále jen „náhradní péče“)" "circular definition of 'náhradní péče'"
+    note := "Circular self-definition of term „náhradní péče“ in § 3 písm. g) zákona č. 186/2013 Sb." }
+
+noncomputable def f_d33c453a16f5 : Fault :=
+  { id := "f_d33c453a16f5"
+    kind := .circular
+    site := ⟨CzLaw.Acts.A2013_186.S0.s31, "1", some 0⟩
+    words := "(1) Prohlášením o nabytí státního občanství České republiky (dále jen „prohlášení“)"
+    evidence := .reading "(1) Prohlášením o nabytí státního občanství České republiky (dále jen „prohlášení“)" "circular definition of 'prohlášení'"
+    note := "Circular self-definition of term „prohlášení“ in § 31 odst. 1 zákona č. 186/2013 Sb." }
+
+noncomputable def f_26f5bff42f4d : Fault :=
+  { id := "f_26f5bff42f4d"
+    kind := .circular
+    site := ⟨CzLaw.Acts.A2013_186.S0.s50, "", none⟩
+    words := "í České republiky, je vedena v informačním systému Ústřední evidence fyzických osob, které nabyly nebo pozbyly státní občanství České republiky (dále jen „ústřední evidence“)"
+    evidence := .reading "í České republiky, je vedena v informačním systému Ústřední evidence fyzických osob, které nabyly nebo pozbyly státní občanství České republiky (dále jen „ústřední evidence“)" "circular definition of 'ústřední evidence'"
+    note := "Circular self-definition of term „ústřední evidence“ in § 50 zákona č. 186/2013 Sb." }
+
 noncomputable def f_f1262a104760 : Fault :=
   { id := "f_f1262a104760"
     kind := .circular
@@ -509,13 +640,56 @@ noncomputable def f_b55fc6685d75 : Fault :=
     evidence := .reading "(2) Pořizovatel v součinnosti s určeným zastupitelem zpracuje návrh zadání územně plánovací dokumentace (dále jen „návrh zadání“)" "circular definition of 'návrh zadání'"
     note := "Circular self-definition of term „návrh zadání“ in § 87 odst. 2 zákona č. 283/2021 Sb." }
 
+noncomputable def f_fadc0130c0e0 : Fault :=
+  { id := "f_fadc0130c0e0"
+    kind := .circular
+    site := ⟨CzLaw.Acts.A2022_65.S0.s6b, "1", some 0⟩
+    words := "ování ubytování podle tohoto zákona je veřejnou službou. Ubytování se poskytuje v objektech zařazených v informačním systému evidence ubytování (dále jen „evidence“)"
+    evidence := .reading "ování ubytování podle tohoto zákona je veřejnou službou. Ubytování se poskytuje v objektech zařazených v informačním systému evidence ubytování (dále jen „evidence“)" "circular definition of 'evidence'"
+    note := "Circular self-definition of term „evidence“ in § 6b odst. 1 zákona č. 65/2022 Sb." }
+
+noncomputable def f_1f6417be35e4 : Fault :=
+  { id := "f_1f6417be35e4"
+    kind := .circular
+    site := ⟨CzLaw.Acts.A2022_65.S0.s6b, "3", some 2⟩
+    words := "man kraje a primátor hlavního města Prahy (dále jen „hejtman“) na základě rozhodnutí vlády zajišťuje na území kraje nebo hlavního města Prahy (dále jen „kraj“)"
+    evidence := .reading "man kraje a primátor hlavního města Prahy (dále jen „hejtman“) na základě rozhodnutí vlády zajišťuje na území kraje nebo hlavního města Prahy (dále jen „kraj“)" "circular definition of 'kraj'"
+    note := "Circular self-definition of term „kraj“ in § 6b odst. 3 zákona č. 65/2022 Sb." }
+
+noncomputable def f_cfa4ac0605b1 : Fault :=
+  { id := "f_cfa4ac0605b1"
+    kind := .circular
+    site := ⟨CzLaw.Acts.A2022_65.S0.s6b, "3", some 2⟩
+    words := "(3) Hejtman kraje a primátor hlavního města Prahy (dále jen „hejtman“)"
+    evidence := .reading "(3) Hejtman kraje a primátor hlavního města Prahy (dále jen „hejtman“)" "circular definition of 'hejtman'"
+    note := "Circular self-definition of term „hejtman“ in § 6b odst. 3 zákona č. 65/2022 Sb." }
+
+noncomputable def f_c86086aeb1ad : Fault :=
+  { id := "f_c86086aeb1ad"
+    kind := .circular
+    site := ⟨CzLaw.Acts.A2022_65.S0.s6b, "4", some 3⟩
+    words := "informaci obsahující její identifikační údaje, adresu přiděleného ubytování, adresu a identifikační údaje provozovatele ubytovacího zařízení (dále jen „provozovatel“)"
+    evidence := .reading "informaci obsahující její identifikační údaje, adresu přiděleného ubytování, adresu a identifikační údaje provozovatele ubytovacího zařízení (dále jen „provozovatel“)" "circular definition of 'provozovatel'"
+    note := "Circular self-definition of term „provozovatel“ in § 6b odst. 4 zákona č. 65/2022 Sb." }
+
+noncomputable def f_fb4533909922 : Fault :=
+  { id := "f_fb4533909922"
+    kind := .circular
+    site := ⟨CzLaw.Acts.A2022_65.S0.s7p, "1", some 0⟩
+    words := "řednictvím elektronického formuláře zveřejněného na internetových stránkách Ministerstva vnitra. Vyjádření zájmu o zvláštní dlouhodobý pobyt (dále jen „ vyjádření zájmu “)"
+    evidence := .reading "řednictvím elektronického formuláře zveřejněného na internetových stránkách Ministerstva vnitra. Vyjádření zájmu o zvláštní dlouhodobý pobyt (dále jen „ vyjádření zájmu “)" "circular definition of 'vyjádření zájmu'"
+    note := "Circular self-definition of term „vyjádření zájmu“ in § 7p odst. 1 zákona č. 65/2022 Sb." }
+
 theorem ok0 : [f_da92eedfb8ba, f_d37093a6c8f4, f_71a436aafeee, f_7db5301d2ed3, f_0440c7a1507e, f_ea3b09bc9fc5, f_6fd1f4456198, f_e3e37e982325, f_e1f55552a60f, f_be488c3b7857].all Fault.ok = true := by decide +kernel
 theorem ok1 : [f_89cf33fa0d80, f_03b5f357e640, f_75212bbd7c04, f_ff49deada437, f_371a7debfd66, f_1c1968c70f0d, f_ae0245055aea, f_4105ee887a0d, f_bc29e8c0167c, f_19069703e3ce].all Fault.ok = true := by decide +kernel
-theorem ok2 : [f_a1ac26043722, f_f11c6701d46e, f_f279ab6c2104, f_dbb48ae0dbc6, f_6ddcb733356b, f_d2bcde638be7, f_4d21df67c534, f_cbfd33875654, f_6dead0969926, f_6fa5bc1df4af].all Fault.ok = true := by decide +kernel
-theorem ok3 : [f_94ae00e07307, f_820fa0c72bd1, f_3da9a36c7d95, f_810f23aa706a, f_206e49ff8a97, f_1c199b36bf08, f_9a3fb3f42d73, f_2f6903e70c55, f_5da0f8a7e5e4, f_5986508b8cf0].all Fault.ok = true := by decide +kernel
-theorem ok4 : [f_5834c06ad406, f_a385c4ccf7b1, f_6224e2c738e1, f_471bf5d98180, f_b9de63188d8c, f_cc02a9a645a7, f_54494a3a1a08, f_b53e509808f3, f_e15070a0478e, f_f0c90ed91d16].all Fault.ok = true := by decide +kernel
-theorem ok5 : [f_6e0a3ac2806a, f_d0a6426249c6, f_bb3c8fda1ac3, f_296dd21c3297, f_21f3472312df, f_f1262a104760, f_699081e6cd4e, f_6b3f191960c1, f_bbddcfa9ce7e, f_b55fc6685d75].all Fault.ok = true := by decide +kernel
+theorem ok2 : [f_cd7cbc24afc3, f_105918351c12, f_8b55c9b5b980, f_d8f4c0f0d0d3, f_40be063d8c21, f_6fb632401471, f_9b58bcfd713e, f_c9065b7ec781, f_5d1074c31111, f_a1ac26043722].all Fault.ok = true := by decide +kernel
+theorem ok3 : [f_f11c6701d46e, f_f279ab6c2104, f_dbb48ae0dbc6, f_6ddcb733356b, f_d2bcde638be7, f_4d21df67c534, f_cbfd33875654, f_6fa5bc1df4af, f_94ae00e07307, f_820fa0c72bd1].all Fault.ok = true := by decide +kernel
+theorem ok4 : [f_3da9a36c7d95, f_810f23aa706a, f_206e49ff8a97, f_1c199b36bf08, f_9a3fb3f42d73, f_2f6903e70c55, f_374529f9cf57, f_5da0f8a7e5e4, f_5986508b8cf0, f_5834c06ad406].all Fault.ok = true := by decide +kernel
+theorem ok5 : [f_a385c4ccf7b1, f_6224e2c738e1, f_471bf5d98180, f_b9de63188d8c, f_cc02a9a645a7, f_54494a3a1a08, f_b53e509808f3, f_e15070a0478e, f_f0c90ed91d16, f_6e0a3ac2806a].all Fault.ok = true := by decide +kernel
+theorem ok6 : [f_d0a6426249c6, f_bb3c8fda1ac3, f_296dd21c3297, f_21f3472312df, f_19678818bca7, f_74b222fcfbab, f_a4dff0367907, f_6ace65df53d9, f_3720c17bc01c, f_d33c453a16f5].all Fault.ok = true := by decide +kernel
+theorem ok7 : [f_26f5bff42f4d, f_f1262a104760, f_699081e6cd4e, f_6b3f191960c1, f_bbddcfa9ce7e, f_b55fc6685d75, f_fadc0130c0e0, f_1f6417be35e4, f_cfa4ac0605b1, f_c86086aeb1ad].all Fault.ok = true := by decide +kernel
+theorem ok8 : [f_fb4533909922].all Fault.ok = true := by decide +kernel
 
-noncomputable def all : List Fault := [f_da92eedfb8ba, f_d37093a6c8f4, f_71a436aafeee, f_7db5301d2ed3, f_0440c7a1507e, f_ea3b09bc9fc5, f_6fd1f4456198, f_e3e37e982325, f_e1f55552a60f, f_be488c3b7857, f_89cf33fa0d80, f_03b5f357e640, f_75212bbd7c04, f_ff49deada437, f_371a7debfd66, f_1c1968c70f0d, f_ae0245055aea, f_4105ee887a0d, f_bc29e8c0167c, f_19069703e3ce, f_a1ac26043722, f_f11c6701d46e, f_f279ab6c2104, f_dbb48ae0dbc6, f_6ddcb733356b, f_d2bcde638be7, f_4d21df67c534, f_cbfd33875654, f_6dead0969926, f_6fa5bc1df4af, f_94ae00e07307, f_820fa0c72bd1, f_3da9a36c7d95, f_810f23aa706a, f_206e49ff8a97, f_1c199b36bf08, f_9a3fb3f42d73, f_2f6903e70c55, f_5da0f8a7e5e4, f_5986508b8cf0, f_5834c06ad406, f_a385c4ccf7b1, f_6224e2c738e1, f_471bf5d98180, f_b9de63188d8c, f_cc02a9a645a7, f_54494a3a1a08, f_b53e509808f3, f_e15070a0478e, f_f0c90ed91d16, f_6e0a3ac2806a, f_d0a6426249c6, f_bb3c8fda1ac3, f_296dd21c3297, f_21f3472312df, f_f1262a104760, f_699081e6cd4e, f_6b3f191960c1, f_bbddcfa9ce7e, f_b55fc6685d75]
+noncomputable def all : List Fault := [f_da92eedfb8ba, f_d37093a6c8f4, f_71a436aafeee, f_7db5301d2ed3, f_0440c7a1507e, f_ea3b09bc9fc5, f_6fd1f4456198, f_e3e37e982325, f_e1f55552a60f, f_be488c3b7857, f_89cf33fa0d80, f_03b5f357e640, f_75212bbd7c04, f_ff49deada437, f_371a7debfd66, f_1c1968c70f0d, f_ae0245055aea, f_4105ee887a0d, f_bc29e8c0167c, f_19069703e3ce, f_cd7cbc24afc3, f_105918351c12, f_8b55c9b5b980, f_d8f4c0f0d0d3, f_40be063d8c21, f_6fb632401471, f_9b58bcfd713e, f_c9065b7ec781, f_5d1074c31111, f_a1ac26043722, f_f11c6701d46e, f_f279ab6c2104, f_dbb48ae0dbc6, f_6ddcb733356b, f_d2bcde638be7, f_4d21df67c534, f_cbfd33875654, f_6fa5bc1df4af, f_94ae00e07307, f_820fa0c72bd1, f_3da9a36c7d95, f_810f23aa706a, f_206e49ff8a97, f_1c199b36bf08, f_9a3fb3f42d73, f_2f6903e70c55, f_374529f9cf57, f_5da0f8a7e5e4, f_5986508b8cf0, f_5834c06ad406, f_a385c4ccf7b1, f_6224e2c738e1, f_471bf5d98180, f_b9de63188d8c, f_cc02a9a645a7, f_54494a3a1a08, f_b53e509808f3, f_e15070a0478e, f_f0c90ed91d16, f_6e0a3ac2806a, f_d0a6426249c6, f_bb3c8fda1ac3, f_296dd21c3297, f_21f3472312df, f_19678818bca7, f_74b222fcfbab, f_a4dff0367907, f_6ace65df53d9, f_3720c17bc01c, f_d33c453a16f5, f_26f5bff42f4d, f_f1262a104760, f_699081e6cd4e, f_6b3f191960c1, f_bbddcfa9ce7e, f_b55fc6685d75, f_fadc0130c0e0, f_1f6417be35e4, f_cfa4ac0605b1, f_c86086aeb1ad, f_fb4533909922]
 
 end CzLaw.Faults.Circular.F0

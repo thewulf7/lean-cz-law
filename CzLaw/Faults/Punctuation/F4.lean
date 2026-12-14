@@ -2,825 +2,822 @@ import CzLaw.Kernel.Basic
 import CzLaw.Kernel.Index
 import CzLaw.Kernel.Fault
 import CzLaw.Kernel.Chars
-import CzLaw.Acts.A2000_128.S0
-import CzLaw.Acts.A2000_129.S0
-import CzLaw.Acts.A2004_500.S0
-import CzLaw.Acts.A2006_182.S0
+import CzLaw.Acts.A1999_326.S0
 
 namespace CzLaw.Faults.Punctuation.F4
 open CzLaw
 
-noncomputable def f_1f5313f7bee0 : Fault :=
-  { id := "f_1f5313f7bee0"
-    kind := .punctuation
-    site := ⟨CzLaw.Acts.A2000_128.S0.s89, "1", some 0⟩
-    words := "(1) Nesejde-li se zastupitelstvo obce po dobu delší než 6 měsíců tak, aby bylo schopno se usnášet, Ministerstvo vnitra je rozpustí. Proti tomuto rozhodnutí může obec podat žalobu k"
-    evidence := .compilerNote "unbalanced parentheses in § 89 odst. 1 zákona č. 128/2000 Sb."
-    note := "Unbalanced parentheses in § 89 odst. 1 zákona č. 128/2000 Sb." }
+noncomputable def f_1d0212029e06 : Fault :=
+  { id := "f_1d0212029e06"
+    kind := .punctuation
+    site := ⟨CzLaw.Acts.A1999_326.S0.s158, "1/j", some 54⟩
+    words := "j) údaje stanovené přímo použitelným předpisem Evropské unie 67 ) v souvislosti s pobytem cizince na území České republiky, členského státu Evropské unie a státu, na který se takový předpis Evropské unie vztahuje."
+    evidence := .parens (chars! "j) údaje stanovené přímo použitelným předpisem Evropské unie 67 ) v souvislosti s pobytem cizince na území České republiky, členského státu Evropské unie a státu, na který se takový předpis Evropské unie vztahuje.")
+    note := "Unbalanced parentheses in § 158 odst. 1 písm. j) zákona č. 326/1999 Sb." }
 
-noncomputable def f_5921f9506f16 : Fault :=
-  { id := "f_5921f9506f16"
-    kind := .punctuation
-    site := ⟨CzLaw.Acts.A2000_128.S0.s89, "2", some 1⟩
-    words := "(2) Nebude-li zastupitelstvo obce nebo jiný orgán obce postupovat v souladu s rozhodnutím soudu o povinnosti vyhlásit místní referendum, vyzve Ministerstvo vnitra zastupitelstvo ob"
-    evidence := .compilerNote "unbalanced parentheses in § 89 odst. 2 zákona č. 128/2000 Sb."
-    note := "Unbalanced parentheses in § 89 odst. 2 zákona č. 128/2000 Sb." }
+noncomputable def f_2a7ac95872cf : Fault :=
+  { id := "f_2a7ac95872cf"
+    kind := .punctuation
+    site := ⟨CzLaw.Acts.A1999_326.S0.s158, "8/w", some 96⟩
+    words := "w) zákaz pobytu 46 ) , místo zákazu pobytu a doba jeho trvání, datu nabytí právní moci rozhodnutí soudu nebo správního orgánu o zákazu pobytu včetně uvedení čísla jednacího a označení soudu nebo správního orgánu, který rozhodl o zákazu pobytu,"
+    evidence := .parens (chars! "w) zákaz pobytu 46 ) , místo zákazu pobytu a doba jeho trvání, datu nabytí právní moci rozhodnutí soudu nebo správního orgánu o zákazu pobytu včetně uvedení čísla jednacího a označení soudu nebo správního orgánu, který rozhodl o zákazu pobytu,")
+    note := "Unbalanced parentheses in § 158 odst. 8 písm. w) zákona č. 326/1999 Sb." }
 
-noncomputable def f_fdc85935201b : Fault :=
-  { id := "f_fdc85935201b"
-    kind := .punctuation
-    site := ⟨CzLaw.Acts.A2000_128.S0.s92, "4", some 3⟩
-    words := "(4) Do lhůt stanovených v odstavcích 1 a 3 se nezapočítává doba, po niž se na území obce vztahuje krizový stav 43 ) , mimořádné opatření při epidemii nebo nebezpečí jejího vzniku nebo mimořádné veterinární opatření."
-    evidence := .parens (chars! "(4) Do lhůt stanovených v odstavcích 1 a 3 se nezapočítává doba, po niž se na území obce vztahuje krizový stav 43 ) , mimořádné opatření při epidemii nebo nebezpečí jejího vzniku nebo mimořádné veterinární opatření.")
-    note := "Unbalanced parentheses in § 92 odst. 4 zákona č. 128/2000 Sb." }
+noncomputable def f_40b97d9029f5 : Fault :=
+  { id := "f_40b97d9029f5"
+    kind := .punctuation
+    site := ⟨CzLaw.Acts.A1999_326.S0.s159, "2", some 1⟩
+    words := "(2) Cizinci lze na žádost podle zvláštního právního předpisu 23 ) sdělit údaje v rozsahu uvedeném v odstavci 1."
+    evidence := .parens (chars! "(2) Cizinci lze na žádost podle zvláštního právního předpisu 23 ) sdělit údaje v rozsahu uvedeném v odstavci 1.")
+    note := "Unbalanced parentheses in § 159 odst. 2 zákona č. 326/1999 Sb." }
 
-noncomputable def f_7af79405374d : Fault :=
-  { id := "f_7af79405374d"
-    kind := .punctuation
-    site := ⟨CzLaw.Acts.A2000_128.S0.s93, "1", some 0⟩
-    words := "(1) Obecní úřad informuje o místě, době a navrženém programu připravovaného zasedání zastupitelstva obce . Informaci vyvěsí na úřední desce 3b ) obecního úřadu alespoň 7 dní před zasedáním zastupitelstva obce ; kromě toho může informaci uveřejnit způsobem v místě obvyklým."
-    evidence := .parens (chars! "(1) Obecní úřad informuje o místě, době a navrženém programu připravovaného zasedání zastupitelstva obce . Informaci vyvěsí na úřední desce 3b ) obecního úřadu alespoň 7 dní před zasedáním zastupitelstva obce ; kromě toho může informaci uveřejnit způsobem v místě obvyklým.")
-    note := "Unbalanced parentheses in § 93 odst. 1 zákona č. 128/2000 Sb." }
+noncomputable def f_cee73cee35ea : Fault :=
+  { id := "f_cee73cee35ea"
+    kind := .punctuation
+    site := ⟨CzLaw.Acts.A1999_326.S0.s159, "3", some 2⟩
+    words := "(3) Údaje z informačních systémů vedených podle § 158 a § 158a odst. 1 se poskytují státním orgánům, pokud je potřebují k plnění svých úkolů, pokud tento zákon nestanoví jinak. Zpr"
+    evidence := .compilerNote "unbalanced parentheses in § 159 odst. 3 zákona č. 326/1999 Sb."
+    note := "Unbalanced parentheses in § 159 odst. 3 zákona č. 326/1999 Sb." }
 
-noncomputable def f_9454a347fee7 : Fault :=
-  { id := "f_9454a347fee7"
-    kind := .punctuation
-    site := ⟨CzLaw.Acts.A2000_128.S0.s93, "2", some 1⟩
-    words := "(2) Je-li nezbytné konat zasedání zastupitelstva obce v souvislosti s řešením mimořádné události podle zákona o integrovaném záchranném systému 60 ) , k zabránění jejího vzniku neb"
-    evidence := .compilerNote "unbalanced parentheses in § 93 odst. 2 zákona č. 128/2000 Sb."
-    note := "Unbalanced parentheses in § 93 odst. 2 zákona č. 128/2000 Sb." }
+noncomputable def f_d71465894a79 : Fault :=
+  { id := "f_d71465894a79"
+    kind := .punctuation
+    site := ⟨CzLaw.Acts.A1999_326.S0.s159, "7", some 6⟩
+    words := "(7) Ministerstvo předá údaje o cizinci , kterému bylo přiznáno právní postavení rezidenta na území 7c ) , příslušnému orgánu jiného členského státu Evropské unie, který dříve tomuto cizinci přiznal právní postavení rezidenta na území jiného členského státu."
+    evidence := .parens (chars! "(7) Ministerstvo předá údaje o cizinci , kterému bylo přiznáno právní postavení rezidenta na území 7c ) , příslušnému orgánu jiného členského státu Evropské unie, který dříve tomuto cizinci přiznal právní postavení rezidenta na území jiného členského státu.")
+    note := "Unbalanced parentheses in § 159 odst. 7 zákona č. 326/1999 Sb." }
 
-noncomputable def f_a15fd5ac36a9 : Fault :=
-  { id := "f_a15fd5ac36a9"
-    kind := .punctuation
-    site := ⟨CzLaw.Acts.A2000_128.S0.s98, "1/a", some 1⟩
-    words := "a) neuskuteční-li se v obci vyhlášené volby do zastupitelstva obce pro nedostatek kandidátů na členy zastupitelstva obce 32 ) ,"
-    evidence := .parens (chars! "a) neuskuteční-li se v obci vyhlášené volby do zastupitelstva obce pro nedostatek kandidátů na členy zastupitelstva obce 32 ) ,")
-    note := "Unbalanced parentheses in § 98 odst. 1 písm. a) zákona č. 128/2000 Sb." }
+noncomputable def f_c7897ced09a1 : Fault :=
+  { id := "f_c7897ced09a1"
+    kind := .punctuation
+    site := ⟨CzLaw.Acts.A1999_326.S0.s15b, "3/a/3", some 13⟩
+    words := "3. se po dni 31. prosince 2020 stal narozením nebo osvojením potomkem rodičů, kteří jsou oba občany Spojeného království, 1 rodič je občanem Spojeného království a druhý je státním"
+    evidence := .compilerNote "unbalanced parentheses in § 15b odst. 3 písm. a) bod 3 zákona č. 326/1999 Sb."
+    note := "Unbalanced parentheses in § 15b odst. 3 písm. a) bod 3 zákona č. 326/1999 Sb." }
 
-noncomputable def f_7722599bde21 : Fault :=
-  { id := "f_7722599bde21"
-    kind := .punctuation
-    site := ⟨CzLaw.Acts.A2000_128.S0.s98, "2", some 4⟩
-    words := "(2) Správce obce zabezpečuje úkoly v oblasti samostatné působnosti podle § 84 odst. 2 písm. b) , § 102 odst. 2 a 3 , § 103 odst. 4 písm. b) , d) , e) a i) a je oprávněn stanovit pr"
-    evidence := .compilerNote "unbalanced parentheses in § 98 odst. 2 zákona č. 128/2000 Sb."
-    note := "Unbalanced parentheses in § 98 odst. 2 zákona č. 128/2000 Sb." }
+noncomputable def f_657a314a8b6e : Fault :=
+  { id := "f_657a314a8b6e"
+    kind := .punctuation
+    site := ⟨CzLaw.Acts.A1999_326.S0.s160a, "", none⟩
+    words := "§ 160a Přístup k informačnímu systému smluvních států V souladu s přímo použitelným předpisem Evropské unie 20a ) a mezinárodní smlouvou o odstraňování kontrol na společných hranicích 5a ) mají přístup k údajům vedeným v informačním systému smluvních států"
+    evidence := .parens (chars! "§ 160a Přístup k informačnímu systému smluvních států V souladu s přímo použitelným předpisem Evropské unie 20a ) a mezinárodní smlouvou o odstraňování kontrol na společných hranicích 5a ) mají přístup k údajům vedeným v informačním systému smluvních států")
+    note := "Unbalanced parentheses in § 160a zákona č. 326/1999 Sb." }
 
-noncomputable def f_b1468a4258f7 : Fault :=
-  { id := "f_b1468a4258f7"
-    kind := .punctuation
-    site := ⟨CzLaw.Acts.A2000_128.S0.s9a, "", none⟩
-    words := "§ 9a Obce zajišťují výkon finanční kontroly podle zvláštního právního předpisu. 2a )"
-    evidence := .parens (chars! "§ 9a Obce zajišťují výkon finanční kontroly podle zvláštního právního předpisu. 2a )")
-    note := "Unbalanced parentheses in § 9a zákona č. 128/2000 Sb." }
+noncomputable def f_59cac40f223e : Fault :=
+  { id := "f_59cac40f223e"
+    kind := .punctuation
+    site := ⟨CzLaw.Acts.A1999_326.S0.s163, "1/f/3", some 9⟩
+    words := "3. vyžaduje závazné stanovisko 9b ) ministerstva, zda vycestování cizince je možné,"
+    evidence := .parens (chars! "3. vyžaduje závazné stanovisko 9b ) ministerstva, zda vycestování cizince je možné,")
+    note := "Unbalanced parentheses in § 163 odst. 1 písm. f) bod 3 zákona č. 326/1999 Sb." }
 
-noncomputable def f_7ccfc07bb4c7 : Fault :=
-  { id := "f_7ccfc07bb4c7"
-    kind := .punctuation
-    site := ⟨CzLaw.Acts.A2000_129.S0.s12, "1", some 0⟩
-    words := "(1) Občanem kraje je fyzická osoba, která je státním občanem České republiky a je přihlášena k trvalému pobytu 5 ) v některé obci nebo na území vojenského újezdu v územním obvodu kraje."
-    evidence := .parens (chars! "(1) Občanem kraje je fyzická osoba, která je státním občanem České republiky a je přihlášena k trvalému pobytu 5 ) v některé obci nebo na území vojenského újezdu v územním obvodu kraje.")
-    note := "Unbalanced parentheses in § 12 odst. 1 zákona č. 129/2000 Sb." }
+noncomputable def f_335c853cf616 : Fault :=
+  { id := "f_335c853cf616"
+    kind := .punctuation
+    site := ⟨CzLaw.Acts.A1999_326.S0.s163, "1/g", some 11⟩
+    words := "g) podává žádost o povolení průvozu leteckou cestou u příslušného orgánu členského státu Evropské unie nebo jiného státu, který uplatňuje společný postup 20 ) , jde-li o průvoz leteckou cestou, vyřizuje žádosti o povolení průvozu leteckou cestou,"
+    evidence := .parens (chars! "g) podává žádost o povolení průvozu leteckou cestou u příslušného orgánu členského státu Evropské unie nebo jiného státu, který uplatňuje společný postup 20 ) , jde-li o průvoz leteckou cestou, vyřizuje žádosti o povolení průvozu leteckou cestou,")
+    note := "Unbalanced parentheses in § 163 odst. 1 písm. g) zákona č. 326/1999 Sb." }
 
-noncomputable def f_a3c25b8af35d : Fault :=
-  { id := "f_a3c25b8af35d"
-    kind := .punctuation
-    site := ⟨CzLaw.Acts.A2000_129.S0.s12, "2/a", some 2⟩
-    words := "a) volit a být volen do zastupitelstva za podmínek stanovených zákonem, 6 )"
-    evidence := .parens (chars! "a) volit a být volen do zastupitelstva za podmínek stanovených zákonem, 6 )")
-    note := "Unbalanced parentheses in § 12 odst. 2 písm. a) zákona č. 129/2000 Sb." }
+noncomputable def f_08033472eb8e : Fault :=
+  { id := "f_08033472eb8e"
+    kind := .punctuation
+    site := ⟨CzLaw.Acts.A1999_326.S0.s163, "1/j", some 14⟩
+    words := "j) vyžaduje výpis nebo opis z evidence Rejstříku trestů 24a ) ; žádost a výpis nebo opis z evidence Rejstříku trestů se předávají v elektronické podobě, a to způsobem umožňujícím dálkový přístup."
+    evidence := .parens (chars! "j) vyžaduje výpis nebo opis z evidence Rejstříku trestů 24a ) ; žádost a výpis nebo opis z evidence Rejstříku trestů se předávají v elektronické podobě, a to způsobem umožňujícím dálkový přístup.")
+    note := "Unbalanced parentheses in § 163 odst. 1 písm. j) zákona č. 326/1999 Sb." }
 
-noncomputable def f_dada71652905 : Fault :=
-  { id := "f_dada71652905"
-    kind := .punctuation
-    site := ⟨CzLaw.Acts.A2000_129.S0.s15, "2", some 1⟩
-    words := "(2) Státní orgány a orgány obcí poskytují orgánům kraje na požádání bezplatně údaje a informace pro výkon jejich působnosti. Tuto povinnost má i kraj vůči státním orgánům a orgánům obcí . Ochrana údajů a utajovaných informací podle zvláštních právních předpisů 7 ) zůstává nedotčena."
-    evidence := .parens (chars! "(2) Státní orgány a orgány obcí poskytují orgánům kraje na požádání bezplatně údaje a informace pro výkon jejich působnosti. Tuto povinnost má i kraj vůči státním orgánům a orgánům obcí . Ochrana údajů a utajovaných informací podle zvláštních právních předpisů 7 ) zůstává nedotčena.")
-    note := "Unbalanced parentheses in § 15 odst. 2 zákona č. 129/2000 Sb." }
+noncomputable def f_56cd38b76ee9 : Fault :=
+  { id := "f_56cd38b76ee9"
+    kind := .punctuation
+    site := ⟨CzLaw.Acts.A1999_326.S0.s163, "2/c", some 34⟩
+    words := "c) rozhoduje o úhradě nákladů spojených se správním vyhoštěním zajištěného cizince , je-li cizinec zajištěn podle zvláštního právního předpisu 42 ) ,"
+    evidence := .parens (chars! "c) rozhoduje o úhradě nákladů spojených se správním vyhoštěním zajištěného cizince , je-li cizinec zajištěn podle zvláštního právního předpisu 42 ) ,")
+    note := "Unbalanced parentheses in § 163 odst. 2 písm. c) zákona č. 326/1999 Sb." }
 
-noncomputable def f_6b750a22cdcf : Fault :=
-  { id := "f_6b750a22cdcf"
-    kind := .punctuation
-    site := ⟨CzLaw.Acts.A2000_129.S0.s17, "2", some 1⟩
-    words := "(2) Majetek musí být chráněn před zničením, poškozením, odcizením nebo zneužitím. S nepotřebným majetkem kraj naloží způsoby a za podmínek stanovených zvláštními předpisy, 9 ) pokud tento zákon nestanoví jinak."
-    evidence := .parens (chars! "(2) Majetek musí být chráněn před zničením, poškozením, odcizením nebo zneužitím. S nepotřebným majetkem kraj naloží způsoby a za podmínek stanovených zvláštními předpisy, 9 ) pokud tento zákon nestanoví jinak.")
-    note := "Unbalanced parentheses in § 17 odst. 2 zákona č. 129/2000 Sb." }
+noncomputable def f_0c50bcb5557f : Fault :=
+  { id := "f_0c50bcb5557f"
+    kind := .punctuation
+    site := ⟨CzLaw.Acts.A1999_326.S0.s163, "2/i", some 39⟩
+    words := "i) zasílá zastupitelskému úřadu stanovisko, zda je žadatel považován za hrozbu pro veřejný pořádek, vnitřní bezpečnost nebo veřejné zdraví podle přímo použitelného předpisu Evropské unie 1 ) nebo pro mezinárodní vztahy jednoho nebo více členských států 27 ) ,"
+    evidence := .parens (chars! "i) zasílá zastupitelskému úřadu stanovisko, zda je žadatel považován za hrozbu pro veřejný pořádek, vnitřní bezpečnost nebo veřejné zdraví podle přímo použitelného předpisu Evropské unie 1 ) nebo pro mezinárodní vztahy jednoho nebo více členských států 27 ) ,")
+    note := "Unbalanced parentheses in § 163 odst. 2 písm. i) zákona č. 326/1999 Sb." }
 
-noncomputable def f_d2dc727046e2 : Fault :=
-  { id := "f_d2dc727046e2"
-    kind := .punctuation
-    site := ⟨CzLaw.Acts.A2000_129.S0.s18, "1", some 0⟩
-    words := "(1) Záměr kraje prodat, směnit, darovat, pronajmout, propachtovat nebo vypůjčit hmotnou nemovitou věc nebo právo stavby anebo je přenechat jako výprosu a záměr kraje smluvně zřídit"
-    evidence := .compilerNote "unbalanced parentheses in § 18 odst. 1 zákona č. 129/2000 Sb."
-    note := "Unbalanced parentheses in § 18 odst. 1 zákona č. 129/2000 Sb." }
+noncomputable def f_5db710c4c692 : Fault :=
+  { id := "f_5db710c4c692"
+    kind := .punctuation
+    site := ⟨CzLaw.Acts.A1999_326.S0.s163, "2/j", some 40⟩
+    words := "j) působí jako orgán určený pro Vízový informační systém 68 ) ,"
+    evidence := .parens (chars! "j) působí jako orgán určený pro Vízový informační systém 68 ) ,")
+    note := "Unbalanced parentheses in § 163 odst. 2 písm. j) zákona č. 326/1999 Sb." }
 
-noncomputable def f_4ac70a6eca1f : Fault :=
-  { id := "f_4ac70a6eca1f"
-    kind := .punctuation
-    site := ⟨CzLaw.Acts.A2000_129.S0.s18, "3", some 2⟩
-    words := "(3) Ustanovení odstavce 1 se nepoužije, jde-li o pronájem bytů, dále jde-li o pronájem, pacht anebo výpůjčku majetku kraje na dobu kratší než 90 dnů nebo jde-li o pronájem, pacht, "
-    evidence := .compilerNote "unbalanced parentheses in § 18 odst. 3 zákona č. 129/2000 Sb."
-    note := "Unbalanced parentheses in § 18 odst. 3 zákona č. 129/2000 Sb." }
+noncomputable def f_421a5780d83f : Fault :=
+  { id := "f_421a5780d83f"
+    kind := .punctuation
+    site := ⟨CzLaw.Acts.A1999_326.S0.s164, "1/d", some 4⟩
+    words := "d) vyžaduje výpis nebo opis z evidence Rejstříku trestů 24a ) ; žádost a výpis nebo opis z evidence Rejstříku trestů se předávají v elektronické podobě, a to způsobem umožňujícím dálkový přístup,"
+    evidence := .parens (chars! "d) vyžaduje výpis nebo opis z evidence Rejstříku trestů 24a ) ; žádost a výpis nebo opis z evidence Rejstříku trestů se předávají v elektronické podobě, a to způsobem umožňujícím dálkový přístup,")
+    note := "Unbalanced parentheses in § 164 odst. 1 písm. d) zákona č. 326/1999 Sb." }
 
-noncomputable def f_7f205f01437e : Fault :=
-  { id := "f_7f205f01437e"
-    kind := .punctuation
-    site := ⟨CzLaw.Acts.A2000_129.S0.s18b, "1/b", some 2⟩
-    words := "b) zastavěného stavebního pozemku 39 ) , na němž byla realizována veřejně prospěšná stavba ve vlastnictví státu, do vlastnictví státu a práva hospodařit Ředitelství silnic a dálnic s. p., které má právo s veřejně prospěšnou stavbou hospodařit,"
-    evidence := .parens (chars! "b) zastavěného stavebního pozemku 39 ) , na němž byla realizována veřejně prospěšná stavba ve vlastnictví státu, do vlastnictví státu a práva hospodařit Ředitelství silnic a dálnic s. p., které má právo s veřejně prospěšnou stavbou hospodařit,")
-    note := "Unbalanced parentheses in § 18b odst. 1 písm. b) zákona č. 129/2000 Sb." }
+noncomputable def f_45d8399d5390 : Fault :=
+  { id := "f_45d8399d5390"
+    kind := .punctuation
+    site := ⟨CzLaw.Acts.A1999_326.S0.s164, "1/k", some 11⟩
+    words := "k) rozhoduje o hrazení nákladů spojených s pobytem zajištěného cizince na území a jeho vycestováním z území, je-li cizinec zajištěn podle zvláštního právního předpisu 42 ) ,"
+    evidence := .parens (chars! "k) rozhoduje o hrazení nákladů spojených s pobytem zajištěného cizince na území a jeho vycestováním z území, je-li cizinec zajištěn podle zvláštního právního předpisu 42 ) ,")
+    note := "Unbalanced parentheses in § 164 odst. 1 písm. k) zákona č. 326/1999 Sb." }
 
-noncomputable def f_a3d94c7296b0 : Fault :=
-  { id := "f_a3d94c7296b0"
-    kind := .punctuation
-    site := ⟨CzLaw.Acts.A2000_129.S0.s18b, "1/d", some 4⟩
-    words := "d) zastavěného stavebního pozemku 39 ) , na němž byla realizována veřejně prospěšná stavba ve vlastnictví státu, do vlastnictví státu a příslušnosti hospodařit té organizační složky státu nebo státní organizace , která je příslušná s veřejně prospěšnou stavbou hospodařit,"
-    evidence := .parens (chars! "d) zastavěného stavebního pozemku 39 ) , na němž byla realizována veřejně prospěšná stavba ve vlastnictví státu, do vlastnictví státu a příslušnosti hospodařit té organizační složky státu nebo státní organizace , která je příslušná s veřejně prospěšnou stavbou hospodařit,")
-    note := "Unbalanced parentheses in § 18b odst. 1 písm. d) zákona č. 129/2000 Sb." }
+noncomputable def f_da490395132f : Fault :=
+  { id := "f_da490395132f"
+    kind := .punctuation
+    site := ⟨CzLaw.Acts.A1999_326.S0.s164, "1/q", some 17⟩
+    words := "q) vyžaduje závazné stanovisko 9b ) ministerstva, zda vycestování cizince je možné,"
+    evidence := .parens (chars! "q) vyžaduje závazné stanovisko 9b ) ministerstva, zda vycestování cizince je možné,")
+    note := "Unbalanced parentheses in § 164 odst. 1 písm. q) zákona č. 326/1999 Sb." }
 
-noncomputable def f_d9580644b520 : Fault :=
-  { id := "f_d9580644b520"
-    kind := .punctuation
-    site := ⟨CzLaw.Acts.A2000_129.S0.s19, "", none⟩
-    words := "§ 19 Informace týkající se nabytí věci krajem v dražbě, ve veřejné soutěži o nejvhodnější nabídku nebo o jejím nabytí jiným obdobným způsobem a informace týkající se vzniku užívací"
-    evidence := .compilerNote "unbalanced parentheses in § 19 zákona č. 129/2000 Sb."
-    note := "Unbalanced parentheses in § 19 zákona č. 129/2000 Sb." }
+noncomputable def f_eda42f69c55a : Fault :=
+  { id := "f_eda42f69c55a"
+    kind := .punctuation
+    site := ⟨CzLaw.Acts.A1999_326.S0.s164, "3", some 30⟩
+    words := "(3) Odbor cizinecké policie, v době platnosti rozhodnutí o zajišťování ochrany vnitřních hranic podle zvláštního právního předpisu 3b ) , dále"
+    evidence := .parens (chars! "(3) Odbor cizinecké policie, v době platnosti rozhodnutí o zajišťování ochrany vnitřních hranic podle zvláštního právního předpisu 3b ) , dále")
+    note := "Unbalanced parentheses in § 164 odst. 3 zákona č. 326/1999 Sb." }
 
-noncomputable def f_e988611db1fd : Fault :=
-  { id := "f_e988611db1fd"
-    kind := .punctuation
-    site := ⟨CzLaw.Acts.A2000_129.S0.s2, "4", some 3⟩
-    words := "(4) Kraj zajišťuje výkon finanční kontroly podle rozpočtových pravidel územních rozpočtů a podle zvláštního právního předpisu. 1 )"
-    evidence := .parens (chars! "(4) Kraj zajišťuje výkon finanční kontroly podle rozpočtových pravidel územních rozpočtů a podle zvláštního právního předpisu. 1 )")
-    note := "Unbalanced parentheses in § 2 odst. 4 zákona č. 129/2000 Sb." }
+noncomputable def f_db9b568e62e2 : Fault :=
+  { id := "f_db9b568e62e2"
+    kind := .punctuation
+    site := ⟨CzLaw.Acts.A1999_326.S0.s165a, "1/a", some 1⟩
+    words := "a) snímat daktyloskopické otisky a pořizovat obrazové záznamy na základě přímo použitelného předpisu Evropské unie 66 ) ,"
+    evidence := .parens (chars! "a) snímat daktyloskopické otisky a pořizovat obrazové záznamy na základě přímo použitelného předpisu Evropské unie 66 ) ,")
+    note := "Unbalanced parentheses in § 165a odst. 1 písm. a) zákona č. 326/1999 Sb." }
 
-noncomputable def f_dff232f2a9fd : Fault :=
-  { id := "f_dff232f2a9fd"
-    kind := .punctuation
-    site := ⟨CzLaw.Acts.A2000_129.S0.s20, "3", some 2⟩
-    words := "(3) Přezkoumání hospodaření upravuje zvláštní právní předpis. 9c )"
-    evidence := .parens (chars! "(3) Přezkoumání hospodaření upravuje zvláštní právní předpis. 9c )")
-    note := "Unbalanced parentheses in § 20 odst. 3 zákona č. 129/2000 Sb." }
+noncomputable def f_f55b0cb200fb : Fault :=
+  { id := "f_f55b0cb200fb"
+    kind := .punctuation
+    site := ⟨CzLaw.Acts.A1999_326.S0.s165a, "2", some 13⟩
+    words := "(2) Ministerstvo je dále oprávněno v řízení podle tohoto zákona požadovat vydání výpisu nebo opisu z evidence Rejstříku trestů 24a ) . V řízení o vydání povolení k dlouhodobému pob"
+    evidence := .compilerNote "unbalanced parentheses in § 165a odst. 2 zákona č. 326/1999 Sb."
+    note := "Unbalanced parentheses in § 165a odst. 2 zákona č. 326/1999 Sb." }
 
-noncomputable def f_59c36ce271fe : Fault :=
-  { id := "f_59c36ce271fe"
-    kind := .punctuation
-    site := ⟨CzLaw.Acts.A2000_129.S0.s24, "2", some 1⟩
-    words := "(2) Na spolupráci krajů s ostatními kraji a s obcemi nelze použít ustanovení občanského zákoníku o spolku 11 ) a o smlouvě o společnosti 29 ) ."
-    evidence := .parens (chars! "(2) Na spolupráci krajů s ostatními kraji a s obcemi nelze použít ustanovení občanského zákoníku o spolku 11 ) a o smlouvě o společnosti 29 ) .")
-    note := "Unbalanced parentheses in § 24 odst. 2 zákona č. 129/2000 Sb." }
+noncomputable def f_23a44273c420 : Fault :=
+  { id := "f_23a44273c420"
+    kind := .punctuation
+    site := ⟨CzLaw.Acts.A1999_326.S0.s165a, "4", some 15⟩
+    words := "(4) Žádost o výpis nebo opis z evidence Rejstříku trestů 24a ) nebo opis z evidence přestupků a výpis nebo opis z evidence Rejstříku trestů a opis z evidence přestupků se předávají v elektronické podobě, a to způsobem umožňujícím dálkový přístup."
+    evidence := .parens (chars! "(4) Žádost o výpis nebo opis z evidence Rejstříku trestů 24a ) nebo opis z evidence přestupků a výpis nebo opis z evidence Rejstříku trestů a opis z evidence přestupků se předávají v elektronické podobě, a to způsobem umožňujícím dálkový přístup.")
+    note := "Unbalanced parentheses in § 165a odst. 4 zákona č. 326/1999 Sb." }
 
-noncomputable def f_f3f7e25aea94 : Fault :=
-  { id := "f_f3f7e25aea94"
-    kind := .punctuation
-    site := ⟨CzLaw.Acts.A2000_129.S0.s26, "", none⟩
-    words := "§ 26 Kraj nemůže být členem svazku obcí . 12 )"
-    evidence := .parens (chars! "§ 26 Kraj nemůže být členem svazku obcí . 12 )")
-    note := "Unbalanced parentheses in § 26 zákona č. 129/2000 Sb." }
+noncomputable def f_0b9278d5f1c4 : Fault :=
+  { id := "f_0b9278d5f1c4"
+    kind := .punctuation
+    site := ⟨CzLaw.Acts.A1999_326.S0.s166, "3", some 2⟩
+    words := "(3) Ministerstvo zahraničních věcí plní úkoly správce odpovědného za zpracování osobních údajů ve Vízovém informačním systému 60 ) , které do systému vkládá."
+    evidence := .parens (chars! "(3) Ministerstvo zahraničních věcí plní úkoly správce odpovědného za zpracování osobních údajů ve Vízovém informačním systému 60 ) , které do systému vkládá.")
+    note := "Unbalanced parentheses in § 166 odst. 3 zákona č. 326/1999 Sb." }
 
-noncomputable def f_d8a0e8f1e32f : Fault :=
-  { id := "f_d8a0e8f1e32f"
-    kind := .punctuation
-    site := ⟨CzLaw.Acts.A2000_129.S0.s27, "", none⟩
-    words := "§ 27 Na spolupráci mezi kraji a právnickými a fyzickými osobami v občanskoprávních vztazích lze použít ustanovení občanského zákoníku o spolku 11 ) a o smlouvě o společnosti 29 ) ."
-    evidence := .parens (chars! "§ 27 Na spolupráci mezi kraji a právnickými a fyzickými osobami v občanskoprávních vztazích lze použít ustanovení občanského zákoníku o spolku 11 ) a o smlouvě o společnosti 29 ) .")
-    note := "Unbalanced parentheses in § 27 zákona č. 129/2000 Sb." }
+noncomputable def f_dacf36ea3db5 : Fault :=
+  { id := "f_dacf36ea3db5"
+    kind := .punctuation
+    site := ⟨CzLaw.Acts.A1999_326.S0.s167, "1/a", some 1⟩
+    words := "a) vyžadovat výpis nebo opis z evidence Rejstříku trestů 24a ) ; žádost a výpis nebo opis z evidence Rejstříku trestů se předávají v elektronické podobě, a to způsobem umožňujícím dálkový přístup,"
+    evidence := .parens (chars! "a) vyžadovat výpis nebo opis z evidence Rejstříku trestů 24a ) ; žádost a výpis nebo opis z evidence Rejstříku trestů se předávají v elektronické podobě, a to způsobem umožňujícím dálkový přístup,")
+    note := "Unbalanced parentheses in § 167 odst. 1 písm. a) zákona č. 326/1999 Sb." }
 
-noncomputable def f_d00e64a1722c : Fault :=
-  { id := "f_d00e64a1722c"
-    kind := .punctuation
-    site := ⟨CzLaw.Acts.A2000_129.S0.s31, "3", some 3⟩
-    words := "(3) Počet členů zastupitelstva, který má být zvolen, zveřejní krajský úřad nejpozději do 2 dnů od jeho stanovení na úřední desce 2 ) a dále ve Sbírce právních předpisů územních samosprávných celků a některých správních úřadů."
-    evidence := .parens (chars! "(3) Počet členů zastupitelstva, který má být zvolen, zveřejní krajský úřad nejpozději do 2 dnů od jeho stanovení na úřední desce 2 ) a dále ve Sbírce právních předpisů územních samosprávných celků a některých správních úřadů.")
-    note := "Unbalanced parentheses in § 31 odst. 3 zákona č. 129/2000 Sb." }
+noncomputable def f_9870e5591b7f : Fault :=
+  { id := "f_9870e5591b7f"
+    kind := .punctuation
+    site := ⟨CzLaw.Acts.A1999_326.S0.s167, "1/i", some 11⟩
+    words := "i) zadržet peněžní prostředky cizince zajištěného podle zvláštního právního předpisu 16b ) ,"
+    evidence := .parens (chars! "i) zadržet peněžní prostředky cizince zajištěného podle zvláštního právního předpisu 16b ) ,")
+    note := "Unbalanced parentheses in § 167 odst. 1 písm. i) zákona č. 326/1999 Sb." }
 
-noncomputable def f_642806697e32 : Fault :=
-  { id := "f_642806697e32"
-    kind := .punctuation
-    site := ⟨CzLaw.Acts.A2000_129.S0.s32, "1", some 0⟩
-    words := "(1) Funkce člena zastupitelstva je veřejnou funkcí. 13 ) Člen zastupitelstva nesmí být pro výkon své funkce zkrácen na právech vyplývajících z jeho pracovního poměru nebo jiného obdobného právního vztahu."
-    evidence := .parens (chars! "(1) Funkce člena zastupitelstva je veřejnou funkcí. 13 ) Člen zastupitelstva nesmí být pro výkon své funkce zkrácen na právech vyplývajících z jeho pracovního poměru nebo jiného obdobného právního vztahu.")
-    note := "Unbalanced parentheses in § 32 odst. 1 zákona č. 129/2000 Sb." }
+noncomputable def f_9a9c965a40d0 : Fault :=
+  { id := "f_9a9c965a40d0"
+    kind := .punctuation
+    site := ⟨CzLaw.Acts.A1999_326.S0.s167, "1/l", some 14⟩
+    words := "l) snímat daktyloskopické otisky a pořizovat obrazové záznamy na základě přímo použitelného předpisu Evropské unie 5a ) v souvislosti s vydáním cestovního dokladu podle zvláštního právního předpisu 2 ) ,"
+    evidence := .parens (chars! "l) snímat daktyloskopické otisky a pořizovat obrazové záznamy na základě přímo použitelného předpisu Evropské unie 5a ) v souvislosti s vydáním cestovního dokladu podle zvláštního právního předpisu 2 ) ,")
+    note := "Unbalanced parentheses in § 167 odst. 1 písm. l) zákona č. 326/1999 Sb." }
 
-noncomputable def f_d02c52c84028 : Fault :=
-  { id := "f_d02c52c84028"
-    kind := .punctuation
-    site := ⟨CzLaw.Acts.A2000_129.S0.s32, "2", some 1⟩
-    words := "(2) Podmínky vzniku a zániku mandátu člena zastupitelstva upravuje zvláštní zákon. 6 )"
-    evidence := .parens (chars! "(2) Podmínky vzniku a zániku mandátu člena zastupitelstva upravuje zvláštní zákon. 6 )")
-    note := "Unbalanced parentheses in § 32 odst. 2 zákona č. 129/2000 Sb." }
+noncomputable def f_8277bac30bce : Fault :=
+  { id := "f_8277bac30bce"
+    kind := .punctuation
+    site := ⟨CzLaw.Acts.A1999_326.S0.s167a, "1", some 0⟩
+    words := "(1) Policie plní úkoly správce odpovědného za zpracování osobních údajů ve Vízovém informačním systému 60 ) , které do systému vkládá."
+    evidence := .parens (chars! "(1) Policie plní úkoly správce odpovědného za zpracování osobních údajů ve Vízovém informačním systému 60 ) , které do systému vkládá.")
+    note := "Unbalanced parentheses in § 167a odst. 1 zákona č. 326/1999 Sb." }
 
-noncomputable def f_df75f2010b35 : Fault :=
-  { id := "f_df75f2010b35"
-    kind := .punctuation
-    site := ⟨CzLaw.Acts.A2000_129.S0.s35, "2/b", some 3⟩
-    words := "b) předkládat návrhy Ústavnímu soudu na zrušení právních předpisů, 15 ) má-li za to, že jsou v rozporu se zákonem,"
-    evidence := .parens (chars! "b) předkládat návrhy Ústavnímu soudu na zrušení právních předpisů, 15 ) má-li za to, že jsou v rozporu se zákonem,")
-    note := "Unbalanced parentheses in § 35 odst. 2 písm. b) zákona č. 129/2000 Sb." }
+noncomputable def f_bf528407aa3f : Fault :=
+  { id := "f_bf528407aa3f"
+    kind := .punctuation
+    site := ⟨CzLaw.Acts.A1999_326.S0.s167a, "2", some 1⟩
+    words := "(2) Policie plní úkoly správce odpovědného za zpracování osobních údajů v Systému vstupu/výstupu 61 ) ."
+    evidence := .parens (chars! "(2) Policie plní úkoly správce odpovědného za zpracování osobních údajů v Systému vstupu/výstupu 61 ) .")
+    note := "Unbalanced parentheses in § 167a odst. 2 zákona č. 326/1999 Sb." }
 
-noncomputable def f_ef8094f1b689 : Fault :=
-  { id := "f_ef8094f1b689"
-    kind := .punctuation
-    site := ⟨CzLaw.Acts.A2000_129.S0.s36, "c", some 2⟩
-    words := "c) poskytování dotací a návratných finančních výpomocí nad 1 000 000 Kč v jednotlivém případě fyzickým nebo právnickým osobám a uzavření veřejnoprávních smluv o jejich poskytnutí, "
-    evidence := .compilerNote "unbalanced parentheses in § 36 písm. c) zákona č. 129/2000 Sb."
-    note := "Unbalanced parentheses in § 36 písm. c) zákona č. 129/2000 Sb." }
+noncomputable def f_bf7931e71a4b : Fault :=
+  { id := "f_bf7931e71a4b"
+    kind := .punctuation
+    site := ⟨CzLaw.Acts.A1999_326.S0.s167a, "3", some 2⟩
+    words := "(3) Policie je správcem osobních údajů zpracovávaných orgány České republiky v rámci EUROSUR ve smyslu čl. 89 odst. 1 nařízení Evropského parlamentu a Rady (EU) 2019/1896 62 ) ."
+    evidence := .parens (chars! "(3) Policie je správcem osobních údajů zpracovávaných orgány České republiky v rámci EUROSUR ve smyslu čl. 89 odst. 1 nařízení Evropského parlamentu a Rady (EU) 2019/1896 62 ) .")
+    note := "Unbalanced parentheses in § 167a odst. 3 zákona č. 326/1999 Sb." }
 
-noncomputable def f_109dbbdc1404 : Fault :=
-  { id := "f_109dbbdc1404"
-    kind := .punctuation
-    site := ⟨CzLaw.Acts.A2000_129.S0.s40, "1", some 0⟩
-    words := "(1) Zastupitelstvo se schází podle potřeby, nejméně však jedenkrát za 3 měsíce. Zasedání zastupitelstva písemně svolává a řídí zpravidla hejtman. Do lhůty stanovené ve větě první s"
-    evidence := .compilerNote "unbalanced parentheses in § 40 odst. 1 zákona č. 129/2000 Sb."
-    note := "Unbalanced parentheses in § 40 odst. 1 zákona č. 129/2000 Sb." }
+noncomputable def f_2d43f98b09a2 : Fault :=
+  { id := "f_2d43f98b09a2"
+    kind := .punctuation
+    site := ⟨CzLaw.Acts.A1999_326.S0.s17, "b", some 1⟩
+    words := "b) na základě krátkodobého víza uděleného podle přímo použitelného předpisu Evropské unie 27 ) , nebo"
+    evidence := .parens (chars! "b) na základě krátkodobého víza uděleného podle přímo použitelného předpisu Evropské unie 27 ) , nebo")
+    note := "Unbalanced parentheses in § 17 písm. b) zákona č. 326/1999 Sb." }
 
-noncomputable def f_f9293ceaac57 : Fault :=
-  { id := "f_f9293ceaac57"
-    kind := .punctuation
-    site := ⟨CzLaw.Acts.A2000_129.S0.s41, "4", some 3⟩
-    words := "(4) Do lhůt stanovených v odstavcích 1 a 2 se nezapočítává doba, po niž se na území kraje vztahuje krizový stav 28 ) , mimořádné opatření při epidemii nebo nebezpečí jejího vzniku nebo mimořádné veterinární opatření."
-    evidence := .parens (chars! "(4) Do lhůt stanovených v odstavcích 1 a 2 se nezapočítává doba, po niž se na území kraje vztahuje krizový stav 28 ) , mimořádné opatření při epidemii nebo nebezpečí jejího vzniku nebo mimořádné veterinární opatření.")
-    note := "Unbalanced parentheses in § 41 odst. 4 zákona č. 129/2000 Sb." }
+noncomputable def f_a58f80a8c51e : Fault :=
+  { id := "f_a58f80a8c51e"
+    kind := .punctuation
+    site := ⟨CzLaw.Acts.A1999_326.S0.s170a, "6/e", some 13⟩
+    words := "e) podle zákona upravujícího zabezpečování státní politiky zaměstnanosti 44 ) spáchaného tím, že zprostředkoval zaměstnání bez povolení nebo umožnil výkon nelegální práce, nebo"
+    evidence := .parens (chars! "e) podle zákona upravujícího zabezpečování státní politiky zaměstnanosti 44 ) spáchaného tím, že zprostředkoval zaměstnání bez povolení nebo umožnil výkon nelegální práce, nebo")
+    note := "Unbalanced parentheses in § 170a odst. 6 písm. e) zákona č. 326/1999 Sb." }
 
-noncomputable def f_64fcc11b91f6 : Fault :=
-  { id := "f_64fcc11b91f6"
-    kind := .punctuation
-    site := ⟨CzLaw.Acts.A2000_129.S0.s42, "1", some 0⟩
-    words := "(1) Zasedání zastupitelstva je veřejné. Krajský úřad zveřejní informaci o místě, době a navrženém programu připravovaného zasedání zastupitelstva vždy nejméně 10 dnů předem na úřední desce 2 ) krajského úřadu, kromě toho může informaci zveřejnit způsobem v místě obvyklým."
-    evidence := .parens (chars! "(1) Zasedání zastupitelstva je veřejné. Krajský úřad zveřejní informaci o místě, době a navrženém programu připravovaného zasedání zastupitelstva vždy nejméně 10 dnů předem na úřední desce 2 ) krajského úřadu, kromě toho může informaci zveřejnit způsobem v místě obvyklým.")
-    note := "Unbalanced parentheses in § 42 odst. 1 zákona č. 129/2000 Sb." }
+noncomputable def f_261a4b777bce : Fault :=
+  { id := "f_261a4b777bce"
+    kind := .punctuation
+    site := ⟨CzLaw.Acts.A1999_326.S0.s171, "2", some 4⟩
+    words := "(2) Pokud rozhodnutí o neudělení krátkodobého víza bylo vydáno na základě stanoviska policie, které obsahuje informace, že by žadatel mohl být považován za hrozbu pro veřejný pořád"
+    evidence := .compilerNote "unbalanced parentheses in § 171 odst. 2 zákona č. 326/1999 Sb."
+    note := "Unbalanced parentheses in § 171 odst. 2 zákona č. 326/1999 Sb." }
 
-noncomputable def f_d55a9fd9ad81 : Fault :=
-  { id := "f_d55a9fd9ad81"
-    kind := .punctuation
-    site := ⟨CzLaw.Acts.A2000_129.S0.s42, "2", some 1⟩
-    words := "(2) Je-li nezbytné konat zasedání zastupitelstva v souvislosti s řešením mimořádné události podle zákona o integrovaném záchranném systému 38 ) , k zabránění jejího vzniku nebo k o"
-    evidence := .compilerNote "unbalanced parentheses in § 42 odst. 2 zákona č. 129/2000 Sb."
-    note := "Unbalanced parentheses in § 42 odst. 2 zákona č. 129/2000 Sb." }
+noncomputable def f_cbf404d69c4c : Fault :=
+  { id := "f_cbf404d69c4c"
+    kind := .punctuation
+    site := ⟨CzLaw.Acts.A1999_326.S0.s171, "3", some 5⟩
+    words := "(3) Pokud rozhodnutí o neudělení krátkodobého víza bylo vydáno na základě záznamu pro účely odepření vstupu vloženém do informačního systému smluvních států 27 ) , jsou tyto důvody z přezkoumání soudem vyloučeny."
+    evidence := .parens (chars! "(3) Pokud rozhodnutí o neudělení krátkodobého víza bylo vydáno na základě záznamu pro účely odepření vstupu vloženém do informačního systému smluvních států 27 ) , jsou tyto důvody z přezkoumání soudem vyloučeny.")
+    note := "Unbalanced parentheses in § 171 odst. 3 zákona č. 326/1999 Sb." }
 
-noncomputable def f_a68e57f235d6 : Fault :=
-  { id := "f_a68e57f235d6"
-    kind := .punctuation
-    site := ⟨CzLaw.Acts.A2000_129.S0.s45, "2", some 1⟩
-    words := "(2) Jestliže se zastupitelstvo nesejde po dobu delší než 6 měsíců tak, aby bylo schopno se usnášet, nebo nezvolí-li hejtmana do 6 měsíců ode dne, kdy byl odvolán nebo se funkce vzd"
-    evidence := .compilerNote "unbalanced parentheses in § 45 odst. 2 zákona č. 129/2000 Sb."
-    note := "Unbalanced parentheses in § 45 odst. 2 zákona č. 129/2000 Sb." }
+noncomputable def f_6f1aa52a25c0 : Fault :=
+  { id := "f_6f1aa52a25c0"
+    kind := .punctuation
+    site := ⟨CzLaw.Acts.A1999_326.S0.s172, "1", some 0⟩
+    words := "(1) Žaloba proti správnímu rozhodnutí 26 ) musí být podána do 30 dnů od doručení rozhodnutí správního orgánu v posledním stupni nebo ode dne sdělení jiného rozhodnutí správního orgánu, pokud není dále stanoveno jinak. Zmeškání lhůty nelze prominout."
+    evidence := .parens (chars! "(1) Žaloba proti správnímu rozhodnutí 26 ) musí být podána do 30 dnů od doručení rozhodnutí správního orgánu v posledním stupni nebo ode dne sdělení jiného rozhodnutí správního orgánu, pokud není dále stanoveno jinak. Zmeškání lhůty nelze prominout.")
+    note := "Unbalanced parentheses in § 172 odst. 1 zákona č. 326/1999 Sb." }
 
-noncomputable def f_775dda9d6616 : Fault :=
-  { id := "f_775dda9d6616"
-    kind := .punctuation
-    site := ⟨CzLaw.Acts.A2000_129.S0.s46, "2", some 3⟩
-    words := "(2) Neuvolněnému členovi zastupitelstva poskytne zaměstnavatel pro výkon funkce pracovní volno s náhradou mzdy nebo platu; rozsah doby nezbytně nutný k výkonu funkce určí kraj . Ná"
-    evidence := .compilerNote "unbalanced parentheses in § 46 odst. 2 zákona č. 129/2000 Sb."
-    note := "Unbalanced parentheses in § 46 odst. 2 zákona č. 129/2000 Sb." }
+noncomputable def f_c086d448a58e : Fault :=
+  { id := "f_c086d448a58e"
+    kind := .punctuation
+    site := ⟨CzLaw.Acts.A1999_326.S0.s174, "2", some 3⟩
+    words := "(2) Za účelem doložení trestní zachovalosti si příslušný orgán vyžádá výpis z evidence Rejstříku trestů 24a ) . Žádost a výpis z evidence Rejstříku trestů se předávají v elektronické podobě, a to způsobem umožňujícím dálkový přístup."
+    evidence := .parens (chars! "(2) Za účelem doložení trestní zachovalosti si příslušný orgán vyžádá výpis z evidence Rejstříku trestů 24a ) . Žádost a výpis z evidence Rejstříku trestů se předávají v elektronické podobě, a to způsobem umožňujícím dálkový přístup.")
+    note := "Unbalanced parentheses in § 174 odst. 2 zákona č. 326/1999 Sb." }
 
-noncomputable def f_802330b40156 : Fault :=
-  { id := "f_802330b40156"
-    kind := .punctuation
-    site := ⟨CzLaw.Acts.A2000_129.S0.s47, "7", some 6⟩
-    words := "(7) Uvolněnému členovi zastupitelstva za každý kalendářní den od prvního do čtrnáctého kalendářního dne dočasné pracovní neschopnosti nebo karantény náleží odměna ve výši 60 % jedn"
-    evidence := .compilerNote "unbalanced parentheses in § 47 odst. 7 zákona č. 129/2000 Sb."
-    note := "Unbalanced parentheses in § 47 odst. 7 zákona č. 129/2000 Sb." }
+noncomputable def f_4be7a0836ff2 : Fault :=
+  { id := "f_4be7a0836ff2"
+    kind := .punctuation
+    site := ⟨CzLaw.Acts.A1999_326.S0.s176b, "1", some 0⟩
+    words := "(1) Cizinec , který je v době nabytí právní moci rozhodnutí podle zvláštního právního předpisu 2 ) umístěn v přijímacím středisku na mezinárodním letišti, si hradí náklady spojené s pobytem v tomto středisku až do vycestování mimo území z vlastních prostředků."
+    evidence := .parens (chars! "(1) Cizinec , který je v době nabytí právní moci rozhodnutí podle zvláštního právního předpisu 2 ) umístěn v přijímacím středisku na mezinárodním letišti, si hradí náklady spojené s pobytem v tomto středisku až do vycestování mimo území z vlastních prostředků.")
+    note := "Unbalanced parentheses in § 176b odst. 1 zákona č. 326/1999 Sb." }
 
-noncomputable def f_e27a8075dcb7 : Fault :=
-  { id := "f_e27a8075dcb7"
-    kind := .punctuation
-    site := ⟨CzLaw.Acts.A2000_129.S0.s48, "5", some 4⟩
-    words := "(5) Při určení výše odměny člena zastupitelstva se vychází z počtu obyvatel kraje 34 ) , kteří byli hlášeni v kraji k trvalému pobytu k 1. lednu kalendářního roku, ve kterém se konaly volby do zastupitelstva."
-    evidence := .parens (chars! "(5) Při určení výše odměny člena zastupitelstva se vychází z počtu obyvatel kraje 34 ) , kteří byli hlášeni v kraji k trvalému pobytu k 1. lednu kalendářního roku, ve kterém se konaly volby do zastupitelstva.")
-    note := "Unbalanced parentheses in § 48 odst. 5 zákona č. 129/2000 Sb." }
+noncomputable def f_17469ff4e403 : Fault :=
+  { id := "f_17469ff4e403"
+    kind := .punctuation
+    site := ⟨CzLaw.Acts.A1999_326.S0.s178b, "1", some 0⟩
+    words := "(1) Zaměstnáním se pro účely tohoto zákona rozumí výkon činnosti, ke které cizinec potřebuje povolení k zaměstnání 8e ) , zaměstnaneckou kartu nebo modrou kartu. Za zaměstnání se r"
+    evidence := .compilerNote "unbalanced parentheses in § 178b odst. 1 zákona č. 326/1999 Sb."
+    note := "Unbalanced parentheses in § 178b odst. 1 zákona č. 326/1999 Sb." }
 
-noncomputable def f_0df70d6f8d69 : Fault :=
-  { id := "f_0df70d6f8d69"
-    kind := .punctuation
-    site := ⟨CzLaw.Acts.A2000_129.S0.s56, "1", some 0⟩
-    words := "(1) Členovi zastupitelstva náleží v souvislosti s výkonem jeho funkce cestovní náhrady ve výši a za podmínek stanovených právními předpisy platnými pro zaměstnance kraje 35 ) a v jejich mezích podle pravidel pro poskytování cestovních náhrad členům zastupitelstva, stanovených zastupitelstvem."
-    evidence := .parens (chars! "(1) Členovi zastupitelstva náleží v souvislosti s výkonem jeho funkce cestovní náhrady ve výši a za podmínek stanovených právními předpisy platnými pro zaměstnance kraje 35 ) a v jejich mezích podle pravidel pro poskytování cestovních náhrad členům zastupitelstva, stanovených zastupitelstvem.")
-    note := "Unbalanced parentheses in § 56 odst. 1 zákona č. 129/2000 Sb." }
+noncomputable def f_71f77979c90c : Fault :=
+  { id := "f_71f77979c90c"
+    kind := .punctuation
+    site := ⟨CzLaw.Acts.A1999_326.S0.s178b, "2", some 1⟩
+    words := "(2) Zaměstnavatelem se pro účely tohoto zákona rozumí právnická nebo fyzická osoba, která cizince zaměstnala, a cizinec pro výkon takové činnosti potřebuje povolení k zaměstnání 8e"
+    evidence := .compilerNote "unbalanced parentheses in § 178b odst. 2 zákona č. 326/1999 Sb."
+    note := "Unbalanced parentheses in § 178b odst. 2 zákona č. 326/1999 Sb." }
 
-noncomputable def f_dda2ae8befd3 : Fault :=
-  { id := "f_dda2ae8befd3"
-    kind := .punctuation
-    site := ⟨CzLaw.Acts.A2000_129.S0.s56a, "1", some 0⟩
-    words := "(1) Uvolněný člen zastupitelstva má nárok na dovolenou v délce 5 týdnů za kalendářní rok, přičemž nejvýše 25 dnů dovolené může připadnout na pondělí až pátek, pokud tento den není svátkem 36 ) ."
-    evidence := .parens (chars! "(1) Uvolněný člen zastupitelstva má nárok na dovolenou v délce 5 týdnů za kalendářní rok, přičemž nejvýše 25 dnů dovolené může připadnout na pondělí až pátek, pokud tento den není svátkem 36 ) .")
-    note := "Unbalanced parentheses in § 56a odst. 1 zákona č. 129/2000 Sb." }
+noncomputable def f_0b19442e9918 : Fault :=
+  { id := "f_0b19442e9918"
+    kind := .punctuation
+    site := ⟨CzLaw.Acts.A1999_326.S0.s178b, "4", some 3⟩
+    words := "(4) Za zaměstnání se pro účely tohoto zákona nepovažuje, jde-li o cizince vyslaného svým zahraničním zaměstnavatelem za účelem zvyšování dovedností a kvalifikace na základě smlouvy"
+    evidence := .compilerNote "unbalanced parentheses in § 178b odst. 4 zákona č. 326/1999 Sb."
+    note := "Unbalanced parentheses in § 178b odst. 4 zákona č. 326/1999 Sb." }
 
-noncomputable def f_a757bc5a76ce : Fault :=
-  { id := "f_a757bc5a76ce"
-    kind := .punctuation
-    site := ⟨CzLaw.Acts.A2000_129.S0.s59, "2/a", some 16⟩
-    words := "a) o poskytování dotací a návratných finančních výpomocí do 1 000 000 Kč v jednotlivém případě fyzickým nebo právnickým osobám a uzavření veřejnoprávních smluv o jejich poskytnutí,"
-    evidence := .compilerNote "unbalanced parentheses in § 59 odst. 2 písm. a) zákona č. 129/2000 Sb."
-    note := "Unbalanced parentheses in § 59 odst. 2 písm. a) zákona č. 129/2000 Sb." }
+noncomputable def f_4e61f417411b : Fault :=
+  { id := "f_4e61f417411b"
+    kind := .punctuation
+    site := ⟨CzLaw.Acts.A1999_326.S0.s178c, "", none⟩
+    words := "§ 178c Právní mocí rozhodnutí o povolení k trvalému pobytu zaniká platnost dříve vydaného pobytového oprávnění. Udělením pobytového oprávnění podle zvláštního právního předpisu 2 ) , 3a ) zaniká platnost oprávnění k pobytu vydaného podle tohoto zákona."
+    evidence := .parens (chars! "§ 178c Právní mocí rozhodnutí o povolení k trvalému pobytu zaniká platnost dříve vydaného pobytového oprávnění. Udělením pobytového oprávnění podle zvláštního právního předpisu 2 ) , 3a ) zaniká platnost oprávnění k pobytu vydaného podle tohoto zákona.")
+    note := "Unbalanced parentheses in § 178c zákona č. 326/1999 Sb." }
 
-noncomputable def f_c480e3154f5e : Fault :=
-  { id := "f_c480e3154f5e"
-    kind := .punctuation
-    site := ⟨CzLaw.Acts.A2000_129.S0.s60a, "2", some 1⟩
-    words := "(2) Jestliže soud vyhoví návrhu na neplatnost voleb nebo hlasování, je rada ode dne právní moci rozhodnutí soudu do dne, ve kterém se koná ustavující zasedání nově zvoleného zastup"
-    evidence := .compilerNote "unbalanced parentheses in § 60a odst. 2 zákona č. 129/2000 Sb."
-    note := "Unbalanced parentheses in § 60a odst. 2 zákona č. 129/2000 Sb." }
+noncomputable def f_d910424f91d9 : Fault :=
+  { id := "f_d910424f91d9"
+    kind := .punctuation
+    site := ⟨CzLaw.Acts.A1999_326.S0.s18, "a", some 0⟩
+    words := "a) stanoví-li tak přímo použitelný předpis Evropské unie 6a ) a není-li v souladu s tímto právním předpisem mezinárodní smlouvou nebo nařízením vlády [ § 181 písm. a) ] stanoveno jinak,"
+    evidence := .parens (chars! "a) stanoví-li tak přímo použitelný předpis Evropské unie 6a ) a není-li v souladu s tímto právním předpisem mezinárodní smlouvou nebo nařízením vlády [ § 181 písm. a) ] stanoveno jinak,")
+    note := "Unbalanced parentheses in § 18 písm. a) zákona č. 326/1999 Sb." }
 
-noncomputable def f_107b8d33eb2b : Fault :=
-  { id := "f_107b8d33eb2b"
-    kind := .punctuation
-    site := ⟨CzLaw.Acts.A2000_129.S0.s61, "3/c", some 5⟩
-    words := "c) stanoví podle zvláštního předpisu 21 ) plat řediteli a ukládá mu úkoly,"
-    evidence := .parens (chars! "c) stanoví podle zvláštního předpisu 21 ) plat řediteli a ukládá mu úkoly,")
-    note := "Unbalanced parentheses in § 61 odst. 3 písm. c) zákona č. 129/2000 Sb." }
+noncomputable def f_e29f6312965a : Fault :=
+  { id := "f_e29f6312965a"
+    kind := .punctuation
+    site := ⟨CzLaw.Acts.A1999_326.S0.s18, "b", some 1⟩
+    words := "b) stanoví-li tak v souladu s přímo použitelným předpisem Evropské unie 6a ) mezinárodní smlouva nebo vláda svým nařízením [ § 181 písm. b) ],"
+    evidence := .parens (chars! "b) stanoví-li tak v souladu s přímo použitelným předpisem Evropské unie 6a ) mezinárodní smlouva nebo vláda svým nařízením [ § 181 písm. b) ],")
+    note := "Unbalanced parentheses in § 18 písm. b) zákona č. 326/1999 Sb." }
 
-noncomputable def f_41f0b530ed5b : Fault :=
-  { id := "f_41f0b530ed5b"
-    kind := .punctuation
-    site := ⟨CzLaw.Acts.A2000_129.S0.s61, "3/f", some 8⟩
-    words := "f) odpovídá za informování občanů o činnosti kraje , 22 )"
-    evidence := .parens (chars! "f) odpovídá za informování občanů o činnosti kraje , 22 )")
-    note := "Unbalanced parentheses in § 61 odst. 3 písm. f) zákona č. 129/2000 Sb." }
+noncomputable def f_3bff2bb46ca9 : Fault :=
+  { id := "f_3bff2bb46ca9"
+    kind := .punctuation
+    site := ⟨CzLaw.Acts.A1999_326.S0.s18, "c", some 2⟩
+    words := "c) je-li občanem Evropské unie, 1b )"
+    evidence := .parens (chars! "c) je-li občanem Evropské unie, 1b )")
+    note := "Unbalanced parentheses in § 18 písm. c) zákona č. 326/1999 Sb." }
 
-noncomputable def f_b8ad6aeca020 : Fault :=
-  { id := "f_b8ad6aeca020"
-    kind := .punctuation
-    site := ⟨CzLaw.Acts.A2000_129.S0.s61a, "", none⟩
-    words := "§ 61a Je-li to nezbytné v souvislosti s řešením mimořádné události podle zákona o integrovaném záchranném systému 38 ) , k zabránění jejího vzniku nebo k odstraňování jejích násled"
-    evidence := .compilerNote "unbalanced parentheses in § 61a zákona č. 129/2000 Sb."
-    note := "Unbalanced parentheses in § 61a zákona č. 129/2000 Sb." }
+noncomputable def f_adbf1ce75775 : Fault :=
+  { id := "f_adbf1ce75775"
+    kind := .punctuation
+    site := ⟨CzLaw.Acts.A1999_326.S0.s18, "d/2", some 5⟩
+    words := "2. umístěn v policejní cele 7 ) nebo v zařízení; tento cizinec současně může po dobu tohoto umístění pobývat na území i bez cestovního dokladu,"
+    evidence := .parens (chars! "2. umístěn v policejní cele 7 ) nebo v zařízení; tento cizinec současně může po dobu tohoto umístění pobývat na území i bez cestovního dokladu,")
+    note := "Unbalanced parentheses in § 18 písm. d) bod 2 zákona č. 326/1999 Sb." }
 
-noncomputable def f_47635122fea8 : Fault :=
-  { id := "f_47635122fea8"
-    kind := .punctuation
-    site := ⟨CzLaw.Acts.A2000_129.S0.s66, "", none⟩
-    words := "§ 66 Krajský úřad plní úkoly v samostatné působnosti uložené mu zastupitelstvem a radou a napomáhá činnosti výborů a komisí. Rada může ukládat úkoly krajskému úřadu jen v rozsahu s"
-    evidence := .compilerNote "unbalanced parentheses in § 66 zákona č. 129/2000 Sb."
-    note := "Unbalanced parentheses in § 66 zákona č. 129/2000 Sb." }
+noncomputable def f_fcdd241c24df : Fault :=
+  { id := "f_fcdd241c24df"
+    kind := .punctuation
+    site := ⟨CzLaw.Acts.A1999_326.S0.s18, "d/4", some 7⟩
+    words := "4. jako nezletilé dítě na základě předběžného opatření příslušného orgánu umístěn do zařízení pro děti vyžadující okamžitou pomoc 28 ) anebo do ústavu pro péči o děti nebo na základě předběžného opatření příslušného orgánu nebo rozhodnutí příslušného orgánu sociálně-právní ochrany dětí svěřen do péče fyzické osoby,"
+    evidence := .parens (chars! "4. jako nezletilé dítě na základě předběžného opatření příslušného orgánu umístěn do zařízení pro děti vyžadující okamžitou pomoc 28 ) anebo do ústavu pro péči o děti nebo na základě předběžného opatření příslušného orgánu nebo rozhodnutí příslušného orgánu sociálně-právní ochrany dětí svěřen do péče fyzické osoby,")
+    note := "Unbalanced parentheses in § 18 písm. d) bod 4 zákona č. 326/1999 Sb." }
 
-noncomputable def f_37ec4a28edac : Fault :=
-  { id := "f_37ec4a28edac"
-    kind := .punctuation
-    site := ⟨CzLaw.Acts.A2000_129.S0.s67, "1/a", some 1⟩
-    words := "a) přezkoumává rozhodnutí vydaná orgány obce v řízení podle zvláštních zákonů, 22a ) pokud není zákonem tato působnost svěřena zvláštnímu orgánu nebo zákon nestanoví jinak,"
-    evidence := .parens (chars! "a) přezkoumává rozhodnutí vydaná orgány obce v řízení podle zvláštních zákonů, 22a ) pokud není zákonem tato působnost svěřena zvláštnímu orgánu nebo zákon nestanoví jinak,")
-    note := "Unbalanced parentheses in § 67 odst. 1 písm. a) zákona č. 129/2000 Sb." }
+noncomputable def f_1df706cb2892 : Fault :=
+  { id := "f_1df706cb2892"
+    kind := .punctuation
+    site := ⟨CzLaw.Acts.A1999_326.S0.s18, "d/6", some 9⟩
+    words := "6. žákem, který není státním příslušníkem členského státu Evropské unie, ale který má bydliště v jiném členském státě Evropské unie a cestuje na školní výlet v rámci Evropské unie "
+    evidence := .compilerNote "unbalanced parentheses in § 18 písm. d) bod 6 zákona č. 326/1999 Sb."
+    note := "Unbalanced parentheses in § 18 písm. d) bod 6 zákona č. 326/1999 Sb." }
 
-noncomputable def f_cd2c8cc92bed : Fault :=
-  { id := "f_cd2c8cc92bed"
-    kind := .punctuation
-    site := ⟨CzLaw.Acts.A2000_129.S0.s67, "1/f", some 6⟩
-    words := "f) zřizuje funkci koordinátora pro romské záležitosti, 22c )"
-    evidence := .parens (chars! "f) zřizuje funkci koordinátora pro romské záležitosti, 22c )")
-    note := "Unbalanced parentheses in § 67 odst. 1 písm. f) zákona č. 129/2000 Sb." }
+noncomputable def f_3677f837a71d : Fault :=
+  { id := "f_3677f837a71d"
+    kind := .punctuation
+    site := ⟨CzLaw.Acts.A1999_326.S0.s180, "6/c", some 8⟩
+    words := "c) jestliže zvoucí osoba na požádání policie neprokáže schopnost splnit závazek, který stanoví přímo použitelný předpis Evropské unie 27 ) ,"
+    evidence := .parens (chars! "c) jestliže zvoucí osoba na požádání policie neprokáže schopnost splnit závazek, který stanoví přímo použitelný předpis Evropské unie 27 ) ,")
+    note := "Unbalanced parentheses in § 180 odst. 6 písm. c) zákona č. 326/1999 Sb." }
 
-noncomputable def f_a7698f302298 : Fault :=
-  { id := "f_a7698f302298"
-    kind := .punctuation
-    site := ⟨CzLaw.Acts.A2000_129.S0.s69, "2/b", some 3⟩
-    words := "b) podává Ústavnímu soudu návrh na zrušení nařízení obce za podmínek stanovených zvláštním právním předpisem 22d ) ,"
-    evidence := .parens (chars! "b) podává Ústavnímu soudu návrh na zrušení nařízení obce za podmínek stanovených zvláštním právním předpisem 22d ) ,")
-    note := "Unbalanced parentheses in § 69 odst. 2 písm. b) zákona č. 129/2000 Sb." }
+noncomputable def f_677ad65d93b9 : Fault :=
+  { id := "f_677ad65d93b9"
+    kind := .punctuation
+    site := ⟨CzLaw.Acts.A1999_326.S0.s180, "7/b", some 14⟩
+    words := "b) disponuje prostředky ve výši 0,25 násobku částky existenčního minima 6 ) za každý den pobytu na území, pokud cizinec nebude ubytován u zvoucí osoby, nebo"
+    evidence := .parens (chars! "b) disponuje prostředky ve výši 0,25 násobku částky existenčního minima 6 ) za každý den pobytu na území, pokud cizinec nebude ubytován u zvoucí osoby, nebo")
+    note := "Unbalanced parentheses in § 180 odst. 7 písm. b) zákona č. 326/1999 Sb." }
 
-noncomputable def f_85e90546f62a : Fault :=
-  { id := "f_85e90546f62a"
-    kind := .punctuation
-    site := ⟨CzLaw.Acts.A2000_129.S0.s69, "2/d", some 5⟩
-    words := "d) stanoví podle zvláštních předpisů 21 ) platy zaměstnancům kraje zařazeným do krajského úřadu,"
-    evidence := .parens (chars! "d) stanoví podle zvláštních předpisů 21 ) platy zaměstnancům kraje zařazeným do krajského úřadu,")
-    note := "Unbalanced parentheses in § 69 odst. 2 písm. d) zákona č. 129/2000 Sb." }
+noncomputable def f_679345819800 : Fault :=
+  { id := "f_679345819800"
+    kind := .punctuation
+    site := ⟨CzLaw.Acts.A1999_326.S0.s180b, "1", some 0⟩
+    words := "(1) Identifikační průkaz je veřejná listina , kterou členům zastupitelského úřadu cizího státu nebo zastoupení mezinárodní vládní organizace, veřejné instituce nebo entity 70 ) akreditovaných v České republice a jejich rodinným příslušníkům vydává Ministerstvo zahraničních věcí."
+    evidence := .parens (chars! "(1) Identifikační průkaz je veřejná listina , kterou členům zastupitelského úřadu cizího státu nebo zastoupení mezinárodní vládní organizace, veřejné instituce nebo entity 70 ) akreditovaných v České republice a jejich rodinným příslušníkům vydává Ministerstvo zahraničních věcí.")
+    note := "Unbalanced parentheses in § 180b odst. 1 zákona č. 326/1999 Sb." }
 
-noncomputable def f_f523dc2bbdf2 : Fault :=
-  { id := "f_f523dc2bbdf2"
-    kind := .punctuation
-    site := ⟨CzLaw.Acts.A2000_129.S0.s69a, "", none⟩
-    words := "§ 69a Krajský úřad v přenesené působnosti provádí dozor nad výkonem přenesené působnosti svěřené orgánům obcí podle zvláštního právního předpisu 22e ) ."
-    evidence := .parens (chars! "§ 69a Krajský úřad v přenesené působnosti provádí dozor nad výkonem přenesené působnosti svěřené orgánům obcí podle zvláštního právního předpisu 22e ) .")
-    note := "Unbalanced parentheses in § 69a zákona č. 129/2000 Sb." }
+noncomputable def f_26d3b95ff3fd : Fault :=
+  { id := "f_26d3b95ff3fd"
+    kind := .punctuation
+    site := ⟨CzLaw.Acts.A1999_326.S0.s180b, "3", some 5⟩
+    words := "(3) Dobu platnosti identifikačního průkazu lze opakovaně prodloužit na celkovou dobu pobytu nejvýše 10 let, s výjimkou doby pobytu vedoucích diplomatických misí, konzulárních úřadů"
+    evidence := .compilerNote "unbalanced parentheses in § 180b odst. 3 zákona č. 326/1999 Sb."
+    note := "Unbalanced parentheses in § 180b odst. 3 zákona č. 326/1999 Sb." }
 
-noncomputable def f_2b70a169e0af : Fault :=
-  { id := "f_2b70a169e0af"
-    kind := .punctuation
-    site := ⟨CzLaw.Acts.A2000_129.S0.s78, "2", some 1⟩
-    words := "(2) Kraj , v jehož územním obvodu žije podle posledního sčítání lidu alespoň 5 % občanů kraje hlásících se k národnosti jiné než české, zřizuje výbor pro národnostní menšiny, pokud"
-    evidence := .compilerNote "unbalanced parentheses in § 78 odst. 2 zákona č. 129/2000 Sb."
-    note := "Unbalanced parentheses in § 78 odst. 2 zákona č. 129/2000 Sb." }
+noncomputable def f_668af66b263a : Fault :=
+  { id := "f_668af66b263a"
+    kind := .punctuation
+    site := ⟨CzLaw.Acts.A1999_326.S0.s180d, "", none⟩
+    words := "§ 180d Dodatečné potvrzení údaje o vstupu do cestovního dokladu cizince Policie cizinci , který v cestovním dokladu nemá vyznačeno datum a místo vstupu na území, na požádání a za podmínek stanovených přímo použitelným předpisem Evropské unie 1 ) tyto údaje dodatečně potvrdí."
+    evidence := .parens (chars! "§ 180d Dodatečné potvrzení údaje o vstupu do cestovního dokladu cizince Policie cizinci , který v cestovním dokladu nemá vyznačeno datum a místo vstupu na území, na požádání a za podmínek stanovených přímo použitelným předpisem Evropské unie 1 ) tyto údaje dodatečně potvrdí.")
+    note := "Unbalanced parentheses in § 180d zákona č. 326/1999 Sb." }
 
-noncomputable def f_3192e870747a : Fault :=
-  { id := "f_3192e870747a"
-    kind := .punctuation
-    site := ⟨CzLaw.Acts.A2000_129.S0.s8, "2", some 1⟩
-    words := "(2) Způsob vyhlášení obecně závazných vyhlášek a nařízení kraje (dále jen „právní předpis kraje “) a podmínky nabytí platnosti a účinnosti právních předpisů kraje stanoví zákon o Sbírce právních předpisů územních samosprávných celků a některých správních úřadů 37 ) ."
-    evidence := .parens (chars! "(2) Způsob vyhlášení obecně závazných vyhlášek a nařízení kraje (dále jen „právní předpis kraje “) a podmínky nabytí platnosti a účinnosti právních předpisů kraje stanoví zákon o Sbírce právních předpisů územních samosprávných celků a některých správních úřadů 37 ) .")
-    note := "Unbalanced parentheses in § 8 odst. 2 zákona č. 129/2000 Sb." }
+noncomputable def f_7a80094b2476 : Fault :=
+  { id := "f_7a80094b2476"
+    kind := .punctuation
+    site := ⟨CzLaw.Acts.A1999_326.S0.s180e, "1/c", some 3⟩
+    words := "c) odepření vstupu na území podle přímo použitelného předpisu Evropské unie 1 ) , nebo"
+    evidence := .parens (chars! "c) odepření vstupu na území podle přímo použitelného předpisu Evropské unie 1 ) , nebo")
+    note := "Unbalanced parentheses in § 180e odst. 1 písm. c) zákona č. 326/1999 Sb." }
 
-noncomputable def f_733e07060859 : Fault :=
-  { id := "f_733e07060859"
-    kind := .punctuation
-    site := ⟨CzLaw.Acts.A2000_129.S0.s82, "6", some 5⟩
-    words := "(6) Ustanovení odstavců 1 až 5 se nepoužijí v případě porušení právních předpisů občanského, obchodního nebo pracovního práva a v případě, kdy jsou dozor nebo kontrola výkonu samostatné působnosti krajů upraveny zvláštním právním předpisem 25 ) ."
-    evidence := .parens (chars! "(6) Ustanovení odstavců 1 až 5 se nepoužijí v případě porušení právních předpisů občanského, obchodního nebo pracovního práva a v případě, kdy jsou dozor nebo kontrola výkonu samostatné působnosti krajů upraveny zvláštním právním předpisem 25 ) .")
-    note := "Unbalanced parentheses in § 82 odst. 6 zákona č. 129/2000 Sb." }
+noncomputable def f_721aaeeeeb87 : Fault :=
+  { id := "f_721aaeeeeb87"
+    kind := .punctuation
+    site := ⟨CzLaw.Acts.A1999_326.S0.s180e, "7", some 10⟩
+    words := "(7) Ministerstvo posuzuje soulad důvodů neudělení krátkodobého víza na hraničním přechodu s důvody stanovenými přímo použitelným předpisem Evropské unie 6a ) , a jde-li o rodinného"
+    evidence := .compilerNote "unbalanced parentheses in § 180e odst. 7 zákona č. 326/1999 Sb."
+    note := "Unbalanced parentheses in § 180e odst. 7 zákona č. 326/1999 Sb." }
 
-noncomputable def f_7a16d5aa1d17 : Fault :=
-  { id := "f_7a16d5aa1d17"
-    kind := .punctuation
-    site := ⟨CzLaw.Acts.A2000_129.S0.s92a, "a", some 0⟩
-    words := "a) přezkoumávají rozhodnutí orgánů kraje vydaná na úseku přenesené působnosti ve správním řízení; 4 ) na přezkoumávání rozhodnutí orgánů kraje vydaných ve správním řízení se vztahují ustanovení správního řádu ,"
-    evidence := .parens (chars! "a) přezkoumávají rozhodnutí orgánů kraje vydaná na úseku přenesené působnosti ve správním řízení; 4 ) na přezkoumávání rozhodnutí orgánů kraje vydaných ve správním řízení se vztahují ustanovení správního řádu ,")
-    note := "Unbalanced parentheses in § 92a písm. a) zákona č. 129/2000 Sb." }
+noncomputable def f_c7a1263d4914 : Fault :=
+  { id := "f_c7a1263d4914"
+    kind := .punctuation
+    site := ⟨CzLaw.Acts.A1999_326.S0.s180e, "8", some 11⟩
+    words := "(8) Ředitelství služby cizinecké policie posuzuje soulad důvodů zrušení platnosti krátkodobého víza, není-li stanovena působnost Ministerstva zahraničních věcí, s důvody stanoveným"
+    evidence := .compilerNote "unbalanced parentheses in § 180e odst. 8 zákona č. 326/1999 Sb."
+    note := "Unbalanced parentheses in § 180e odst. 8 zákona č. 326/1999 Sb." }
 
-noncomputable def f_0d58c6e62f2c : Fault :=
-  { id := "f_0d58c6e62f2c"
-    kind := .punctuation
-    site := ⟨CzLaw.Acts.A2000_129.S0.s94, "1", some 0⟩
-    words := "(1) Je-li orgánům kraje svěřeno rozhodování o právech a povinnostech fyzických a právnických osob ve věcech patřících do samostatné působnosti kraje , k řízení je příslušný krajský"
-    evidence := .compilerNote "unbalanced parentheses in § 94 odst. 1 zákona č. 129/2000 Sb."
-    note := "Unbalanced parentheses in § 94 odst. 1 zákona č. 129/2000 Sb." }
+noncomputable def f_94feb0b7c056 : Fault :=
+  { id := "f_94feb0b7c056"
+    kind := .punctuation
+    site := ⟨CzLaw.Acts.A1999_326.S0.s180i, "1", some 0⟩
+    words := "(1) Požadavky na cestovní zdravotní pojištění stanoví přímo použitelný předpis Evropské unie 27 ) ."
+    evidence := .parens (chars! "(1) Požadavky na cestovní zdravotní pojištění stanoví přímo použitelný předpis Evropské unie 27 ) .")
+    note := "Unbalanced parentheses in § 180i odst. 1 zákona č. 326/1999 Sb." }
 
-noncomputable def f_033feb7f82d2 : Fault :=
-  { id := "f_033feb7f82d2"
-    kind := .punctuation
-    site := ⟨CzLaw.Acts.A2000_129.S0.s94, "2", some 1⟩
-    words := "(2) Skutečnosti nasvědčující vyloučení zaměstnance zařazeného do krajského úřadu 27 ) z projednávání a rozhodování věci ve správním řízení se oznamují příslušnému vedoucímu odboru "
-    evidence := .compilerNote "unbalanced parentheses in § 94 odst. 2 zákona č. 129/2000 Sb."
-    note := "Unbalanced parentheses in § 94 odst. 2 zákona č. 129/2000 Sb." }
+noncomputable def f_980a9de23023 : Fault :=
+  { id := "f_980a9de23023"
+    kind := .punctuation
+    site := ⟨CzLaw.Acts.A1999_326.S0.s180i, "2", some 1⟩
+    words := "(2) Doklad o cestovním zdravotním pojištění podle odstavce 1 se od cizince nevyžaduje, pokud je zdravotně pojištěn podle zvláštního právního předpisu 33 ) , pokud jsou náklady spoj"
+    evidence := .compilerNote "unbalanced parentheses in § 180i odst. 2 zákona č. 326/1999 Sb."
+    note := "Unbalanced parentheses in § 180i odst. 2 zákona č. 326/1999 Sb." }
 
-noncomputable def f_1857295a324a : Fault :=
-  { id := "f_1857295a324a"
-    kind := .punctuation
-    site := ⟨CzLaw.Acts.A2000_129.S0.s94, "3", some 2⟩
-    words := "(3) Orgány kraje samy vykonávají správní rozhodnutí jimi vydaná, pokud není podán návrh na soudní výkon rozhodnutí. Pokuty uložené krajem vybírá a vymáhá kraj; 26 ) výnos pokut je příjmem kraje, pokud zvláštní zákon nestanoví jinak."
-    evidence := .parens (chars! "(3) Orgány kraje samy vykonávají správní rozhodnutí jimi vydaná, pokud není podán návrh na soudní výkon rozhodnutí. Pokuty uložené krajem vybírá a vymáhá kraj; 26 ) výnos pokut je příjmem kraje, pokud zvláštní zákon nestanoví jinak.")
-    note := "Unbalanced parentheses in § 94 odst. 3 zákona č. 129/2000 Sb." }
+noncomputable def f_ce96eab464fb : Fault :=
+  { id := "f_ce96eab464fb"
+    kind := .punctuation
+    site := ⟨CzLaw.Acts.A1999_326.S0.s180j, "2/a", some 2⟩
+    words := "a) u pojišťovny oprávněné provozovat toto pojištění na území 45 ) ,"
+    evidence := .parens (chars! "a) u pojišťovny oprávněné provozovat toto pojištění na území 45 ) ,")
+    note := "Unbalanced parentheses in § 180j odst. 2 písm. a) zákona č. 326/1999 Sb." }
 
-noncomputable def f_042bc2ffadc3 : Fault :=
-  { id := "f_042bc2ffadc3"
-    kind := .punctuation
-    site := ⟨CzLaw.Acts.A2000_129.S0.s97a, "1", some 0⟩
-    words := "(1) Kraje obdrží ze státního rozpočtu příspěvek 27a ) určený na úhradu nákladů spojených s převzetím výkonu státní správy v souvislosti s druhou fází reformy veřejné správy v celkovém objemu 536 mil. Kč pro rok 2003."
-    evidence := .parens (chars! "(1) Kraje obdrží ze státního rozpočtu příspěvek 27a ) určený na úhradu nákladů spojených s převzetím výkonu státní správy v souvislosti s druhou fází reformy veřejné správy v celkovém objemu 536 mil. Kč pro rok 2003.")
-    note := "Unbalanced parentheses in § 97a odst. 1 zákona č. 129/2000 Sb." }
+noncomputable def f_f923412d6a41 : Fault :=
+  { id := "f_f923412d6a41"
+    kind := .punctuation
+    site := ⟨CzLaw.Acts.A1999_326.S0.s180j, "2/b", some 3⟩
+    words := "b) u pojišťovny, která je oprávněna takové pojištění provozovat v ostatních členských státech Evropské unie anebo ve státě, který je vázán Smlouvou o Evropském hospodářském prostoru 1d ) , nebo ve státě, jehož cestovní doklad cizinec vlastní, popřípadě v jiném státě, ve kterém má cizinec povolen pobyt."
+    evidence := .parens (chars! "b) u pojišťovny, která je oprávněna takové pojištění provozovat v ostatních členských státech Evropské unie anebo ve státě, který je vázán Smlouvou o Evropském hospodářském prostoru 1d ) , nebo ve státě, jehož cestovní doklad cizinec vlastní, popřípadě v jiném státě, ve kterém má cizinec povolen pobyt.")
+    note := "Unbalanced parentheses in § 180j odst. 2 písm. b) zákona č. 326/1999 Sb." }
 
-noncomputable def f_c2d91c092a77 : Fault :=
-  { id := "f_c2d91c092a77"
-    kind := .punctuation
-    site := ⟨CzLaw.Acts.A2004_500.S0.s1, "1", some 0⟩
-    words := "(1) Tento zákon upravuje postup orgánů moci výkonné, orgánů územních samosprávných celků 1 ) a jiných orgánů, právnických a fyzických osob, pokud vykonávají působnost v oblasti veřejné správy (dále jen „správní orgán“)."
-    evidence := .parens (chars! "(1) Tento zákon upravuje postup orgánů moci výkonné, orgánů územních samosprávných celků 1 ) a jiných orgánů, právnických a fyzických osob, pokud vykonávají působnost v oblasti veřejné správy (dále jen „správní orgán“).")
-    note := "Unbalanced parentheses in § 1 odst. 1 zákona č. 500/2004 Sb." }
+noncomputable def f_13a443ef24df : Fault :=
+  { id := "f_13a443ef24df"
+    kind := .punctuation
+    site := ⟨CzLaw.Acts.A1999_326.S0.s180j, "4", some 7⟩
+    words := "(4) Doklad o cestovním zdravotním pojištění podle odstavce 1 se od cizince nevyžaduje, je-li zdravotně pojištěn podle zvláštního právního předpisu 33 ) , jsou-li náklady spojené s "
+    evidence := .compilerNote "unbalanced parentheses in § 180j odst. 4 zákona č. 326/1999 Sb."
+    note := "Unbalanced parentheses in § 180j odst. 4 zákona č. 326/1999 Sb." }
 
-noncomputable def f_7033b17a01ef : Fault :=
-  { id := "f_7033b17a01ef"
-    kind := .punctuation
-    site := ⟨CzLaw.Acts.A2004_500.S0.s108, "2", some 1⟩
-    words := "(2) Přechod nebo převod nepeněžité povinnosti či práva se prokazuje jen listinou vydanou správním orgánem, soudem nebo notářem anebo ověřenou orgánem příslušným podle zvláštního právního předpisu, 31 ) pokud přechod nepeněžité povinnosti nebo práva nevyplývá přímo z právního předpisu."
-    evidence := .parens (chars! "(2) Přechod nebo převod nepeněžité povinnosti či práva se prokazuje jen listinou vydanou správním orgánem, soudem nebo notářem anebo ověřenou orgánem příslušným podle zvláštního právního předpisu, 31 ) pokud přechod nepeněžité povinnosti nebo práva nevyplývá přímo z právního předpisu.")
-    note := "Unbalanced parentheses in § 108 odst. 2 zákona č. 500/2004 Sb." }
+noncomputable def f_81b0992cf52d : Fault :=
+  { id := "f_81b0992cf52d"
+    kind := .punctuation
+    site := ⟨CzLaw.Acts.A1999_326.S0.s180j, "5", some 8⟩
+    words := "(5) Vstupuje-li cizinec na území České republiky s dokladem o cestovním zdravotním pojištění podle odstavce 1 , je povinen nejpozději do 90 dnů ode dne vstupu na území České republ"
+    evidence := .compilerNote "unbalanced parentheses in § 180j odst. 5 zákona č. 326/1999 Sb."
+    note := "Unbalanced parentheses in § 180j odst. 5 zákona č. 326/1999 Sb." }
 
-noncomputable def f_36a216dfb31b : Fault :=
-  { id := "f_36a216dfb31b"
-    kind := .punctuation
-    site := ⟨CzLaw.Acts.A2004_500.S0.s11, "1/c", some 3⟩
-    words := "c) v ostatních řízeních týkajících se podnikatelské činnosti účastníka řízení, který je fyzickou osobou, místem podnikání, 2 )"
-    evidence := .parens (chars! "c) v ostatních řízeních týkajících se podnikatelské činnosti účastníka řízení, který je fyzickou osobou, místem podnikání, 2 )")
-    note := "Unbalanced parentheses in § 11 odst. 1 písm. c) zákona č. 500/2004 Sb." }
+noncomputable def f_c51c5a254afe : Fault :=
+  { id := "f_c51c5a254afe"
+    kind := .punctuation
+    site := ⟨CzLaw.Acts.A1999_326.S0.s180j, "6", some 9⟩
+    words := "(6) Cestovní zdravotní pojištění v případě žádosti o vízum k pobytu nad 90 dnů, je-li o něj žádáno na území, nebo o prodloužení doby pobytu na území, může být sjednáno pouze u pojišťovny oprávněné provozovat toto pojištění na území 45 ) a musí být sjednáno v rozsahu komplexní zdravotní péče ve smyslu odstavce 8 ."
+    evidence := .parens (chars! "(6) Cestovní zdravotní pojištění v případě žádosti o vízum k pobytu nad 90 dnů, je-li o něj žádáno na území, nebo o prodloužení doby pobytu na území, může být sjednáno pouze u pojišťovny oprávněné provozovat toto pojištění na území 45 ) a musí být sjednáno v rozsahu komplexní zdravotní péče ve smyslu odstavce 8 .")
+    note := "Unbalanced parentheses in § 180j odst. 6 zákona č. 326/1999 Sb." }
 
-noncomputable def f_d9cbef9d7aa5 : Fault :=
-  { id := "f_d9cbef9d7aa5"
-    kind := .punctuation
-    site := ⟨CzLaw.Acts.A2004_500.S0.s11, "1/d", some 4⟩
-    words := "d) v ostatních řízeních týkajících se fyzické osoby místem jejího trvalého pobytu, 3 ) popřípadě místem pobytu na území České republiky podle druhu pobytu cizince 4 ) (dále jen „mí"
-    evidence := .compilerNote "unbalanced parentheses in § 11 odst. 1 písm. d) zákona č. 500/2004 Sb."
-    note := "Unbalanced parentheses in § 11 odst. 1 písm. d) zákona č. 500/2004 Sb." }
+noncomputable def f_e66533c5f038 : Fault :=
+  { id := "f_e66533c5f038"
+    kind := .punctuation
+    site := ⟨CzLaw.Acts.A1999_326.S0.s181, "", none⟩
+    words := "§ 181 Vláda České republiky může v rozsahu stanoveném přímo použitelným předpisem Evropské unie 6a ) nařízením stanovit, že"
+    evidence := .parens (chars! "§ 181 Vláda České republiky může v rozsahu stanoveném přímo použitelným předpisem Evropské unie 6a ) nařízením stanovit, že")
+    note := "Unbalanced parentheses in § 181 zákona č. 326/1999 Sb." }
 
-noncomputable def f_a6f8d91ee60f : Fault :=
-  { id := "f_a6f8d91ee60f"
-    kind := .punctuation
-    site := ⟨CzLaw.Acts.A2004_500.S0.s11, "1/e", some 5⟩
-    words := "e) v ostatních řízeních týkajících se právnické osoby místem jejího sídla nebo místem sídla její organizační složky; 5 ) u zahraniční právnické osoby je místní příslušnost správníh"
-    evidence := .compilerNote "unbalanced parentheses in § 11 odst. 1 písm. e) zákona č. 500/2004 Sb."
-    note := "Unbalanced parentheses in § 11 odst. 1 písm. e) zákona č. 500/2004 Sb." }
+noncomputable def f_05236ed0c2af : Fault :=
+  { id := "f_05236ed0c2af"
+    kind := .punctuation
+    site := ⟨CzLaw.Acts.A1999_326.S0.s182, "1/b", some 2⟩
+    words := "b) po projednání s Ministerstvem zahraničních věcí v návaznosti na přímo použitelný předpis Evropské unie 27 ) , kteří cizinci mohou pobývat v tranzitním prostoru mezinárodního letiště na území pouze na základě uděleného letištního průjezdního víza,"
+    evidence := .parens (chars! "b) po projednání s Ministerstvem zahraničních věcí v návaznosti na přímo použitelný předpis Evropské unie 27 ) , kteří cizinci mohou pobývat v tranzitním prostoru mezinárodního letiště na území pouze na základě uděleného letištního průjezdního víza,")
+    note := "Unbalanced parentheses in § 182 odst. 1 písm. b) zákona č. 326/1999 Sb." }
 
-noncomputable def f_84ca5ce36b37 : Fault :=
-  { id := "f_84ca5ce36b37"
-    kind := .punctuation
-    site := ⟨CzLaw.Acts.A2004_500.S0.s11, "2", some 6⟩
-    words := "(2) Je-li místně příslušných více správních orgánů a nedohodnou-li se jinak, provede řízení ten z nich, u něhož jako prvního byla podána žádost nebo který z moci úřední učinil úkon"
-    evidence := .compilerNote "unbalanced parentheses in § 11 odst. 2 zákona č. 500/2004 Sb."
-    note := "Unbalanced parentheses in § 11 odst. 2 zákona č. 500/2004 Sb." }
+noncomputable def f_4d08e5cef841 : Fault :=
+  { id := "f_4d08e5cef841"
+    kind := .punctuation
+    site := ⟨CzLaw.Acts.A1999_326.S0.s184a, "", none⟩
+    words := "§ 184a Česká republika na základě závazků, které převzala ratifikací Úmluvy o právech dítěte 53 ) , jakožto mezinárodní smlouvy o lidských právech a základních svobodách podle čl. "
+    evidence := .compilerNote "unbalanced parentheses in § 184a zákona č. 326/1999 Sb."
+    note := "Unbalanced parentheses in § 184a zákona č. 326/1999 Sb." }
 
-noncomputable def f_77965c3aaf2c : Fault :=
-  { id := "f_77965c3aaf2c"
-    kind := .punctuation
-    site := ⟨CzLaw.Acts.A2004_500.S0.s119, "3", some 2⟩
-    words := "(3) Dojde-li v souvislosti s provedením exekuce k potřebě přemístění stavebních materiálů nebo věcí mimo prostory nebo pozemky povinného a neprohlásí-li povinný při provádění exeku"
-    evidence := .compilerNote "unbalanced parentheses in § 119 odst. 3 zákona č. 500/2004 Sb."
-    note := "Unbalanced parentheses in § 119 odst. 3 zákona č. 500/2004 Sb." }
+noncomputable def f_67995879fced : Fault :=
+  { id := "f_67995879fced"
+    kind := .punctuation
+    site := ⟨CzLaw.Acts.A1999_326.S0.s186, "2", some 1⟩
+    words := "Od poplatku je osvobozeno vydání cestovní přílohy dětem do 15 let.“."
+    evidence := .compilerNote "unbalanced Czech quotes (0 vs 1)"
+    note := "Unbalanced Czech quotation marks in § 186 bod 2 zákona č. 326/1999 Sb. (opening „ = 0, closing “ = 1)" }
 
-noncomputable def f_47ae3fc872d1 : Fault :=
-  { id := "f_47ae3fc872d1"
-    kind := .punctuation
-    site := ⟨CzLaw.Acts.A2004_500.S0.s121, "2", some 1⟩
-    words := "(2) Ukládá-li exekuční titul vyklizení objektu, který je v takovém stavu, že bezprostředně ohrožuje život nebo zdraví osob, 33 ) může oprávněná úřední osoba, nelze-li z důvodu časo"
-    evidence := .compilerNote "unbalanced parentheses in § 121 odst. 2 zákona č. 500/2004 Sb."
-    note := "Unbalanced parentheses in § 121 odst. 2 zákona č. 500/2004 Sb." }
+noncomputable def f_792c9a538673 : Fault :=
+  { id := "f_792c9a538673"
+    kind := .punctuation
+    site := ⟨CzLaw.Acts.A1999_326.S0.s186, "2", some 1⟩
+    words := "„Osvobození:"
+    evidence := .compilerNote "unbalanced Czech quotes (1 vs 0)"
+    note := "Unbalanced Czech quotation marks in § 186 bod 2 zákona č. 326/1999 Sb. (opening „ = 1, closing “ = 0)" }
 
-noncomputable def f_b577976f6604 : Fault :=
-  { id := "f_b577976f6604"
-    kind := .punctuation
-    site := ⟨CzLaw.Acts.A2004_500.S0.s124, "2", some 1⟩
-    words := "(2) Nevyzvedne-li si povinný movité věci u schovatele do 6 měsíců ode dne, kdy byly uschovány, prodá je exekuční správní orgán podle ustanovení o prodeji movitých věcí podle zvláštního zákona. 35 )"
-    evidence := .parens (chars! "(2) Nevyzvedne-li si povinný movité věci u schovatele do 6 měsíců ode dne, kdy byly uschovány, prodá je exekuční správní orgán podle ustanovení o prodeji movitých věcí podle zvláštního zákona. 35 )")
-    note := "Unbalanced parentheses in § 124 odst. 2 zákona č. 500/2004 Sb." }
+noncomputable def f_390933d33045 : Fault :=
+  { id := "f_390933d33045"
+    kind := .punctuation
+    site := ⟨CzLaw.Acts.A1999_326.S0.s186, "3", some 5⟩
+    words := "Správní orgán nevybere poplatek za vydání cestovního dokladu z moci úřední.“."
+    evidence := .compilerNote "unbalanced Czech quotes (0 vs 1)"
+    note := "Unbalanced Czech quotation marks in § 186 bod 3 zákona č. 326/1999 Sb. (opening „ = 0, closing “ = 1)" }
 
-noncomputable def f_83f035eda100 : Fault :=
-  { id := "f_83f035eda100"
-    kind := .punctuation
-    site := ⟨CzLaw.Acts.A2004_500.S0.s13, "6", some 5⟩
-    words := "(6) Dožádání do ciziny upravují zvláštní právní předpisy. 7 )"
-    evidence := .parens (chars! "(6) Dožádání do ciziny upravují zvláštní právní předpisy. 7 )")
-    note := "Unbalanced parentheses in § 13 odst. 6 zákona č. 500/2004 Sb." }
+noncomputable def f_6b8eb0b2e964 : Fault :=
+  { id := "f_6b8eb0b2e964"
+    kind := .punctuation
+    site := ⟨CzLaw.Acts.A1999_326.S0.s186, "4", some 8⟩
+    words := "„Položka 100"
+    evidence := .compilerNote "unbalanced Czech quotes (1 vs 0)"
+    note := "Unbalanced Czech quotation marks in § 186 bod 4 zákona č. 326/1999 Sb. (opening „ = 1, closing “ = 0)" }
 
-noncomputable def f_7492aca1f515 : Fault :=
-  { id := "f_7492aca1f515"
-    kind := .punctuation
-    site := ⟨CzLaw.Acts.A2004_500.S0.s130, "3", some 2⟩
-    words := "(3) Stanoví-li zákon, že řízení provádí jiná právnická osoba, aniž by určoval, který její orgán je k úkonům příslušný, je tímto orgánem její statutární orgán 37 ) podle zvláštního "
-    evidence := .compilerNote "unbalanced parentheses in § 130 odst. 3 zákona č. 500/2004 Sb."
-    note := "Unbalanced parentheses in § 130 odst. 3 zákona č. 500/2004 Sb." }
+noncomputable def f_7cfb671fb390 : Fault :=
+  { id := "f_7cfb671fb390"
+    kind := .punctuation
+    site := ⟨CzLaw.Acts.A1999_326.S0.s186, "4", some 8⟩
+    words := "Správní orgán nevybere poplatek za vydání průkazu povolení k pobytu náhradou za rozhodnutí o povolení k pobytu a za vydání tohoto průkazu náhradou za potvrzení o oprávnění k trvalé"
+    evidence := .compilerNote "unbalanced Czech quotes (0 vs 1)"
+    note := "Unbalanced Czech quotation marks in § 186 bod 4 zákona č. 326/1999 Sb. (opening „ = 0, closing “ = 1)" }
 
-noncomputable def f_974acf0215b5 : Fault :=
-  { id := "f_974acf0215b5"
-    kind := .punctuation
-    site := ⟨CzLaw.Acts.A2004_500.S0.s133, "4", some 3⟩
-    words := "(4) Pokud se žádný správní orgán nepovažuje za příslušný k provedení řízení, může ten, kdo by byl jeho účastníkem, nebo správní orgán podat žalobu k soudu. 38 )"
-    evidence := .parens (chars! "(4) Pokud se žádný správní orgán nepovažuje za příslušný k provedení řízení, může ten, kdo by byl jeho účastníkem, nebo správní orgán podat žalobu k soudu. 38 )")
-    note := "Unbalanced parentheses in § 133 odst. 4 zákona č. 500/2004 Sb." }
+noncomputable def f_0920e9a2bf70 : Fault :=
+  { id := "f_0920e9a2bf70"
+    kind := .punctuation
+    site := ⟨CzLaw.Acts.A1999_326.S0.s186, "5", some 13⟩
+    words := "„Položka 101"
+    evidence := .compilerNote "unbalanced Czech quotes (1 vs 0)"
+    note := "Unbalanced Czech quotation marks in § 186 bod 5 zákona č. 326/1999 Sb. (opening „ = 1, closing “ = 0)" }
 
-noncomputable def f_263758645cf3 : Fault :=
-  { id := "f_263758645cf3"
-    kind := .punctuation
-    site := ⟨CzLaw.Acts.A2004_500.S0.s143, "1/a", some 1⟩
-    words := "a) hrozí-li životu nebo zdraví osob bezprostřední nebezpečí, hrozí-li bezprostředně někomu vážná majetková újma anebo dojde-li k náhlé havárii, 39 )"
-    evidence := .parens (chars! "a) hrozí-li životu nebo zdraví osob bezprostřední nebezpečí, hrozí-li bezprostředně někomu vážná majetková újma anebo dojde-li k náhlé havárii, 39 )")
-    note := "Unbalanced parentheses in § 143 odst. 1 písm. a) zákona č. 500/2004 Sb." }
+noncomputable def f_2e1af9be9e7c : Fault :=
+  { id := "f_2e1af9be9e7c"
+    kind := .punctuation
+    site := ⟨CzLaw.Acts.A1999_326.S0.s186, "5", some 13⟩
+    words := "Správní orgán nevybere poplatek, pokud provádí zpoplatňovaný úkon podle této položky z moci úřední.“."
+    evidence := .compilerNote "unbalanced Czech quotes (0 vs 1)"
+    note := "Unbalanced Czech quotation marks in § 186 bod 5 zákona č. 326/1999 Sb. (opening „ = 0, closing “ = 1)" }
 
-noncomputable def f_78196eda9d55 : Fault :=
-  { id := "f_78196eda9d55"
-    kind := .punctuation
-    site := ⟨CzLaw.Acts.A2004_500.S0.s147, "6", some 5⟩
-    words := "(6) Jde-li o nepeněžitou záruku, rozhodne správní orgán o uspokojení této pohledávky prodejem záruky podle zvláštního zákona. 35 ) Případný přebytek bude po odečtení nákladů ocenění 40 ) a prodeje vrácen tomu, kdo záruku složil."
-    evidence := .parens (chars! "(6) Jde-li o nepeněžitou záruku, rozhodne správní orgán o uspokojení této pohledávky prodejem záruky podle zvláštního zákona. 35 ) Případný přebytek bude po odečtení nákladů ocenění 40 ) a prodeje vrácen tomu, kdo záruku složil.")
-    note := "Unbalanced parentheses in § 147 odst. 6 zákona č. 500/2004 Sb." }
+noncomputable def f_9b5e30af991c : Fault :=
+  { id := "f_9b5e30af991c"
+    kind := .punctuation
+    site := ⟨CzLaw.Acts.A1999_326.S0.s186, "6", some 27⟩
+    words := "„ 1. Udělení"
+    evidence := .compilerNote "unbalanced Czech quotes (1 vs 0)"
+    note := "Unbalanced Czech quotation marks in § 186 bod 6 zákona č. 326/1999 Sb. (opening „ = 1, closing “ = 0)" }
 
-noncomputable def f_3696762da5f2 : Fault :=
-  { id := "f_3696762da5f2"
-    kind := .punctuation
-    site := ⟨CzLaw.Acts.A2004_500.S0.s15, "4", some 3⟩
-    words := "(4) O tom, kdo je v dané věci oprávněnou úřední osobou, se provede záznam do spisu a správní orgán o tom účastníka řízení na požádání informuje. Oprávněná úřední osoba na požádání účastníka řízení sdělí své jméno, příjmení, služební nebo obdobné označení a ve kterém organizačním útvaru správního orgánu je zařazena. 9 )"
-    evidence := .parens (chars! "(4) O tom, kdo je v dané věci oprávněnou úřední osobou, se provede záznam do spisu a správní orgán o tom účastníka řízení na požádání informuje. Oprávněná úřední osoba na požádání účastníka řízení sdělí své jméno, příjmení, služební nebo obdobné označení a ve kterém organizačním útvaru správního orgánu je zařazena. 9 )")
-    note := "Unbalanced parentheses in § 15 odst. 4 zákona č. 500/2004 Sb." }
+noncomputable def f_c03191fcb99e : Fault :=
+  { id := "f_c03191fcb99e"
+    kind := .punctuation
+    site := ⟨CzLaw.Acts.A1999_326.S0.s186, "6", some 27⟩
+    words := "a) Víza k pobytu do 90 dnů jednorázového, průjezdního víza jednosměrného, letištního víza jednosměrného Kč 800,- b) Víza k pobytu do 90 dnů vícenásobného Kč 3000,- c) Víza k pobytu"
+    evidence := .compilerNote "unbalanced Czech quotes (0 vs 1)"
+    note := "Unbalanced Czech quotation marks in § 186 bod 6 zákona č. 326/1999 Sb. (opening „ = 0, closing “ = 1)" }
 
-noncomputable def f_0e991ce0a039 : Fault :=
-  { id := "f_0e991ce0a039"
-    kind := .punctuation
-    site := ⟨CzLaw.Acts.A2004_500.S0.s16, "", none⟩
-    words := "§ 16 Jednací jazyk Osobě hluchoslepé bude ustanoven prostředník, který je schopen se s ní dorozumět pomocí komunikačních systémů neslyšících a hluchoslepých osob dle její vlastní v"
-    evidence := .compilerNote "unbalanced parentheses in § 16 zákona č. 500/2004 Sb."
-    note := "Unbalanced parentheses in § 16 zákona č. 500/2004 Sb." }
+noncomputable def f_77ae5c2f0c9e : Fault :=
+  { id := "f_77ae5c2f0c9e"
+    kind := .punctuation
+    site := ⟨CzLaw.Acts.A1999_326.S0.s186, "7", some 31⟩
+    words := "„Osvobození:"
+    evidence := .compilerNote "unbalanced Czech quotes (1 vs 0)"
+    note := "Unbalanced Czech quotation marks in § 186 bod 7 zákona č. 326/1999 Sb. (opening „ = 1, closing “ = 0)" }
 
-noncomputable def f_18a420a7b10a : Fault :=
-  { id := "f_18a420a7b10a"
-    kind := .punctuation
-    site := ⟨CzLaw.Acts.A2004_500.S0.s16, "3", some 2⟩
-    words := "(3) Každý, kdo prohlásí, že neovládá jazyk, jímž se vede jednání, má právo na tlumočníka 10 ) zapsaného v seznamu tlumočníků, kterého si obstará na své náklady. V řízení o žádosti si žadatel, který není občanem České republiky, obstará tlumočníka na své náklady sám, nestanoví-li zákon jinak. 11 )"
-    evidence := .parens (chars! "(3) Každý, kdo prohlásí, že neovládá jazyk, jímž se vede jednání, má právo na tlumočníka 10 ) zapsaného v seznamu tlumočníků, kterého si obstará na své náklady. V řízení o žádosti si žadatel, který není občanem České republiky, obstará tlumočníka na své náklady sám, nestanoví-li zákon jinak. 11 )")
-    note := "Unbalanced parentheses in § 16 odst. 3 zákona č. 500/2004 Sb." }
+noncomputable def f_fa1b846cad6a : Fault :=
+  { id := "f_fa1b846cad6a"
+    kind := .punctuation
+    site := ⟨CzLaw.Acts.A1999_326.S0.s186, "7", some 31⟩
+    words := "- udělení víza za účelem studia, je-li zachována vzájemnost.“."
+    evidence := .compilerNote "unbalanced Czech quotes (0 vs 1)"
+    note := "Unbalanced Czech quotation marks in § 186 bod 7 zákona č. 326/1999 Sb. (opening „ = 0, closing “ = 1)" }
 
-noncomputable def f_707ab2fe417e : Fault :=
-  { id := "f_707ab2fe417e"
-    kind := .punctuation
-    site := ⟨CzLaw.Acts.A2004_500.S0.s16, "4", some 3⟩
-    words := "(4) Občan České republiky příslušející k národnostní menšině, která tradičně a dlouhodobě žije na území České republiky, 12 ) má před správním orgánem právo činit podání a jednat v"
-    evidence := .compilerNote "unbalanced parentheses in § 16 odst. 4 zákona č. 500/2004 Sb."
-    note := "Unbalanced parentheses in § 16 odst. 4 zákona č. 500/2004 Sb." }
+noncomputable def f_4d95bbfb74ca : Fault :=
+  { id := "f_4d95bbfb74ca"
+    kind := .punctuation
+    site := ⟨CzLaw.Acts.A1999_326.S0.s188, "2", some 1⟩
+    words := "(1) Jestliže orgán Policie České republiky (dále jen „policie“) pravomocně rozhodl podle zvláštního právního předpisu 34e ) o zajištění cizince, může se cizinec obrátit na soud s n"
+    evidence := .compilerNote "unbalanced parentheses in § 188 bod 2 zákona č. 326/1999 Sb."
+    note := "Unbalanced parentheses in § 188 bod 2 zákona č. 326/1999 Sb." }
 
-noncomputable def f_1166f64e06c1 : Fault :=
-  { id := "f_1166f64e06c1"
-    kind := .punctuation
-    site := ⟨CzLaw.Acts.A2004_500.S0.s16, "5", some 4⟩
-    words := "(5) Neslyšícím uživatelům českého znakového jazyka správní orgán ustanoví tlumočníka českého znakového jazyka podle zvláštního zákona 13 ) . Neslyšící osobě preferující český jazyk"
-    evidence := .compilerNote "unbalanced parentheses in § 16 odst. 5 zákona č. 500/2004 Sb."
-    note := "Unbalanced parentheses in § 16 odst. 5 zákona č. 500/2004 Sb." }
+noncomputable def f_583879f8a4a4 : Fault :=
+  { id := "f_583879f8a4a4"
+    kind := .punctuation
+    site := ⟨CzLaw.Acts.A1999_326.S0.s188, "2", some 1⟩
+    words := "(4) Návrh podle odstavce 2 musí kromě obecných náležitostí (§ 42 odst. 4, § 79 odst. 1) obsahovat označení rozhodnutí, jímž bylo pravomocně rozhodnuto o zajištění navrhovatele, mus"
+    evidence := .compilerNote "unbalanced parentheses in § 188 bod 2 zákona č. 326/1999 Sb."
+    note := "Unbalanced parentheses in § 188 bod 2 zákona č. 326/1999 Sb." }
 
-noncomputable def f_b3a79c9579b6 : Fault :=
-  { id := "f_b3a79c9579b6"
-    kind := .punctuation
-    site := ⟨CzLaw.Acts.A2004_500.S0.s160, "2", some 1⟩
-    words := "(2) Jednání za stát upravují zvláštní zákony. 41 )"
-    evidence := .parens (chars! "(2) Jednání za stát upravují zvláštní zákony. 41 )")
-    note := "Unbalanced parentheses in § 160 odst. 2 zákona č. 500/2004 Sb." }
+noncomputable def f_5b3cd6f79b83 : Fault :=
+  { id := "f_5b3cd6f79b83"
+    kind := .punctuation
+    site := ⟨CzLaw.Acts.A1999_326.S0.s188, "2", some 1⟩
+    words := "(3) Návrh podle odstavce 1 musí kromě obecných náležitostí (§ 42 odst. 4) obsahovat označení účastníků řízení, označení rozhodnutí, které napadá, uvedení důvodů, v čem navrhovatel "
+    evidence := .compilerNote "unbalanced parentheses in § 188 bod 2 zákona č. 326/1999 Sb."
+    note := "Unbalanced parentheses in § 188 bod 2 zákona č. 326/1999 Sb." }
 
-noncomputable def f_f552d89fc0d0 : Fault :=
-  { id := "f_f552d89fc0d0"
-    kind := .punctuation
-    site := ⟨CzLaw.Acts.A2004_500.S0.s19, "1", some 0⟩
-    words := "(1) Písemnost doručuje správní orgán, který ji vyhotovil. Správní orgán doručí písemnost prostřednictvím veřejné datové sítě do datové schránky 13a ) . Nelze-li písemnost takto dor"
-    evidence := .compilerNote "unbalanced parentheses in § 19 odst. 1 zákona č. 500/2004 Sb."
-    note := "Unbalanced parentheses in § 19 odst. 1 zákona č. 500/2004 Sb." }
+noncomputable def f_7ac547c6edf5 : Fault :=
+  { id := "f_7ac547c6edf5"
+    kind := .punctuation
+    site := ⟨CzLaw.Acts.A1999_326.S0.s188, "2", some 1⟩
+    words := "2. Za § 200n se vkládají nové § 200o až 200u, které včetně nadpisu a poznámky pod čarou č. 34e) zní:"
+    evidence := .parens (chars! "2. Za § 200n se vkládají nové § 200o až 200u, které včetně nadpisu a poznámky pod čarou č. 34e) zní:")
+    note := "Unbalanced parentheses in § 188 bod 2 zákona č. 326/1999 Sb." }
 
-noncomputable def f_70caafbc39af : Fault :=
-  { id := "f_70caafbc39af"
-    kind := .punctuation
-    site := ⟨CzLaw.Acts.A2004_500.S0.s19, "2", some 1⟩
-    words := "(2) Není-li možné písemnost doručit prostřednictvím veřejné datové sítě do datové schránky 13a ) , lze ji doručit také prostřednictvím provozovatele poštovních služeb. Správní orgá"
-    evidence := .compilerNote "unbalanced parentheses in § 19 odst. 2 zákona č. 500/2004 Sb."
-    note := "Unbalanced parentheses in § 19 odst. 2 zákona č. 500/2004 Sb." }
+noncomputable def f_8a654af2b052 : Fault :=
+  { id := "f_8a654af2b052"
+    kind := .punctuation
+    site := ⟨CzLaw.Acts.A1999_326.S0.s188, "2", some 1⟩
+    words := "34e ) Zákon č. 326/1999 Sb., o pobytu cizinců na území České republiky a o změně některých zákonů.“."
+    evidence := .parens (chars! "34e ) Zákon č. 326/1999 Sb., o pobytu cizinců na území České republiky a o změně některých zákonů.“.")
+    note := "Unbalanced parentheses in § 188 bod 2 zákona č. 326/1999 Sb." }
 
-noncomputable def f_ceffbe0ce2f1 : Fault :=
-  { id := "f_ceffbe0ce2f1"
-    kind := .punctuation
-    site := ⟨CzLaw.Acts.A2004_500.S0.s19, "3", some 2⟩
-    words := "(3) Není-li možné písemnost doručit prostřednictvím veřejné datové sítě do datové schránky 13a ) , může správní orgán zaslat písemnost do datové schránky kontaktního místa veřejné "
-    evidence := .compilerNote "unbalanced parentheses in § 19 odst. 3 zákona č. 500/2004 Sb."
-    note := "Unbalanced parentheses in § 19 odst. 3 zákona č. 500/2004 Sb." }
+noncomputable def f_f1fd4d525dba : Fault :=
+  { id := "f_f1fd4d525dba"
+    kind := .punctuation
+    site := ⟨CzLaw.Acts.A1999_326.S0.s188, "2", some 1⟩
+    words := "(2) Jestliže nebylo ukončeno zajištění cizince podle zvláštního právního předpisu, 34e ) může se cizinec obrátit na soud s návrhem, aby nařídil jeho propuštění na svobodu z důvodu, že nejsou splněny podmínky pro trvání jeho zajištění stanovené zvláštním právním předpisem."
+    evidence := .parens (chars! "(2) Jestliže nebylo ukončeno zajištění cizince podle zvláštního právního předpisu, 34e ) může se cizinec obrátit na soud s návrhem, aby nařídil jeho propuštění na svobodu z důvodu, že nejsou splněny podmínky pro trvání jeho zajištění stanovené zvláštním právním předpisem.")
+    note := "Unbalanced parentheses in § 188 bod 2 zákona č. 326/1999 Sb." }
 
-noncomputable def f_7cfeef8f3ad3 : Fault :=
-  { id := "f_7cfeef8f3ad3"
-    kind := .punctuation
-    site := ⟨CzLaw.Acts.A2004_500.S0.s19, "8", some 7⟩
-    words := "(8) Doručovatelé jsou oprávněni zjišťovat totožnost adresáta a osob, které jsou za něj oprávněny písemnost převzít. Tyto osoby jsou povinny na výzvu doručovatele předložit průkaz t"
-    evidence := .compilerNote "unbalanced parentheses in § 19 odst. 8 zákona č. 500/2004 Sb."
-    note := "Unbalanced parentheses in § 19 odst. 8 zákona č. 500/2004 Sb." }
+noncomputable def f_f906cb204e18 : Fault :=
+  { id := "f_f906cb204e18"
+    kind := .punctuation
+    site := ⟨CzLaw.Acts.A1999_326.S0.s188, "2", some 1⟩
+    words := "„Řízení o zákonnosti zajištění cizince a o jeho propuštění"
+    evidence := .compilerNote "unbalanced Czech quotes (1 vs 0)"
+    note := "Unbalanced Czech quotation marks in § 188 bod 2 zákona č. 326/1999 Sb. (opening „ = 1, closing “ = 0)" }
 
-noncomputable def f_270f0c280bc9 : Fault :=
-  { id := "f_270f0c280bc9"
-    kind := .punctuation
-    site := ⟨CzLaw.Acts.A2004_500.S0.s20, "1", some 0⟩
-    words := "(1) Fyzické osobě se písemnost doručuje na adresu pro doručování ( § 19 odst. 4 ), na adresu evidovanou v informačním systému evidence obyvatel, na kterou jí mají být doručovány pí"
-    evidence := .compilerNote "unbalanced parentheses in § 20 odst. 1 zákona č. 500/2004 Sb."
-    note := "Unbalanced parentheses in § 20 odst. 1 zákona č. 500/2004 Sb." }
+noncomputable def f_554a6acbbb02 : Fault :=
+  { id := "f_554a6acbbb02"
+    kind := .punctuation
+    site := ⟨CzLaw.Acts.A1999_326.S0.s2, "a", some 0⟩
+    words := "a) je žadatelem o udělení mezinárodní ochrany, cizincem , který je strpěn na území, azylantem nebo osobou požívající doplňkové ochrany 2 ) , nestanoví-li tento zákon nebo zvláštní právní předpis jinak,"
+    evidence := .parens (chars! "a) je žadatelem o udělení mezinárodní ochrany, cizincem , který je strpěn na území, azylantem nebo osobou požívající doplňkové ochrany 2 ) , nestanoví-li tento zákon nebo zvláštní právní předpis jinak,")
+    note := "Unbalanced parentheses in § 2 písm. a) zákona č. 326/1999 Sb." }
 
-noncomputable def f_22c0954b8023 : Fault :=
-  { id := "f_22c0954b8023"
-    kind := .punctuation
-    site := ⟨CzLaw.Acts.A2004_500.S0.s20, "5", some 4⟩
-    words := "(5) Při doručování písemnosti, která souvisí s podnikatelskou činností fyzické osoby a která je doručována na adresu místa podnikání, 2 ) se postupuje obdobně podle § 21 ."
-    evidence := .parens (chars! "(5) Při doručování písemnosti, která souvisí s podnikatelskou činností fyzické osoby a která je doručována na adresu místa podnikání, 2 ) se postupuje obdobně podle § 21 .")
-    note := "Unbalanced parentheses in § 20 odst. 5 zákona č. 500/2004 Sb." }
+noncomputable def f_d664d2aceb29 : Fault :=
+  { id := "f_d664d2aceb29"
+    kind := .punctuation
+    site := ⟨CzLaw.Acts.A1999_326.S0.s2, "b", some 1⟩
+    words := "b) pobývá na území na základě zvláštního právního předpisu upravujícího přechodný pobyt cizích ozbrojených sil na území, 3 )"
+    evidence := .parens (chars! "b) pobývá na území na základě zvláštního právního předpisu upravujícího přechodný pobyt cizích ozbrojených sil na území, 3 )")
+    note := "Unbalanced parentheses in § 2 písm. b) zákona č. 326/1999 Sb." }
 
-noncomputable def f_c2aae8d11b7f : Fault :=
-  { id := "f_c2aae8d11b7f"
-    kind := .punctuation
-    site := ⟨CzLaw.Acts.A2004_500.S0.s21, "1", some 0⟩
-    words := "(1) Právnické osobě se písemnost doručuje na adresu pro doručování ( § 19 odst. 4 ), na adresu jejího sídla 2 ) nebo sídla její organizační složky, jíž se řízení týká; u zahraniční"
-    evidence := .compilerNote "unbalanced parentheses in § 21 odst. 1 zákona č. 500/2004 Sb."
-    note := "Unbalanced parentheses in § 21 odst. 1 zákona č. 500/2004 Sb." }
+noncomputable def f_53b6598674c6 : Fault :=
+  { id := "f_53b6598674c6"
+    kind := .punctuation
+    site := ⟨CzLaw.Acts.A1999_326.S0.s2, "c", some 2⟩
+    words := "c) požádal Českou republiku o udělení oprávnění k pobytu za účelem poskytnutí dočasné ochrany na území, a cizince, který pobývá na území na základě uděleného oprávnění k pobytu za účelem dočasné ochrany, pokud tento zákon nebo zvláštní právní předpis 3a ) nestanoví jinak."
+    evidence := .parens (chars! "c) požádal Českou republiku o udělení oprávnění k pobytu za účelem poskytnutí dočasné ochrany na území, a cizince, který pobývá na území na základě uděleného oprávnění k pobytu za účelem dočasné ochrany, pokud tento zákon nebo zvláštní právní předpis 3a ) nestanoví jinak.")
+    note := "Unbalanced parentheses in § 2 písm. c) zákona č. 326/1999 Sb." }
 
-noncomputable def f_8e617fcbfd9b : Fault :=
-  { id := "f_8e617fcbfd9b"
-    kind := .punctuation
-    site := ⟨CzLaw.Acts.A2004_500.S0.s26, "4", some 3⟩
-    words := "(4) Nedojde-li k uzavření veřejnoprávní smlouvy podle odstavce 3 , postupuje se v případě obecního úřadu podle zvláštního zákona. 18 ) V případě jiného správního orgánu rozhodne na"
-    evidence := .compilerNote "unbalanced parentheses in § 26 odst. 4 zákona č. 500/2004 Sb."
-    note := "Unbalanced parentheses in § 26 odst. 4 zákona č. 500/2004 Sb." }
+noncomputable def f_2c0d7b9f4854 : Fault :=
+  { id := "f_2c0d7b9f4854"
+    kind := .punctuation
+    site := ⟨CzLaw.Acts.A1999_326.S0.s20, "1", some 0⟩
+    words := "(1) Podmínky udělování krátkodobého víza, důvody jeho neudělení, podmínky prodloužení doby pobytu na krátkodobé vízum a důvody zrušení jeho platnosti stanoví přímo použitelný předp"
+    evidence := .compilerNote "unbalanced parentheses in § 20 odst. 1 zákona č. 326/1999 Sb."
+    note := "Unbalanced parentheses in § 20 odst. 1 zákona č. 326/1999 Sb." }
 
-noncomputable def f_2df75c732725 : Fault :=
-  { id := "f_2df75c732725"
-    kind := .punctuation
-    site := ⟨CzLaw.Acts.A2004_500.S0.s29, "1", some 0⟩
-    words := "(1) Každý je způsobilý činit v řízení úkony samostatně (dále jen „procesní způsobilost“) v tom rozsahu, v jakém mu zákon přiznává svéprávnost. 19 ) Ustanovení § 28 se použije obdobně."
-    evidence := .parens (chars! "(1) Každý je způsobilý činit v řízení úkony samostatně (dále jen „procesní způsobilost“) v tom rozsahu, v jakém mu zákon přiznává svéprávnost. 19 ) Ustanovení § 28 se použije obdobně.")
-    note := "Unbalanced parentheses in § 29 odst. 1 zákona č. 500/2004 Sb." }
+noncomputable def f_836e0ee09fb0 : Fault :=
+  { id := "f_836e0ee09fb0"
+    kind := .punctuation
+    site := ⟨CzLaw.Acts.A1999_326.S0.s20, "4", some 3⟩
+    words := "(4) Rodinný příslušník občana Evropské unie podle § 15a odst. 1 nebo 2 1b ) , který sám není občanem Evropské unie a hodlá doprovázet občana Evropské unie na území nebo následovat občana Evropské unie, který na území pobývá, je oprávněn podat žádost o udělení krátkodobého víza také na hraničním přechodu."
+    evidence := .parens (chars! "(4) Rodinný příslušník občana Evropské unie podle § 15a odst. 1 nebo 2 1b ) , který sám není občanem Evropské unie a hodlá doprovázet občana Evropské unie na území nebo následovat občana Evropské unie, který na území pobývá, je oprávněn podat žádost o udělení krátkodobého víza také na hraničním přechodu.")
+    note := "Unbalanced parentheses in § 20 odst. 4 zákona č. 326/1999 Sb." }
 
-noncomputable def f_0d5b7125de64 : Fault :=
-  { id := "f_0d5b7125de64"
-    kind := .punctuation
-    site := ⟨CzLaw.Acts.A2004_500.S0.s29, "2", some 1⟩
-    words := "(2) Osoby omezené ve svéprávnosti nemají procesní způsobilost v rozsahu tohoto omezení. 20 )"
-    evidence := .parens (chars! "(2) Osoby omezené ve svéprávnosti nemají procesní způsobilost v rozsahu tohoto omezení. 20 )")
-    note := "Unbalanced parentheses in § 29 odst. 2 zákona č. 500/2004 Sb." }
+noncomputable def f_60a00807403f : Fault :=
+  { id := "f_60a00807403f"
+    kind := .punctuation
+    site := ⟨CzLaw.Acts.A1999_326.S0.s20, "6", some 12⟩
+    words := "(6) Rodinný příslušník občana Evropské unie uvedený v § 15a odst. 3 je k žádosti o udělení krátkodobého víza na zastupitelském úřadu povinen předložit veškeré náležitosti a podpůrn"
+    evidence := .compilerNote "unbalanced parentheses in § 20 odst. 6 zákona č. 326/1999 Sb."
+    note := "Unbalanced parentheses in § 20 odst. 6 zákona č. 326/1999 Sb." }
 
-noncomputable def f_ee179106fd90 : Fault :=
-  { id := "f_ee179106fd90"
-    kind := .punctuation
-    site := ⟨CzLaw.Acts.A2004_500.S0.s29, "5", some 4⟩
-    words := "(5) Úkony týkající se společných věcí nebo práv činí účastníci společně, pokud ze zvláštního zákona 21 ) nevyplývá něco jiného."
-    evidence := .parens (chars! "(5) Úkony týkající se společných věcí nebo práv činí účastníci společně, pokud ze zvláštního zákona 21 ) nevyplývá něco jiného.")
-    note := "Unbalanced parentheses in § 29 odst. 5 zákona č. 500/2004 Sb." }
+noncomputable def f_82661da7e636 : Fault :=
+  { id := "f_82661da7e636"
+    kind := .punctuation
+    site := ⟨CzLaw.Acts.A1999_326.S0.s21, "1", some 0⟩
+    words := "(1) Pro krátkodobé vízum 27 ) za účelem sezónního zaměstnání 54 ) se použije obdobně § 32 odst. 2 písm. c) , d) a e) , § 32 odst. 3 a § 58 odst. 4."
+    evidence := .parens (chars! "(1) Pro krátkodobé vízum 27 ) za účelem sezónního zaměstnání 54 ) se použije obdobně § 32 odst. 2 písm. c) , d) a e) , § 32 odst. 3 a § 58 odst. 4.")
+    note := "Unbalanced parentheses in § 21 odst. 1 zákona č. 326/1999 Sb." }
 
-noncomputable def f_53dfbd0d9a40 : Fault :=
-  { id := "f_53dfbd0d9a40"
-    kind := .punctuation
-    site := ⟨CzLaw.Acts.A2004_500.S0.s30, "1", some 0⟩
-    words := "(1) Jménem právnické osoby činí úkony ten, kdo je k tomu oprávněn v řízení před soudem podle zvláštního zákona. 22 )"
-    evidence := .parens (chars! "(1) Jménem právnické osoby činí úkony ten, kdo je k tomu oprávněn v řízení před soudem podle zvláštního zákona. 22 )")
-    note := "Unbalanced parentheses in § 30 odst. 1 zákona č. 500/2004 Sb." }
-
-noncomputable def f_956d1be62c9b : Fault :=
-  { id := "f_956d1be62c9b"
-    kind := .punctuation
-    site := ⟨CzLaw.Acts.A2004_500.S0.s32, "4", some 12⟩
-    words := "(4) Opatrovníkem správní orgán ustanoví toho, u koho je osoba, jíž se opatrovník ustanovuje, v péči, anebo jinou vhodnou osobu. Tato osoba je povinna funkci opatrovníka přijmout, p"
-    evidence := .compilerNote "unbalanced parentheses in § 32 odst. 4 zákona č. 500/2004 Sb."
-    note := "Unbalanced parentheses in § 32 odst. 4 zákona č. 500/2004 Sb." }
-
-noncomputable def f_cd52d6c7eb76 : Fault :=
-  { id := "f_cd52d6c7eb76"
-    kind := .punctuation
-    site := ⟨CzLaw.Acts.A2004_500.S0.s33, "3", some 6⟩
-    words := "(3) Zmocněnec může udělit plnou moc jiné osobě, aby místo něho za účastníka jednala, jen je-li v plné moci výslovně dovoleno, že tak může učinit, pokud zvláštní zákon nestanoví jinak. 23 )"
-    evidence := .parens (chars! "(3) Zmocněnec může udělit plnou moc jiné osobě, aby místo něho za účastníka jednala, jen je-li v plné moci výslovně dovoleno, že tak může učinit, pokud zvláštní zákon nestanoví jinak. 23 )")
-    note := "Unbalanced parentheses in § 33 odst. 3 zákona č. 500/2004 Sb." }
-
-noncomputable def f_ee33bdf56ba8 : Fault :=
-  { id := "f_ee33bdf56ba8"
-    kind := .punctuation
-    site := ⟨CzLaw.Acts.A2004_500.S0.s36, "4", some 3⟩
-    words := "(4) Účastník má při jednání se správním orgánem právo na konzultace s osobou, která mu podle občanského zákoníku může jako podpůrce 44 ) napomáhat při rozhodování; je-li takových o"
-    evidence := .compilerNote "unbalanced parentheses in § 36 odst. 4 zákona č. 500/2004 Sb."
-    note := "Unbalanced parentheses in § 36 odst. 4 zákona č. 500/2004 Sb." }
-
-noncomputable def f_f6ccb83bba47 : Fault :=
-  { id := "f_f6ccb83bba47"
-    kind := .punctuation
-    site := ⟨CzLaw.Acts.A2004_500.S0.s36, "5", some 4⟩
-    words := "(5) Účastník, jeho zástupce nebo podpůrce 44 ) je povinen předložit na výzvu oprávněné úřední osoby průkaz totožnosti . Průkazem totožnosti se pro účely tohoto zákona rozumí doklad"
-    evidence := .compilerNote "unbalanced parentheses in § 36 odst. 5 zákona č. 500/2004 Sb."
-    note := "Unbalanced parentheses in § 36 odst. 5 zákona č. 500/2004 Sb." }
-
-noncomputable def f_8f7bcaf59fc2 : Fault :=
-  { id := "f_8f7bcaf59fc2"
-    kind := .punctuation
-    site := ⟨CzLaw.Acts.A2004_500.S0.s37, "7", some 6⟩
-    words := "(7) Nedojde-li k uzavření veřejnoprávní smlouvy podle odstavce 7 , postupuje se v případě obecního úřadu podle zvláštního zákona; 18 ) v případě jiného správního orgánu rozhodne kr"
-    evidence := .compilerNote "unbalanced parentheses in § 37 odst. 7 zákona č. 500/2004 Sb."
-    note := "Unbalanced parentheses in § 37 odst. 7 zákona č. 500/2004 Sb." }
-
-noncomputable def f_1399f8e51583 : Fault :=
-  { id := "f_1399f8e51583"
-    kind := .punctuation
-    site := ⟨CzLaw.Acts.A2004_500.S0.s38, "1", some 0⟩
-    words := "(1) Účastníci a jejich zástupci mají právo nahlížet do spisu, a to i v případě, že je rozhodnutí ve věci již v právní moci ( § 73 ). Není-li účastník zastoupen, může spolu s účastníkem nahlížet do spisu i jeho podpůrce 44 ) ."
-    evidence := .parens (chars! "(1) Účastníci a jejich zástupci mají právo nahlížet do spisu, a to i v případě, že je rozhodnutí ve věci již v právní moci ( § 73 ). Není-li účastník zastoupen, může spolu s účastníkem nahlížet do spisu i jeho podpůrce 44 ) .")
-    note := "Unbalanced parentheses in § 38 odst. 1 zákona č. 500/2004 Sb." }
-
-noncomputable def f_9ed5a1f8ee9d : Fault :=
-  { id := "f_9ed5a1f8ee9d"
-    kind := .punctuation
-    site := ⟨CzLaw.Acts.A2004_500.S0.s40, "1/c", some 3⟩
-    words := "c) připadne-li konec lhůty na sobotu, neděli nebo svátek, 25 ) je posledním dnem lhůty nejbližší příští pracovní den; to neplatí, jde-li o lhůtu určenou podle hodin,"
-    evidence := .parens (chars! "c) připadne-li konec lhůty na sobotu, neděli nebo svátek, 25 ) je posledním dnem lhůty nejbližší příští pracovní den; to neplatí, jde-li o lhůtu určenou podle hodin,")
-    note := "Unbalanced parentheses in § 40 odst. 1 písm. c) zákona č. 500/2004 Sb." }
-
-noncomputable def f_8b6c4ea7c04a : Fault :=
-  { id := "f_8b6c4ea7c04a"
-    kind := .punctuation
-    site := ⟨CzLaw.Acts.A2004_500.S0.s49, "5", some 4⟩
-    words := "(5) I neveřejného jednání se může zúčastnit podpůrce 44 ) účastníka."
-    evidence := .parens (chars! "(5) I neveřejného jednání se může zúčastnit podpůrce 44 ) účastníka.")
-    note := "Unbalanced parentheses in § 49 odst. 5 zákona č. 500/2004 Sb." }
-
-noncomputable def f_f29e26c0d244 : Fault :=
-  { id := "f_f29e26c0d244"
-    kind := .punctuation
-    site := ⟨CzLaw.Acts.A2004_500.S0.s55, "4", some 3⟩
-    words := "(4) Výpověď může odepřít ten, kdo by jí způsobil sobě nebo osobě blízké 26 ) nebezpečí stíhání pro trestný čin nebo správní delikt."
-    evidence := .parens (chars! "(4) Výpověď může odepřít ten, kdo by jí způsobil sobě nebo osobě blízké 26 ) nebezpečí stíhání pro trestný čin nebo správní delikt.")
-    note := "Unbalanced parentheses in § 55 odst. 4 zákona č. 500/2004 Sb." }
-
-noncomputable def f_eaa53299bfa7 : Fault :=
-  { id := "f_eaa53299bfa7"
-    kind := .punctuation
-    site := ⟨CzLaw.Acts.A2004_500.S0.s73, "2", some 1⟩
-    words := "(2) Pravomocné rozhodnutí je závazné pro účastníky a pro všechny správní orgány; ustanovení § 76 odst. 3 věty poslední tím není dotčeno. Pro jiné osoby je pravomocné rozhodnutí záv"
-    evidence := .compilerNote "unbalanced parentheses in § 73 odst. 2 zákona č. 500/2004 Sb."
-    note := "Unbalanced parentheses in § 73 odst. 2 zákona č. 500/2004 Sb." }
-
-noncomputable def f_e0b54c8e439a : Fault :=
-  { id := "f_e0b54c8e439a"
-    kind := .punctuation
-    site := ⟨CzLaw.Acts.A2006_182.S0.s1, "", none⟩
-    words := "§ 1 Předmět úpravy Tento zákon zapracovává příslušné předpisy Evropské unie 75 ) a upravuje"
-    evidence := .parens (chars! "§ 1 Předmět úpravy Tento zákon zapracovává příslušné předpisy Evropské unie 75 ) a upravuje")
-    note := "Unbalanced parentheses in § 1 zákona č. 182/2006 Sb." }
-
-noncomputable def f_5b7d66272dcd : Fault :=
-  { id := "f_5b7d66272dcd"
-    kind := .punctuation
-    site := ⟨CzLaw.Acts.A2006_182.S0.s100, "1", some 0⟩
-    words := "(1) Je-li již v průběhu insolvenčního řízení zřejmé, že věřiteli vznikla škoda nebo jiná újma porušením povinnosti podat insolvenční návrh, může insolvenční soud nařídit předběžné "
-    evidence := .compilerNote "unbalanced parentheses in § 100 odst. 1 zákona č. 182/2006 Sb."
-    note := "Unbalanced parentheses in § 100 odst. 1 zákona č. 182/2006 Sb." }
-
-theorem ok0 : [f_1f5313f7bee0, f_5921f9506f16, f_fdc85935201b, f_7af79405374d, f_9454a347fee7, f_a15fd5ac36a9, f_7722599bde21, f_b1468a4258f7, f_7ccfc07bb4c7, f_a3c25b8af35d].all Fault.ok = true := by decide +kernel
-theorem ok1 : [f_dada71652905, f_6b750a22cdcf, f_d2dc727046e2, f_4ac70a6eca1f, f_7f205f01437e, f_a3d94c7296b0, f_d9580644b520, f_e988611db1fd, f_dff232f2a9fd, f_59c36ce271fe].all Fault.ok = true := by decide +kernel
-theorem ok2 : [f_f3f7e25aea94, f_d8a0e8f1e32f, f_d00e64a1722c, f_642806697e32, f_d02c52c84028, f_df75f2010b35, f_ef8094f1b689, f_109dbbdc1404, f_f9293ceaac57, f_64fcc11b91f6].all Fault.ok = true := by decide +kernel
-theorem ok3 : [f_d55a9fd9ad81, f_a68e57f235d6, f_775dda9d6616, f_802330b40156, f_e27a8075dcb7, f_0df70d6f8d69, f_dda2ae8befd3, f_a757bc5a76ce, f_c480e3154f5e, f_107b8d33eb2b].all Fault.ok = true := by decide +kernel
-theorem ok4 : [f_41f0b530ed5b, f_b8ad6aeca020, f_47635122fea8, f_37ec4a28edac, f_cd2c8cc92bed, f_a7698f302298, f_85e90546f62a, f_f523dc2bbdf2, f_2b70a169e0af, f_3192e870747a].all Fault.ok = true := by decide +kernel
-theorem ok5 : [f_733e07060859, f_7a16d5aa1d17, f_0d58c6e62f2c, f_033feb7f82d2, f_1857295a324a, f_042bc2ffadc3, f_c2d91c092a77, f_7033b17a01ef, f_36a216dfb31b, f_d9cbef9d7aa5].all Fault.ok = true := by decide +kernel
-theorem ok6 : [f_a6f8d91ee60f, f_84ca5ce36b37, f_77965c3aaf2c, f_47ae3fc872d1, f_b577976f6604, f_83f035eda100, f_7492aca1f515, f_974acf0215b5, f_263758645cf3, f_78196eda9d55].all Fault.ok = true := by decide +kernel
-theorem ok7 : [f_3696762da5f2, f_0e991ce0a039, f_18a420a7b10a, f_707ab2fe417e, f_1166f64e06c1, f_b3a79c9579b6, f_f552d89fc0d0, f_70caafbc39af, f_ceffbe0ce2f1, f_7cfeef8f3ad3].all Fault.ok = true := by decide +kernel
-theorem ok8 : [f_270f0c280bc9, f_22c0954b8023, f_c2aae8d11b7f, f_8e617fcbfd9b, f_2df75c732725, f_0d5b7125de64, f_ee179106fd90, f_53dfbd0d9a40, f_956d1be62c9b, f_cd52d6c7eb76].all Fault.ok = true := by decide +kernel
-theorem ok9 : [f_ee33bdf56ba8, f_f6ccb83bba47, f_8f7bcaf59fc2, f_1399f8e51583, f_9ed5a1f8ee9d, f_8b6c4ea7c04a, f_f29e26c0d244, f_eaa53299bfa7, f_e0b54c8e439a, f_5b7d66272dcd].all Fault.ok = true := by decide +kernel
-
-noncomputable def all : List Fault := [f_1f5313f7bee0, f_5921f9506f16, f_fdc85935201b, f_7af79405374d, f_9454a347fee7, f_a15fd5ac36a9, f_7722599bde21, f_b1468a4258f7, f_7ccfc07bb4c7, f_a3c25b8af35d, f_dada71652905, f_6b750a22cdcf, f_d2dc727046e2, f_4ac70a6eca1f, f_7f205f01437e, f_a3d94c7296b0, f_d9580644b520, f_e988611db1fd, f_dff232f2a9fd, f_59c36ce271fe, f_f3f7e25aea94, f_d8a0e8f1e32f, f_d00e64a1722c, f_642806697e32, f_d02c52c84028, f_df75f2010b35, f_ef8094f1b689, f_109dbbdc1404, f_f9293ceaac57, f_64fcc11b91f6, f_d55a9fd9ad81, f_a68e57f235d6, f_775dda9d6616, f_802330b40156, f_e27a8075dcb7, f_0df70d6f8d69, f_dda2ae8befd3, f_a757bc5a76ce, f_c480e3154f5e, f_107b8d33eb2b, f_41f0b530ed5b, f_b8ad6aeca020, f_47635122fea8, f_37ec4a28edac, f_cd2c8cc92bed, f_a7698f302298, f_85e90546f62a, f_f523dc2bbdf2, f_2b70a169e0af, f_3192e870747a, f_733e07060859, f_7a16d5aa1d17, f_0d58c6e62f2c, f_033feb7f82d2, f_1857295a324a, f_042bc2ffadc3, f_c2d91c092a77, f_7033b17a01ef, f_36a216dfb31b, f_d9cbef9d7aa5, f_a6f8d91ee60f, f_84ca5ce36b37, f_77965c3aaf2c, f_47ae3fc872d1, f_b577976f6604, f_83f035eda100, f_7492aca1f515, f_974acf0215b5, f_263758645cf3, f_78196eda9d55, f_3696762da5f2, f_0e991ce0a039, f_18a420a7b10a, f_707ab2fe417e, f_1166f64e06c1, f_b3a79c9579b6, f_f552d89fc0d0, f_70caafbc39af, f_ceffbe0ce2f1, f_7cfeef8f3ad3, f_270f0c280bc9, f_22c0954b8023, f_c2aae8d11b7f, f_8e617fcbfd9b, f_2df75c732725, f_0d5b7125de64, f_ee179106fd90, f_53dfbd0d9a40, f_956d1be62c9b, f_cd52d6c7eb76, f_ee33bdf56ba8, f_f6ccb83bba47, f_8f7bcaf59fc2, f_1399f8e51583, f_9ed5a1f8ee9d, f_8b6c4ea7c04a, f_f29e26c0d244, f_eaa53299bfa7, f_e0b54c8e439a, f_5b7d66272dcd]
+noncomputable def f_c6db019c4d85 : Fault :=
+  { id := "f_c6db019c4d85"
+    kind := .punctuation
+    site := ⟨CzLaw.Acts.A1999_326.S0.s31, "2", some 8⟩
+    words := "(2) K žádosti o udělení víza k pobytu nad 90 dnů za účelem podnikání je cizinec povinen předložit náležitosti podle odstavce 1 písm. a) , c) až e) a doklad o zápisu do příslušného rejstříku, seznamu nebo evidence 30 ) ."
+    evidence := .parens (chars! "(2) K žádosti o udělení víza k pobytu nad 90 dnů za účelem podnikání je cizinec povinen předložit náležitosti podle odstavce 1 písm. a) , c) až e) a doklad o zápisu do příslušného rejstříku, seznamu nebo evidence 30 ) .")
+    note := "Unbalanced parentheses in § 31 odst. 2 zákona č. 326/1999 Sb." }
+
+noncomputable def f_67a5eb226780 : Fault :=
+  { id := "f_67a5eb226780"
+    kind := .punctuation
+    site := ⟨CzLaw.Acts.A1999_326.S0.s31, "4", some 12⟩
+    words := "(4) Povinnost předložit k žádosti o udělení víza k pobytu nad 90 dnů prostředky k pobytu na území podle odstavce 1 písm. c) se nevztahuje na manžela azylanta nebo osoby požívající "
+    evidence := .compilerNote "unbalanced parentheses in § 31 odst. 4 zákona č. 326/1999 Sb."
+    note := "Unbalanced parentheses in § 31 odst. 4 zákona č. 326/1999 Sb." }
+
+noncomputable def f_83e7fad41cae : Fault :=
+  { id := "f_83e7fad41cae"
+    kind := .punctuation
+    site := ⟨CzLaw.Acts.A1999_326.S0.s31, "5", some 13⟩
+    words := "(5) Dokladem o zajištění ubytování podle odstavce 1 písm. d) se rozumí doklad o vlastnictví bytu nebo domu, doklad o oprávněnosti užívání bytu anebo domu nebo písemné potvrzení oso"
+    evidence := .compilerNote "unbalanced parentheses in § 31 odst. 5 zákona č. 326/1999 Sb."
+    note := "Unbalanced parentheses in § 31 odst. 5 zákona č. 326/1999 Sb." }
+
+noncomputable def f_38065b99da93 : Fault :=
+  { id := "f_38065b99da93"
+    kind := .punctuation
+    site := ⟨CzLaw.Acts.A1999_326.S0.s37, "2/e", some 12⟩
+    words := "e) jiný stát Evropské unie nebo smluvní stát uplatňující společný postup ve věci vyhošťování rozhodl o vyhoštění cizince ze svého území 9a ) z důvodu odsouzení cizince k trestu odn"
+    evidence := .compilerNote "unbalanced parentheses in § 37 odst. 2 písm. e) zákona č. 326/1999 Sb."
+    note := "Unbalanced parentheses in § 37 odst. 2 písm. e) zákona č. 326/1999 Sb." }
+
+noncomputable def f_dab2517e9991 : Fault :=
+  { id := "f_dab2517e9991"
+    kind := .punctuation
+    site := ⟨CzLaw.Acts.A1999_326.S0.s37a, "2/b", some 7⟩
+    words := "b) jiný stát Evropské unie nebo smluvní stát uplatňující společný postup ve věci vyhošťování rozhodl o vyhoštění cizince ze svého území 9a ) z důvodu jeho odsouzení k trestu odnětí"
+    evidence := .compilerNote "unbalanced parentheses in § 37a odst. 2 písm. b) zákona č. 326/1999 Sb."
+    note := "Unbalanced parentheses in § 37a odst. 2 písm. b) zákona č. 326/1999 Sb." }
+
+noncomputable def f_75117111113d : Fault :=
+  { id := "f_75117111113d"
+    kind := .punctuation
+    site := ⟨CzLaw.Acts.A1999_326.S0.s42, "4", some 3⟩
+    words := "(4) Žádost o povolení k dlouhodobému pobytu je dále oprávněn podat cizinec , který požívá příslušných výsad a imunit a který na území pobývá jako člen zastupitelského úřadu cizího "
+    evidence := .compilerNote "unbalanced parentheses in § 42 odst. 4 zákona č. 326/1999 Sb."
+    note := "Unbalanced parentheses in § 42 odst. 4 zákona č. 326/1999 Sb." }
+
+noncomputable def f_de10e2ac71de : Fault :=
+  { id := "f_de10e2ac71de"
+    kind := .punctuation
+    site := ⟨CzLaw.Acts.A1999_326.S0.s42a, "1", some 0⟩
+    words := "(1) Žádost o povolení k dlouhodobému pobytu za účelem společného soužití rodiny na území 9c ) (dále jen „společné soužití rodiny“) je oprávněn podat cizinec , který je"
+    evidence := .parens (chars! "(1) Žádost o povolení k dlouhodobému pobytu za účelem společného soužití rodiny na území 9c ) (dále jen „společné soužití rodiny“) je oprávněn podat cizinec , který je")
+    note := "Unbalanced parentheses in § 42a odst. 1 zákona č. 326/1999 Sb." }
+
+noncomputable def f_f01ece46be41 : Fault :=
+  { id := "f_f01ece46be41"
+    kind := .punctuation
+    site := ⟨CzLaw.Acts.A1999_326.S0.s42a, "2", some 10⟩
+    words := "(2) Žádost o povolení k dlouhodobému pobytu za účelem společného soužití rodiny je dále oprávněn podat cizinec , který před vstupem na území pobýval na území jiného členského státu"
+    evidence := .compilerNote "unbalanced parentheses in § 42a odst. 2 zákona č. 326/1999 Sb."
+    note := "Unbalanced parentheses in § 42a odst. 2 zákona č. 326/1999 Sb." }
+
+noncomputable def f_1e644999597b : Fault :=
+  { id := "f_1e644999597b"
+    kind := .punctuation
+    site := ⟨CzLaw.Acts.A1999_326.S0.s42a, "7/c", some 18⟩
+    words := "c) jde o cizince podle odstavce 1 písm. c) až i ),"
+    evidence := .parens (chars! "c) jde o cizince podle odstavce 1 písm. c) až i ),")
+    note := "Unbalanced parentheses in § 42a odst. 7 písm. c) zákona č. 326/1999 Sb." }
+
+noncomputable def f_131d0937c336 : Fault :=
+  { id := "f_131d0937c336"
+    kind := .punctuation
+    site := ⟨CzLaw.Acts.A1999_326.S0.s42b, "1/b", some 2⟩
+    words := "b) doklad potvrzující příbuzenský vztah; jde-li o žádost o vydání povolení k dlouhodobému pobytu za účelem společného soužití rodiny s nositelem oprávnění ke sloučení rodiny, které"
+    evidence := .compilerNote "unbalanced parentheses in § 42b odst. 1 písm. b) zákona č. 326/1999 Sb."
+    note := "Unbalanced parentheses in § 42b odst. 1 písm. b) zákona č. 326/1999 Sb." }
+
+noncomputable def f_33e796171a2c : Fault :=
+  { id := "f_33e796171a2c"
+    kind := .punctuation
+    site := ⟨CzLaw.Acts.A1999_326.S0.s42b, "1/d/1", some 5⟩
+    words := "1. částek životních minim 9d ) členů rodiny a"
+    evidence := .parens (chars! "1. částek životních minim 9d ) členů rodiny a")
+    note := "Unbalanced parentheses in § 42b odst. 1 písm. d) bod 1 zákona č. 326/1999 Sb." }
+
+noncomputable def f_138e3d20518b : Fault :=
+  { id := "f_138e3d20518b"
+    kind := .punctuation
+    site := ⟨CzLaw.Acts.A1999_326.S0.s42b, "2", some 8⟩
+    words := "(2) K žádosti o vydání povolení k dlouhodobému pobytu za účelem společného soužití rodiny je cizinec , který pobýval na území jiného členského státu Evropské unie 32 ) jako rodinný"
+    evidence := .compilerNote "unbalanced parentheses in § 42b odst. 2 zákona č. 326/1999 Sb."
+    note := "Unbalanced parentheses in § 42b odst. 2 zákona č. 326/1999 Sb." }
+
+noncomputable def f_19992b8dcb56 : Fault :=
+  { id := "f_19992b8dcb56"
+    kind := .punctuation
+    site := ⟨CzLaw.Acts.A1999_326.S0.s42b, "3", some 9⟩
+    words := "(3) Byla-li žádost o vydání povolení k dlouhodobému pobytu za účelem společného soužití rodiny s nositelem oprávnění ke sloučení rodiny, kterému byl udělen azyl podle zvláštního pr"
+    evidence := .compilerNote "unbalanced parentheses in § 42b odst. 3 zákona č. 326/1999 Sb."
+    note := "Unbalanced parentheses in § 42b odst. 3 zákona č. 326/1999 Sb." }
+
+theorem ok0 : [f_1d0212029e06, f_2a7ac95872cf, f_40b97d9029f5, f_cee73cee35ea, f_d71465894a79, f_c7897ced09a1, f_657a314a8b6e, f_59cac40f223e, f_335c853cf616, f_08033472eb8e].all Fault.ok = true := by decide +kernel
+theorem ok1 : [f_56cd38b76ee9, f_0c50bcb5557f, f_5db710c4c692, f_421a5780d83f, f_45d8399d5390, f_da490395132f, f_eda42f69c55a, f_db9b568e62e2, f_f55b0cb200fb, f_23a44273c420].all Fault.ok = true := by decide +kernel
+theorem ok2 : [f_0b9278d5f1c4, f_dacf36ea3db5, f_9870e5591b7f, f_9a9c965a40d0, f_8277bac30bce, f_bf528407aa3f, f_bf7931e71a4b, f_2d43f98b09a2, f_a58f80a8c51e, f_261a4b777bce].all Fault.ok = true := by decide +kernel
+theorem ok3 : [f_cbf404d69c4c, f_6f1aa52a25c0, f_c086d448a58e, f_4be7a0836ff2, f_17469ff4e403, f_71f77979c90c, f_0b19442e9918, f_4e61f417411b, f_d910424f91d9, f_e29f6312965a].all Fault.ok = true := by decide +kernel
+theorem ok4 : [f_3bff2bb46ca9, f_adbf1ce75775, f_fcdd241c24df, f_1df706cb2892, f_3677f837a71d, f_677ad65d93b9, f_679345819800, f_26d3b95ff3fd, f_668af66b263a, f_7a80094b2476].all Fault.ok = true := by decide +kernel
+theorem ok5 : [f_721aaeeeeb87, f_c7a1263d4914, f_94feb0b7c056, f_980a9de23023, f_ce96eab464fb, f_f923412d6a41, f_13a443ef24df, f_81b0992cf52d, f_c51c5a254afe, f_e66533c5f038].all Fault.ok = true := by decide +kernel
+theorem ok6 : [f_05236ed0c2af, f_4d08e5cef841, f_67995879fced, f_792c9a538673, f_390933d33045, f_6b8eb0b2e964, f_7cfb671fb390, f_0920e9a2bf70, f_2e1af9be9e7c, f_9b5e30af991c].all Fault.ok = true := by decide +kernel
+theorem ok7 : [f_c03191fcb99e, f_77ae5c2f0c9e, f_fa1b846cad6a, f_4d95bbfb74ca, f_583879f8a4a4, f_5b3cd6f79b83, f_7ac547c6edf5, f_8a654af2b052, f_f1fd4d525dba, f_f906cb204e18].all Fault.ok = true := by decide +kernel
+theorem ok8 : [f_554a6acbbb02, f_d664d2aceb29, f_53b6598674c6, f_2c0d7b9f4854, f_836e0ee09fb0, f_60a00807403f, f_82661da7e636, f_c6db019c4d85, f_67a5eb226780, f_83e7fad41cae].all Fault.ok = true := by decide +kernel
+theorem ok9 : [f_38065b99da93, f_dab2517e9991, f_75117111113d, f_de10e2ac71de, f_f01ece46be41, f_1e644999597b, f_131d0937c336, f_33e796171a2c, f_138e3d20518b, f_19992b8dcb56].all Fault.ok = true := by decide +kernel
+
+noncomputable def all : List Fault := [f_1d0212029e06, f_2a7ac95872cf, f_40b97d9029f5, f_cee73cee35ea, f_d71465894a79, f_c7897ced09a1, f_657a314a8b6e, f_59cac40f223e, f_335c853cf616, f_08033472eb8e, f_56cd38b76ee9, f_0c50bcb5557f, f_5db710c4c692, f_421a5780d83f, f_45d8399d5390, f_da490395132f, f_eda42f69c55a, f_db9b568e62e2, f_f55b0cb200fb, f_23a44273c420, f_0b9278d5f1c4, f_dacf36ea3db5, f_9870e5591b7f, f_9a9c965a40d0, f_8277bac30bce, f_bf528407aa3f, f_bf7931e71a4b, f_2d43f98b09a2, f_a58f80a8c51e, f_261a4b777bce, f_cbf404d69c4c, f_6f1aa52a25c0, f_c086d448a58e, f_4be7a0836ff2, f_17469ff4e403, f_71f77979c90c, f_0b19442e9918, f_4e61f417411b, f_d910424f91d9, f_e29f6312965a, f_3bff2bb46ca9, f_adbf1ce75775, f_fcdd241c24df, f_1df706cb2892, f_3677f837a71d, f_677ad65d93b9, f_679345819800, f_26d3b95ff3fd, f_668af66b263a, f_7a80094b2476, f_721aaeeeeb87, f_c7a1263d4914, f_94feb0b7c056, f_980a9de23023, f_ce96eab464fb, f_f923412d6a41, f_13a443ef24df, f_81b0992cf52d, f_c51c5a254afe, f_e66533c5f038, f_05236ed0c2af, f_4d08e5cef841, f_67995879fced, f_792c9a538673, f_390933d33045, f_6b8eb0b2e964, f_7cfb671fb390, f_0920e9a2bf70, f_2e1af9be9e7c, f_9b5e30af991c, f_c03191fcb99e, f_77ae5c2f0c9e, f_fa1b846cad6a, f_4d95bbfb74ca, f_583879f8a4a4, f_5b3cd6f79b83, f_7ac547c6edf5, f_8a654af2b052, f_f1fd4d525dba, f_f906cb204e18, f_554a6acbbb02, f_d664d2aceb29, f_53b6598674c6, f_2c0d7b9f4854, f_836e0ee09fb0, f_60a00807403f, f_82661da7e636, f_c6db019c4d85, f_67a5eb226780, f_83e7fad41cae, f_38065b99da93, f_dab2517e9991, f_75117111113d, f_de10e2ac71de, f_f01ece46be41, f_1e644999597b, f_131d0937c336, f_33e796171a2c, f_138e3d20518b, f_19992b8dcb56]
 
 end CzLaw.Faults.Punctuation.F4

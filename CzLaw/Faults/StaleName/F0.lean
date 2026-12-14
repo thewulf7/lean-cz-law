@@ -7,6 +7,7 @@ import CzLaw.Acts.A1993_1.S0
 import CzLaw.Acts.A1993_2.S0
 import CzLaw.Acts.A2000_129.S0
 import CzLaw.Acts.A2012_89.S7
+import CzLaw.Acts.A2013_186.S0
 
 namespace CzLaw.Faults.StaleName.F0
 open CzLaw
@@ -171,9 +172,50 @@ noncomputable def f_31d71be458bd : Fault :=
     evidence := .compilerNote "stale name 'okresních úřadů'"
     note := "Obsolete name 'okresních úřadů' still appears in active provision § 3080 bod 65 zákona č. 89/2012 Sb.: District offices (okresní úřady) were abolished on 31 Dec 2002 (Act No. 320/2002 Sb.)" }
 
+noncomputable def f_bd2eba4b0290 : Fault :=
+  { id := "f_bd2eba4b0290"
+    kind := .staleName
+    site := ⟨CzLaw.Acts.A2013_186.S0.s80, "1", some 0⟩
+    words := "České národní rady"
+    evidence := .compilerNote "stale name 'České národní rady'"
+    note := "Obsolete name 'České národní rady' still appears in active provision § 80 bod 1 zákona č. 186/2013 Sb.: Czech National Council (Česká národní rada) was replaced by the Parliament of the Czech Republic on 1 Jan 1993" }
+
+noncomputable def f_543d68be2384 : Fault :=
+  { id := "f_543d68be2384"
+    kind := .staleName
+    site := ⟨CzLaw.Acts.A2013_186.S0.s80, "2", some 1⟩
+    words := "České národní rady"
+    evidence := .compilerNote "stale name 'České národní rady'"
+    note := "Obsolete name 'České národní rady' still appears in active provision § 80 bod 2 zákona č. 186/2013 Sb.: Czech National Council (Česká národní rada) was replaced by the Parliament of the Czech Republic on 1 Jan 1993" }
+
+noncomputable def f_67a1b47460f7 : Fault :=
+  { id := "f_67a1b47460f7"
+    kind := .staleName
+    site := ⟨CzLaw.Acts.A2013_186.S0.s80, "3", some 2⟩
+    words := "České národní rady"
+    evidence := .compilerNote "stale name 'České národní rady'"
+    note := "Obsolete name 'České národní rady' still appears in active provision § 80 bod 3 zákona č. 186/2013 Sb.: Czech National Council (Česká národní rada) was replaced by the Parliament of the Czech Republic on 1 Jan 1993" }
+
+noncomputable def f_d7cc4ff39a3b : Fault :=
+  { id := "f_d7cc4ff39a3b"
+    kind := .staleName
+    site := ⟨CzLaw.Acts.A2013_186.S0.s80, "4", some 3⟩
+    words := "České národní rady"
+    evidence := .compilerNote "stale name 'České národní rady'"
+    note := "Obsolete name 'České národní rady' still appears in active provision § 80 bod 4 zákona č. 186/2013 Sb.: Czech National Council (Česká národní rada) was replaced by the Parliament of the Czech Republic on 1 Jan 1993" }
+
+noncomputable def f_88f95b7eefe5 : Fault :=
+  { id := "f_88f95b7eefe5"
+    kind := .staleName
+    site := ⟨CzLaw.Acts.A2013_186.S0.s80, "6", some 5⟩
+    words := "okresních úřadů"
+    evidence := .compilerNote "stale name 'okresních úřadů'"
+    note := "Obsolete name 'okresních úřadů' still appears in active provision § 80 bod 6 zákona č. 186/2013 Sb.: District offices (okresní úřady) were abolished on 31 Dec 2002 (Act No. 320/2002 Sb.)" }
+
 theorem ok0 : [f_3c2206101cfc, f_8f1c166244c6, f_587eadea4ad0, f_7a94dc366f48, f_a777ffe131ec, f_5f3e71ec6729, f_f3f15928d38b, f_3727e81f087f, f_bd01a83425d6, f_5793d7b948a9].all Fault.ok = true := by decide +kernel
 theorem ok1 : [f_3e63d84bbb0c, f_1ec46fd384f3, f_616ce2544570, f_ae39fca38dc3, f_9f270584f4e7, f_37f15880ec85, f_a2bea54381d5, f_6cc563fedc80, f_dadf9094036c, f_31d71be458bd].all Fault.ok = true := by decide +kernel
+theorem ok2 : [f_bd2eba4b0290, f_543d68be2384, f_67a1b47460f7, f_d7cc4ff39a3b, f_88f95b7eefe5].all Fault.ok = true := by decide +kernel
 
-noncomputable def all : List Fault := [f_3c2206101cfc, f_8f1c166244c6, f_587eadea4ad0, f_7a94dc366f48, f_a777ffe131ec, f_5f3e71ec6729, f_f3f15928d38b, f_3727e81f087f, f_bd01a83425d6, f_5793d7b948a9, f_3e63d84bbb0c, f_1ec46fd384f3, f_616ce2544570, f_ae39fca38dc3, f_9f270584f4e7, f_37f15880ec85, f_a2bea54381d5, f_6cc563fedc80, f_dadf9094036c, f_31d71be458bd]
+noncomputable def all : List Fault := [f_3c2206101cfc, f_8f1c166244c6, f_587eadea4ad0, f_7a94dc366f48, f_a777ffe131ec, f_5f3e71ec6729, f_f3f15928d38b, f_3727e81f087f, f_bd01a83425d6, f_5793d7b948a9, f_3e63d84bbb0c, f_1ec46fd384f3, f_616ce2544570, f_ae39fca38dc3, f_9f270584f4e7, f_37f15880ec85, f_a2bea54381d5, f_6cc563fedc80, f_dadf9094036c, f_31d71be458bd, f_bd2eba4b0290, f_543d68be2384, f_67a1b47460f7, f_d7cc4ff39a3b, f_88f95b7eefe5]
 
 end CzLaw.Faults.StaleName.F0

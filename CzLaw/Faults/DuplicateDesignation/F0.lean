@@ -9,12 +9,7 @@ import CzLaw.Acts.A1963_99.S1
 import CzLaw.Acts.A1992_586.S0
 import CzLaw.Acts.A1993_1.S0
 import CzLaw.Acts.A1999_106.S0
-import CzLaw.Acts.A2000_128.S0
-import CzLaw.Acts.A2000_129.S0
-import CzLaw.Acts.A2004_500.S0
-import CzLaw.Acts.A2006_182.S0
-import CzLaw.Acts.A2006_182.S1
-import CzLaw.Acts.A2006_262.S0
+import CzLaw.Acts.A1999_326.S0
 
 namespace CzLaw.Faults.DuplicateDesignation.F0
 open CzLaw
@@ -523,301 +518,301 @@ noncomputable def f_f650c3d62c87 : Fault :=
     evidence := .duplicate CzLaw.Acts.A1999_106.S0.s5 "2"
     note := "Duplicate subdivision '2' in § 5 zákona č. 106/1999 Sb." }
 
-noncomputable def f_6ffd0f2e50e7 : Fault :=
-  { id := "f_6ffd0f2e50e7"
+noncomputable def f_ecfe5494c427 : Fault :=
+  { id := "f_ecfe5494c427"
     kind := .duplicateDesignation
-    site := ⟨CzLaw.Acts.A2000_128.S0.s68, "1", some 0⟩
-    words := "1"
-    evidence := .duplicate CzLaw.Acts.A2000_128.S0.s68 "1"
-    note := "Duplicate subdivision '1' in § 68 zákona č. 128/2000 Sb." }
-
-noncomputable def f_ab66f8308d8a : Fault :=
-  { id := "f_ab66f8308d8a"
-    kind := .duplicateDesignation
-    site := ⟨CzLaw.Acts.A2000_129.S0.s31, "1", some 0⟩
-    words := "1"
-    evidence := .duplicate CzLaw.Acts.A2000_129.S0.s31 "1"
-    note := "Duplicate subdivision '1' in § 31 zákona č. 129/2000 Sb." }
-
-noncomputable def f_ebaa17125343 : Fault :=
-  { id := "f_ebaa17125343"
-    kind := .duplicateDesignation
-    site := ⟨CzLaw.Acts.A2000_129.S0.s57, "2", some 1⟩
-    words := "2"
-    evidence := .duplicate CzLaw.Acts.A2000_129.S0.s57 "2"
-    note := "Duplicate subdivision '2' in § 57 zákona č. 129/2000 Sb." }
-
-noncomputable def f_0dac0596858e : Fault :=
-  { id := "f_0dac0596858e"
-    kind := .duplicateDesignation
-    site := ⟨CzLaw.Acts.A2004_500.S0.s100, "1", some 0⟩
-    words := "1"
-    evidence := .duplicate CzLaw.Acts.A2004_500.S0.s100 "1"
-    note := "Duplicate subdivision '1' in § 100 zákona č. 500/2004 Sb." }
-
-noncomputable def f_6988a1598700 : Fault :=
-  { id := "f_6988a1598700"
-    kind := .duplicateDesignation
-    site := ⟨CzLaw.Acts.A2004_500.S0.s64, "1/c/3", some 6⟩
+    site := ⟨CzLaw.Acts.A1999_326.S0.s104, "3", some 2⟩
     words := "3"
-    evidence := .duplicate CzLaw.Acts.A2004_500.S0.s64 "1/c/3"
-    note := "Duplicate subdivision '1/c/3' in § 64 zákona č. 500/2004 Sb." }
+    evidence := .duplicate CzLaw.Acts.A1999_326.S0.s104 "3"
+    note := "Duplicate subdivision '3' in § 104 zákona č. 326/1999 Sb." }
 
-noncomputable def f_70df831d5a69 : Fault :=
-  { id := "f_70df831d5a69"
+noncomputable def f_cff7aaf777a4 : Fault :=
+  { id := "f_cff7aaf777a4"
     kind := .duplicateDesignation
-    site := ⟨CzLaw.Acts.A2006_182.S0.s127a, "2/e", some 6⟩
-    words := "e"
-    evidence := .duplicate CzLaw.Acts.A2006_182.S0.s127a "2/e"
-    note := "Duplicate subdivision '2/e' in § 127a zákona č. 182/2006 Sb." }
-
-noncomputable def f_17a102383054 : Fault :=
-  { id := "f_17a102383054"
-    kind := .duplicateDesignation
-    site := ⟨CzLaw.Acts.A2006_182.S0.s3, "1", some 0⟩
+    site := ⟨CzLaw.Acts.A1999_326.S0.s105, "1", some 0⟩
     words := "1"
-    evidence := .duplicate CzLaw.Acts.A2006_182.S0.s3 "1"
-    note := "Duplicate subdivision '1' in § 3 zákona č. 182/2006 Sb." }
+    evidence := .duplicate CzLaw.Acts.A1999_326.S0.s105 "1"
+    note := "Duplicate subdivision '1' in § 105 zákona č. 326/1999 Sb." }
 
-noncomputable def f_342e3633256b : Fault :=
-  { id := "f_342e3633256b"
+noncomputable def f_67e166607ea6 : Fault :=
+  { id := "f_67e166607ea6"
     kind := .duplicateDesignation
-    site := ⟨CzLaw.Acts.A2006_182.S0.s361, "4", some 3⟩
-    words := "4"
-    evidence := .duplicate CzLaw.Acts.A2006_182.S0.s361 "4"
-    note := "Duplicate subdivision '4' in § 361 zákona č. 182/2006 Sb." }
-
-noncomputable def f_d825310a5fa3 : Fault :=
-  { id := "f_d825310a5fa3"
-    kind := .duplicateDesignation
-    site := ⟨CzLaw.Acts.A2006_182.S1.s390a, "1", some 0⟩
+    site := ⟨CzLaw.Acts.A1999_326.S0.s106, "1", some 0⟩
     words := "1"
-    evidence := .duplicate CzLaw.Acts.A2006_182.S1.s390a "1"
-    note := "Duplicate subdivision '1' in § 390a zákona č. 182/2006 Sb." }
+    evidence := .duplicate CzLaw.Acts.A1999_326.S0.s106 "1"
+    note := "Duplicate subdivision '1' in § 106 zákona č. 326/1999 Sb." }
 
-noncomputable def f_32870ce02db5 : Fault :=
-  { id := "f_32870ce02db5"
+noncomputable def f_a99fdde1999d : Fault :=
+  { id := "f_a99fdde1999d"
     kind := .duplicateDesignation
-    site := ⟨CzLaw.Acts.A2006_182.S1.s398a, "7", some 6⟩
+    site := ⟨CzLaw.Acts.A1999_326.S0.s114, "5", some 6⟩
+    words := "5"
+    evidence := .duplicate CzLaw.Acts.A1999_326.S0.s114 "5"
+    note := "Duplicate subdivision '5' in § 114 zákona č. 326/1999 Sb." }
+
+noncomputable def f_0fc46331b501 : Fault :=
+  { id := "f_0fc46331b501"
+    kind := .duplicateDesignation
+    site := ⟨CzLaw.Acts.A1999_326.S0.s114, "7", some 20⟩
     words := "7"
-    evidence := .duplicate CzLaw.Acts.A2006_182.S1.s398a "7"
-    note := "Duplicate subdivision '7' in § 398a zákona č. 182/2006 Sb." }
+    evidence := .duplicate CzLaw.Acts.A1999_326.S0.s114 "7"
+    note := "Duplicate subdivision '7' in § 114 zákona č. 326/1999 Sb." }
 
-noncomputable def f_ae003596a42a : Fault :=
-  { id := "f_ae003596a42a"
+noncomputable def f_3bc40580219f : Fault :=
+  { id := "f_3bc40580219f"
     kind := .duplicateDesignation
-    site := ⟨CzLaw.Acts.A2006_182.S1.s418h, "3", some 9⟩
-    words := "3"
-    evidence := .duplicate CzLaw.Acts.A2006_182.S1.s418h "3"
-    note := "Duplicate subdivision '3' in § 418h zákona č. 182/2006 Sb." }
-
-noncomputable def f_4c2924e494a6 : Fault :=
-  { id := "f_4c2924e494a6"
-    kind := .duplicateDesignation
-    site := ⟨CzLaw.Acts.A2006_262.S0.s100, "1", some 0⟩
-    words := "1"
-    evidence := .duplicate CzLaw.Acts.A2006_262.S0.s100 "1"
-    note := "Duplicate subdivision '1' in § 100 zákona č. 262/2006 Sb." }
-
-noncomputable def f_4a2c752fbbcb : Fault :=
-  { id := "f_4a2c752fbbcb"
-    kind := .duplicateDesignation
-    site := ⟨CzLaw.Acts.A2006_262.S0.s103, "1", some 0⟩
-    words := "1"
-    evidence := .duplicate CzLaw.Acts.A2006_262.S0.s103 "1"
-    note := "Duplicate subdivision '1' in § 103 zákona č. 262/2006 Sb." }
-
-noncomputable def f_5639d5030223 : Fault :=
-  { id := "f_5639d5030223"
-    kind := .duplicateDesignation
-    site := ⟨CzLaw.Acts.A2006_262.S0.s105, "3", some 2⟩
-    words := "3"
-    evidence := .duplicate CzLaw.Acts.A2006_262.S0.s105 "3"
-    note := "Duplicate subdivision '3' in § 105 zákona č. 262/2006 Sb." }
-
-noncomputable def f_3bd89a98b1fd : Fault :=
-  { id := "f_3bd89a98b1fd"
-    kind := .duplicateDesignation
-    site := ⟨CzLaw.Acts.A2006_262.S0.s109, "3", some 2⟩
-    words := "3"
-    evidence := .duplicate CzLaw.Acts.A2006_262.S0.s109 "3"
-    note := "Duplicate subdivision '3' in § 109 zákona č. 262/2006 Sb." }
-
-noncomputable def f_b9ec09534afa : Fault :=
-  { id := "f_b9ec09534afa"
-    kind := .duplicateDesignation
-    site := ⟨CzLaw.Acts.A2006_262.S0.s123, "6/f", some 11⟩
-    words := "f"
-    evidence := .duplicate CzLaw.Acts.A2006_262.S0.s123 "6/f"
-    note := "Duplicate subdivision '6/f' in § 123 zákona č. 262/2006 Sb." }
-
-noncomputable def f_5ceefa96eb4f : Fault :=
-  { id := "f_5ceefa96eb4f"
-    kind := .duplicateDesignation
-    site := ⟨CzLaw.Acts.A2006_262.S0.s124, "3", some 4⟩
-    words := "3"
-    evidence := .duplicate CzLaw.Acts.A2006_262.S0.s124 "3"
-    note := "Duplicate subdivision '3' in § 124 zákona č. 262/2006 Sb." }
-
-noncomputable def f_3b444108bd7b : Fault :=
-  { id := "f_3b444108bd7b"
-    kind := .duplicateDesignation
-    site := ⟨CzLaw.Acts.A2006_262.S0.s139, "1", some 0⟩
-    words := "1"
-    evidence := .duplicate CzLaw.Acts.A2006_262.S0.s139 "1"
-    note := "Duplicate subdivision '1' in § 139 zákona č. 262/2006 Sb." }
-
-noncomputable def f_a07559820f10 : Fault :=
-  { id := "f_a07559820f10"
-    kind := .duplicateDesignation
-    site := ⟨CzLaw.Acts.A2006_262.S0.s143, "1", some 0⟩
-    words := "1"
-    evidence := .duplicate CzLaw.Acts.A2006_262.S0.s143 "1"
-    note := "Duplicate subdivision '1' in § 143 zákona č. 262/2006 Sb." }
-
-noncomputable def f_1bd1a921a69a : Fault :=
-  { id := "f_1bd1a921a69a"
-    kind := .duplicateDesignation
-    site := ⟨CzLaw.Acts.A2006_262.S0.s157, "4", some 3⟩
-    words := "4"
-    evidence := .duplicate CzLaw.Acts.A2006_262.S0.s157 "4"
-    note := "Duplicate subdivision '4' in § 157 zákona č. 262/2006 Sb." }
-
-noncomputable def f_4018573dbdae : Fault :=
-  { id := "f_4018573dbdae"
-    kind := .duplicateDesignation
-    site := ⟨CzLaw.Acts.A2006_262.S0.s163, "1", some 0⟩
-    words := "1"
-    evidence := .duplicate CzLaw.Acts.A2006_262.S0.s163 "1"
-    note := "Duplicate subdivision '1' in § 163 zákona č. 262/2006 Sb." }
-
-noncomputable def f_7d05432cd1e5 : Fault :=
-  { id := "f_7d05432cd1e5"
-    kind := .duplicateDesignation
-    site := ⟨CzLaw.Acts.A2006_262.S0.s170, "5", some 4⟩
-    words := "5"
-    evidence := .duplicate CzLaw.Acts.A2006_262.S0.s170 "5"
-    note := "Duplicate subdivision '5' in § 170 zákona č. 262/2006 Sb." }
-
-noncomputable def f_29094caeaf9b : Fault :=
-  { id := "f_29094caeaf9b"
-    kind := .duplicateDesignation
-    site := ⟨CzLaw.Acts.A2006_262.S0.s176, "1", some 0⟩
-    words := "1"
-    evidence := .duplicate CzLaw.Acts.A2006_262.S0.s176 "1"
-    note := "Duplicate subdivision '1' in § 176 zákona č. 262/2006 Sb." }
-
-noncomputable def f_7b771650f14f : Fault :=
-  { id := "f_7b771650f14f"
-    kind := .duplicateDesignation
-    site := ⟨CzLaw.Acts.A2006_262.S0.s189, "1", some 0⟩
-    words := "1"
-    evidence := .duplicate CzLaw.Acts.A2006_262.S0.s189 "1"
-    note := "Duplicate subdivision '1' in § 189 zákona č. 262/2006 Sb." }
-
-noncomputable def f_098f769b3cd7 : Fault :=
-  { id := "f_098f769b3cd7"
-    kind := .duplicateDesignation
-    site := ⟨CzLaw.Acts.A2006_262.S0.s190a, "1/b", some 2⟩
-    words := "b"
-    evidence := .duplicate CzLaw.Acts.A2006_262.S0.s190a "1/b"
-    note := "Duplicate subdivision '1/b' in § 190a zákona č. 262/2006 Sb." }
-
-noncomputable def f_21f20367d0c6 : Fault :=
-  { id := "f_21f20367d0c6"
-    kind := .duplicateDesignation
-    site := ⟨CzLaw.Acts.A2006_262.S0.s190a, "4/b", some 8⟩
-    words := "b"
-    evidence := .duplicate CzLaw.Acts.A2006_262.S0.s190a "4/b"
-    note := "Duplicate subdivision '4/b' in § 190a zákona č. 262/2006 Sb." }
-
-noncomputable def f_01bd1fc14333 : Fault :=
-  { id := "f_01bd1fc14333"
-    kind := .duplicateDesignation
-    site := ⟨CzLaw.Acts.A2006_262.S0.s203a, "1", some 0⟩
-    words := "1"
-    evidence := .duplicate CzLaw.Acts.A2006_262.S0.s203a "1"
-    note := "Duplicate subdivision '1' in § 203a zákona č. 262/2006 Sb." }
-
-noncomputable def f_8e6adf3ee7a3 : Fault :=
-  { id := "f_8e6adf3ee7a3"
-    kind := .duplicateDesignation
-    site := ⟨CzLaw.Acts.A2006_262.S0.s203a, "3", some 8⟩
-    words := "3"
-    evidence := .duplicate CzLaw.Acts.A2006_262.S0.s203a "3"
-    note := "Duplicate subdivision '3' in § 203a zákona č. 262/2006 Sb." }
-
-noncomputable def f_71982c40c1da : Fault :=
-  { id := "f_71982c40c1da"
-    kind := .duplicateDesignation
-    site := ⟨CzLaw.Acts.A2006_262.S0.s241, "2", some 1⟩
+    site := ⟨CzLaw.Acts.A1999_326.S0.s115, "2", some 1⟩
     words := "2"
-    evidence := .duplicate CzLaw.Acts.A2006_262.S0.s241 "2"
-    note := "Duplicate subdivision '2' in § 241 zákona č. 262/2006 Sb." }
+    evidence := .duplicate CzLaw.Acts.A1999_326.S0.s115 "2"
+    note := "Duplicate subdivision '2' in § 115 zákona č. 326/1999 Sb." }
 
-noncomputable def f_5b8f0045dc32 : Fault :=
-  { id := "f_5b8f0045dc32"
+noncomputable def f_35fc83a6fa60 : Fault :=
+  { id := "f_35fc83a6fa60"
     kind := .duplicateDesignation
-    site := ⟨CzLaw.Acts.A2006_262.S0.s270, "1", some 0⟩
-    words := "1"
-    evidence := .duplicate CzLaw.Acts.A2006_262.S0.s270 "1"
-    note := "Duplicate subdivision '1' in § 270 zákona č. 262/2006 Sb." }
-
-noncomputable def f_c4f7668198b0 : Fault :=
-  { id := "f_c4f7668198b0"
-    kind := .duplicateDesignation
-    site := ⟨CzLaw.Acts.A2006_262.S0.s289, "1", some 0⟩
-    words := "1"
-    evidence := .duplicate CzLaw.Acts.A2006_262.S0.s289 "1"
-    note := "Duplicate subdivision '1' in § 289 zákona č. 262/2006 Sb." }
-
-noncomputable def f_07b3bc709bce : Fault :=
-  { id := "f_07b3bc709bce"
-    kind := .duplicateDesignation
-    site := ⟨CzLaw.Acts.A2006_262.S0.s297, "5", some 4⟩
-    words := "5"
-    evidence := .duplicate CzLaw.Acts.A2006_262.S0.s297 "5"
-    note := "Duplicate subdivision '5' in § 297 zákona č. 262/2006 Sb." }
-
-noncomputable def f_7c7fcb0b51bc : Fault :=
-  { id := "f_7c7fcb0b51bc"
-    kind := .duplicateDesignation
-    site := ⟨CzLaw.Acts.A2006_262.S0.s303, "1", some 0⟩
-    words := "1"
-    evidence := .duplicate CzLaw.Acts.A2006_262.S0.s303 "1"
-    note := "Duplicate subdivision '1' in § 303 zákona č. 262/2006 Sb." }
-
-noncomputable def f_926b6a17d008 : Fault :=
-  { id := "f_926b6a17d008"
-    kind := .duplicateDesignation
-    site := ⟨CzLaw.Acts.A2006_262.S0.s303, "1/e", some 27⟩
-    words := "e"
-    evidence := .duplicate CzLaw.Acts.A2006_262.S0.s303 "1/e"
-    note := "Duplicate subdivision '1/e' in § 303 zákona č. 262/2006 Sb." }
-
-noncomputable def f_4db25b21911e : Fault :=
-  { id := "f_4db25b21911e"
-    kind := .duplicateDesignation
-    site := ⟨CzLaw.Acts.A2006_262.S0.s316, "4", some 3⟩
+    site := ⟨CzLaw.Acts.A1999_326.S0.s117, "4", some 9⟩
     words := "4"
-    evidence := .duplicate CzLaw.Acts.A2006_262.S0.s316 "4"
-    note := "Duplicate subdivision '4' in § 316 zákona č. 262/2006 Sb." }
+    evidence := .duplicate CzLaw.Acts.A1999_326.S0.s117 "4"
+    note := "Duplicate subdivision '4' in § 117 zákona č. 326/1999 Sb." }
 
-noncomputable def f_741c0b26e272 : Fault :=
-  { id := "f_741c0b26e272"
+noncomputable def f_e312fbc556f3 : Fault :=
+  { id := "f_e312fbc556f3"
     kind := .duplicateDesignation
-    site := ⟨CzLaw.Acts.A2006_262.S0.s319, "1", some 0⟩
+    site := ⟨CzLaw.Acts.A1999_326.S0.s119, "7", some 27⟩
+    words := "7"
+    evidence := .duplicate CzLaw.Acts.A1999_326.S0.s119 "7"
+    note := "Duplicate subdivision '7' in § 119 zákona č. 326/1999 Sb." }
+
+noncomputable def f_b6cc1b831894 : Fault :=
+  { id := "f_b6cc1b831894"
+    kind := .duplicateDesignation
+    site := ⟨CzLaw.Acts.A1999_326.S0.s126a, "1", some 0⟩
     words := "1"
-    evidence := .duplicate CzLaw.Acts.A2006_262.S0.s319 "1"
-    note := "Duplicate subdivision '1' in § 319 zákona č. 262/2006 Sb." }
+    evidence := .duplicate CzLaw.Acts.A1999_326.S0.s126a "1"
+    note := "Duplicate subdivision '1' in § 126a zákona č. 326/1999 Sb." }
 
-noncomputable def f_75e18d04334c : Fault :=
-  { id := "f_75e18d04334c"
+noncomputable def f_59acd3c79357 : Fault :=
+  { id := "f_59acd3c79357"
     kind := .duplicateDesignation
-    site := ⟨CzLaw.Acts.A2006_262.S0.s324a, "5", some 4⟩
+    site := ⟨CzLaw.Acts.A1999_326.S0.s158, "1/d", some 28⟩
+    words := "d"
+    evidence := .duplicate CzLaw.Acts.A1999_326.S0.s158 "1/d"
+    note := "Duplicate subdivision '1/d' in § 158 zákona č. 326/1999 Sb." }
+
+noncomputable def f_f60d5ff9a44b : Fault :=
+  { id := "f_f60d5ff9a44b"
+    kind := .duplicateDesignation
+    site := ⟨CzLaw.Acts.A1999_326.S0.s158, "1/e", some 36⟩
+    words := "e"
+    evidence := .duplicate CzLaw.Acts.A1999_326.S0.s158 "1/e"
+    note := "Duplicate subdivision '1/e' in § 158 zákona č. 326/1999 Sb." }
+
+noncomputable def f_823ceaacb13c : Fault :=
+  { id := "f_823ceaacb13c"
+    kind := .duplicateDesignation
+    site := ⟨CzLaw.Acts.A1999_326.S0.s158, "12", some 103⟩
+    words := "12"
+    evidence := .duplicate CzLaw.Acts.A1999_326.S0.s158 "12"
+    note := "Duplicate subdivision '12' in § 158 zákona č. 326/1999 Sb." }
+
+noncomputable def f_a4f0f50f1759 : Fault :=
+  { id := "f_a4f0f50f1759"
+    kind := .duplicateDesignation
+    site := ⟨CzLaw.Acts.A1999_326.S0.s158, "8", some 61⟩
+    words := "8"
+    evidence := .duplicate CzLaw.Acts.A1999_326.S0.s158 "8"
+    note := "Duplicate subdivision '8' in § 158 zákona č. 326/1999 Sb." }
+
+noncomputable def f_8b04023b6025 : Fault :=
+  { id := "f_8b04023b6025"
+    kind := .duplicateDesignation
+    site := ⟨CzLaw.Acts.A1999_326.S0.s172a, "2", some 1⟩
+    words := "2"
+    evidence := .duplicate CzLaw.Acts.A1999_326.S0.s172a "2"
+    note := "Duplicate subdivision '2' in § 172a zákona č. 326/1999 Sb." }
+
+noncomputable def f_78ea46e5cbbe : Fault :=
+  { id := "f_78ea46e5cbbe"
+    kind := .duplicateDesignation
+    site := ⟨CzLaw.Acts.A1999_326.S0.s180, "7", some 12⟩
+    words := "7"
+    evidence := .duplicate CzLaw.Acts.A1999_326.S0.s180 "7"
+    note := "Duplicate subdivision '7' in § 180 zákona č. 326/1999 Sb." }
+
+noncomputable def f_c8b4a6c9f6a9 : Fault :=
+  { id := "f_c8b4a6c9f6a9"
+    kind := .duplicateDesignation
+    site := ⟨CzLaw.Acts.A1999_326.S0.s186, "2", some 1⟩
+    words := "2"
+    evidence := .duplicate CzLaw.Acts.A1999_326.S0.s186 "2"
+    note := "Duplicate subdivision '2' in § 186 zákona č. 326/1999 Sb." }
+
+noncomputable def f_78faba278969 : Fault :=
+  { id := "f_78faba278969"
+    kind := .duplicateDesignation
+    site := ⟨CzLaw.Acts.A1999_326.S0.s186, "3", some 5⟩
+    words := "3"
+    evidence := .duplicate CzLaw.Acts.A1999_326.S0.s186 "3"
+    note := "Duplicate subdivision '3' in § 186 zákona č. 326/1999 Sb." }
+
+noncomputable def f_4bc16575682a : Fault :=
+  { id := "f_4bc16575682a"
+    kind := .duplicateDesignation
+    site := ⟨CzLaw.Acts.A1999_326.S0.s186, "4", some 8⟩
+    words := "4"
+    evidence := .duplicate CzLaw.Acts.A1999_326.S0.s186 "4"
+    note := "Duplicate subdivision '4' in § 186 zákona č. 326/1999 Sb." }
+
+noncomputable def f_466efe30e5cb : Fault :=
+  { id := "f_466efe30e5cb"
+    kind := .duplicateDesignation
+    site := ⟨CzLaw.Acts.A1999_326.S0.s186, "5", some 13⟩
     words := "5"
-    evidence := .duplicate CzLaw.Acts.A2006_262.S0.s324a "5"
-    note := "Duplicate subdivision '5' in § 324a zákona č. 262/2006 Sb." }
+    evidence := .duplicate CzLaw.Acts.A1999_326.S0.s186 "5"
+    note := "Duplicate subdivision '5' in § 186 zákona č. 326/1999 Sb." }
+
+noncomputable def f_62763413674a : Fault :=
+  { id := "f_62763413674a"
+    kind := .duplicateDesignation
+    site := ⟨CzLaw.Acts.A1999_326.S0.s186, "6", some 27⟩
+    words := "6"
+    evidence := .duplicate CzLaw.Acts.A1999_326.S0.s186 "6"
+    note := "Duplicate subdivision '6' in § 186 zákona č. 326/1999 Sb." }
+
+noncomputable def f_2707a1f680e4 : Fault :=
+  { id := "f_2707a1f680e4"
+    kind := .duplicateDesignation
+    site := ⟨CzLaw.Acts.A1999_326.S0.s186, "7", some 31⟩
+    words := "7"
+    evidence := .duplicate CzLaw.Acts.A1999_326.S0.s186 "7"
+    note := "Duplicate subdivision '7' in § 186 zákona č. 326/1999 Sb." }
+
+noncomputable def f_d8715c70a74c : Fault :=
+  { id := "f_d8715c70a74c"
+    kind := .duplicateDesignation
+    site := ⟨CzLaw.Acts.A1999_326.S0.s186, "8", some 39⟩
+    words := "8"
+    evidence := .duplicate CzLaw.Acts.A1999_326.S0.s186 "8"
+    note := "Duplicate subdivision '8' in § 186 zákona č. 326/1999 Sb." }
+
+noncomputable def f_02284cd1bb12 : Fault :=
+  { id := "f_02284cd1bb12"
+    kind := .duplicateDesignation
+    site := ⟨CzLaw.Acts.A1999_326.S0.s188, "2", some 1⟩
+    words := "2"
+    evidence := .duplicate CzLaw.Acts.A1999_326.S0.s188 "2"
+    note := "Duplicate subdivision '2' in § 188 zákona č. 326/1999 Sb." }
+
+noncomputable def f_a0e2dc83b12a : Fault :=
+  { id := "f_a0e2dc83b12a"
+    kind := .duplicateDesignation
+    site := ⟨CzLaw.Acts.A1999_326.S0.s19, "1", some 0⟩
+    words := "1"
+    evidence := .duplicate CzLaw.Acts.A1999_326.S0.s19 "1"
+    note := "Duplicate subdivision '1' in § 19 zákona č. 326/1999 Sb." }
+
+noncomputable def f_cfad81a98b07 : Fault :=
+  { id := "f_cfad81a98b07"
+    kind := .duplicateDesignation
+    site := ⟨CzLaw.Acts.A1999_326.S0.s37, "2", some 5⟩
+    words := "2"
+    evidence := .duplicate CzLaw.Acts.A1999_326.S0.s37 "2"
+    note := "Duplicate subdivision '2' in § 37 zákona č. 326/1999 Sb." }
+
+noncomputable def f_1cff1d077f0d : Fault :=
+  { id := "f_1cff1d077f0d"
+    kind := .duplicateDesignation
+    site := ⟨CzLaw.Acts.A1999_326.S0.s37a, "2", some 5⟩
+    words := "2"
+    evidence := .duplicate CzLaw.Acts.A1999_326.S0.s37a "2"
+    note := "Duplicate subdivision '2' in § 37a zákona č. 326/1999 Sb." }
+
+noncomputable def f_37b54b872df1 : Fault :=
+  { id := "f_37b54b872df1"
+    kind := .duplicateDesignation
+    site := ⟨CzLaw.Acts.A1999_326.S0.s42b, "1/d", some 4⟩
+    words := "d"
+    evidence := .duplicate CzLaw.Acts.A1999_326.S0.s42b "1/d"
+    note := "Duplicate subdivision '1/d' in § 42b zákona č. 326/1999 Sb." }
+
+noncomputable def f_e73f2a9944f5 : Fault :=
+  { id := "f_e73f2a9944f5"
+    kind := .duplicateDesignation
+    site := ⟨CzLaw.Acts.A1999_326.S0.s42e, "1", some 0⟩
+    words := "1"
+    evidence := .duplicate CzLaw.Acts.A1999_326.S0.s42e "1"
+    note := "Duplicate subdivision '1' in § 42e zákona č. 326/1999 Sb." }
+
+noncomputable def f_4886e185c7b3 : Fault :=
+  { id := "f_4886e185c7b3"
+    kind := .duplicateDesignation
+    site := ⟨CzLaw.Acts.A1999_326.S0.s42e, "5", some 7⟩
+    words := "5"
+    evidence := .duplicate CzLaw.Acts.A1999_326.S0.s42e "5"
+    note := "Duplicate subdivision '5' in § 42e zákona č. 326/1999 Sb." }
+
+noncomputable def f_d3dded0a7f70 : Fault :=
+  { id := "f_d3dded0a7f70"
+    kind := .duplicateDesignation
+    site := ⟨CzLaw.Acts.A1999_326.S0.s42k, "10", some 22⟩
+    words := "10"
+    evidence := .duplicate CzLaw.Acts.A1999_326.S0.s42k "10"
+    note := "Duplicate subdivision '10' in § 42k zákona č. 326/1999 Sb." }
+
+noncomputable def f_116dc2b7dac7 : Fault :=
+  { id := "f_116dc2b7dac7"
+    kind := .duplicateDesignation
+    site := ⟨CzLaw.Acts.A1999_326.S0.s46a, "2", some 1⟩
+    words := "2"
+    evidence := .duplicate CzLaw.Acts.A1999_326.S0.s46a "2"
+    note := "Duplicate subdivision '2' in § 46a zákona č. 326/1999 Sb." }
+
+noncomputable def f_7938ad83b3c4 : Fault :=
+  { id := "f_7938ad83b3c4"
+    kind := .duplicateDesignation
+    site := ⟨CzLaw.Acts.A1999_326.S0.s46b, "2", some 1⟩
+    words := "2"
+    evidence := .duplicate CzLaw.Acts.A1999_326.S0.s46b "2"
+    note := "Duplicate subdivision '2' in § 46b zákona č. 326/1999 Sb." }
+
+noncomputable def f_fc4e0ffc39b2 : Fault :=
+  { id := "f_fc4e0ffc39b2"
+    kind := .duplicateDesignation
+    site := ⟨CzLaw.Acts.A1999_326.S0.s46d, "2", some 1⟩
+    words := "2"
+    evidence := .duplicate CzLaw.Acts.A1999_326.S0.s46d "2"
+    note := "Duplicate subdivision '2' in § 46d zákona č. 326/1999 Sb." }
+
+noncomputable def f_2d2781340ea1 : Fault :=
+  { id := "f_2d2781340ea1"
+    kind := .duplicateDesignation
+    site := ⟨CzLaw.Acts.A1999_326.S0.s46f, "2", some 10⟩
+    words := "2"
+    evidence := .duplicate CzLaw.Acts.A1999_326.S0.s46f "2"
+    note := "Duplicate subdivision '2' in § 46f zákona č. 326/1999 Sb." }
+
+noncomputable def f_3b5e8b8052bb : Fault :=
+  { id := "f_3b5e8b8052bb"
+    kind := .duplicateDesignation
+    site := ⟨CzLaw.Acts.A1999_326.S0.s46g, "2", some 6⟩
+    words := "2"
+    evidence := .duplicate CzLaw.Acts.A1999_326.S0.s46g "2"
+    note := "Duplicate subdivision '2' in § 46g zákona č. 326/1999 Sb." }
+
+noncomputable def f_057553aca6f8 : Fault :=
+  { id := "f_057553aca6f8"
+    kind := .duplicateDesignation
+    site := ⟨CzLaw.Acts.A1999_326.S0.s56, "2", some 16⟩
+    words := "2"
+    evidence := .duplicate CzLaw.Acts.A1999_326.S0.s56 "2"
+    note := "Duplicate subdivision '2' in § 56 zákona č. 326/1999 Sb." }
+
+noncomputable def f_d18a0e13b677 : Fault :=
+  { id := "f_d18a0e13b677"
+    kind := .duplicateDesignation
+    site := ⟨CzLaw.Acts.A1999_326.S0.s75, "2", some 9⟩
+    words := "2"
+    evidence := .duplicate CzLaw.Acts.A1999_326.S0.s75 "2"
+    note := "Duplicate subdivision '2' in § 75 zákona č. 326/1999 Sb." }
 
 theorem ok0 : [f_f3786efed5dd, f_0e028f43f866, f_71a6ec9cc76c, f_13bf3098ad38, f_e9ad3ce286ff, f_21c53b2c08dd, f_eecf8c5f7638, f_ad88233edaa8, f_30acd414688b, f_ec7f60864f41].all Fault.ok = true := by decide +kernel
 theorem ok1 : [f_041e955be1b1, f_afccc142aefd, f_ce553cea1f52, f_1d9d9ff47925, f_a8a666783d03, f_ff1e97df8908, f_1b4119719dbe, f_d231a430b12f, f_22aa77569a4a, f_072837b04da6].all Fault.ok = true := by decide +kernel
@@ -825,11 +820,11 @@ theorem ok2 : [f_d5050f16b044, f_8a403dd531b4, f_02ccc91a748d, f_e96a9eb10a96, f
 theorem ok3 : [f_6ed713ad7790, f_fdd5bca94b60, f_2546a61be84b, f_f22973fb1a18, f_6e2f8e80b901, f_8d24a5effd28, f_0c597b613379, f_1579ef965575, f_e5161a249b42, f_e153ecd40220].all Fault.ok = true := by decide +kernel
 theorem ok4 : [f_9fe9df3345d0, f_b716930ef8dc, f_4482fe02a831, f_98175ec13836, f_4eb3cc59e24c, f_61d05948b815, f_5f6ab7ef238c, f_a7f4461548c2, f_346a215a6a70, f_518ad9ca830e].all Fault.ok = true := by decide +kernel
 theorem ok5 : [f_2a51079b35e3, f_68dea6f709c2, f_749c4113c6e8, f_75f3b8825146, f_0dbc5e1a4da9, f_03495793533d, f_67fbab3eb822, f_6eb9703a7cef, f_addcdcbb5195, f_6e748cd389ef].all Fault.ok = true := by decide +kernel
-theorem ok6 : [f_234b720fb1b4, f_195439c10fdc, f_f650c3d62c87, f_6ffd0f2e50e7, f_ab66f8308d8a, f_ebaa17125343, f_0dac0596858e, f_6988a1598700, f_70df831d5a69, f_17a102383054].all Fault.ok = true := by decide +kernel
-theorem ok7 : [f_342e3633256b, f_d825310a5fa3, f_32870ce02db5, f_ae003596a42a, f_4c2924e494a6, f_4a2c752fbbcb, f_5639d5030223, f_3bd89a98b1fd, f_b9ec09534afa, f_5ceefa96eb4f].all Fault.ok = true := by decide +kernel
-theorem ok8 : [f_3b444108bd7b, f_a07559820f10, f_1bd1a921a69a, f_4018573dbdae, f_7d05432cd1e5, f_29094caeaf9b, f_7b771650f14f, f_098f769b3cd7, f_21f20367d0c6, f_01bd1fc14333].all Fault.ok = true := by decide +kernel
-theorem ok9 : [f_8e6adf3ee7a3, f_71982c40c1da, f_5b8f0045dc32, f_c4f7668198b0, f_07b3bc709bce, f_7c7fcb0b51bc, f_926b6a17d008, f_4db25b21911e, f_741c0b26e272, f_75e18d04334c].all Fault.ok = true := by decide +kernel
+theorem ok6 : [f_234b720fb1b4, f_195439c10fdc, f_f650c3d62c87, f_ecfe5494c427, f_cff7aaf777a4, f_67e166607ea6, f_a99fdde1999d, f_0fc46331b501, f_3bc40580219f, f_35fc83a6fa60].all Fault.ok = true := by decide +kernel
+theorem ok7 : [f_e312fbc556f3, f_b6cc1b831894, f_59acd3c79357, f_f60d5ff9a44b, f_823ceaacb13c, f_a4f0f50f1759, f_8b04023b6025, f_78ea46e5cbbe, f_c8b4a6c9f6a9, f_78faba278969].all Fault.ok = true := by decide +kernel
+theorem ok8 : [f_4bc16575682a, f_466efe30e5cb, f_62763413674a, f_2707a1f680e4, f_d8715c70a74c, f_02284cd1bb12, f_a0e2dc83b12a, f_cfad81a98b07, f_1cff1d077f0d, f_37b54b872df1].all Fault.ok = true := by decide +kernel
+theorem ok9 : [f_e73f2a9944f5, f_4886e185c7b3, f_d3dded0a7f70, f_116dc2b7dac7, f_7938ad83b3c4, f_fc4e0ffc39b2, f_2d2781340ea1, f_3b5e8b8052bb, f_057553aca6f8, f_d18a0e13b677].all Fault.ok = true := by decide +kernel
 
-noncomputable def all : List Fault := [f_f3786efed5dd, f_0e028f43f866, f_71a6ec9cc76c, f_13bf3098ad38, f_e9ad3ce286ff, f_21c53b2c08dd, f_eecf8c5f7638, f_ad88233edaa8, f_30acd414688b, f_ec7f60864f41, f_041e955be1b1, f_afccc142aefd, f_ce553cea1f52, f_1d9d9ff47925, f_a8a666783d03, f_ff1e97df8908, f_1b4119719dbe, f_d231a430b12f, f_22aa77569a4a, f_072837b04da6, f_d5050f16b044, f_8a403dd531b4, f_02ccc91a748d, f_e96a9eb10a96, f_0e0c613febf5, f_11c5ddefccf7, f_1dcbec8efeef, f_708deb5751f9, f_f64dff850757, f_f1aca12a37cd, f_6ed713ad7790, f_fdd5bca94b60, f_2546a61be84b, f_f22973fb1a18, f_6e2f8e80b901, f_8d24a5effd28, f_0c597b613379, f_1579ef965575, f_e5161a249b42, f_e153ecd40220, f_9fe9df3345d0, f_b716930ef8dc, f_4482fe02a831, f_98175ec13836, f_4eb3cc59e24c, f_61d05948b815, f_5f6ab7ef238c, f_a7f4461548c2, f_346a215a6a70, f_518ad9ca830e, f_2a51079b35e3, f_68dea6f709c2, f_749c4113c6e8, f_75f3b8825146, f_0dbc5e1a4da9, f_03495793533d, f_67fbab3eb822, f_6eb9703a7cef, f_addcdcbb5195, f_6e748cd389ef, f_234b720fb1b4, f_195439c10fdc, f_f650c3d62c87, f_6ffd0f2e50e7, f_ab66f8308d8a, f_ebaa17125343, f_0dac0596858e, f_6988a1598700, f_70df831d5a69, f_17a102383054, f_342e3633256b, f_d825310a5fa3, f_32870ce02db5, f_ae003596a42a, f_4c2924e494a6, f_4a2c752fbbcb, f_5639d5030223, f_3bd89a98b1fd, f_b9ec09534afa, f_5ceefa96eb4f, f_3b444108bd7b, f_a07559820f10, f_1bd1a921a69a, f_4018573dbdae, f_7d05432cd1e5, f_29094caeaf9b, f_7b771650f14f, f_098f769b3cd7, f_21f20367d0c6, f_01bd1fc14333, f_8e6adf3ee7a3, f_71982c40c1da, f_5b8f0045dc32, f_c4f7668198b0, f_07b3bc709bce, f_7c7fcb0b51bc, f_926b6a17d008, f_4db25b21911e, f_741c0b26e272, f_75e18d04334c]
+noncomputable def all : List Fault := [f_f3786efed5dd, f_0e028f43f866, f_71a6ec9cc76c, f_13bf3098ad38, f_e9ad3ce286ff, f_21c53b2c08dd, f_eecf8c5f7638, f_ad88233edaa8, f_30acd414688b, f_ec7f60864f41, f_041e955be1b1, f_afccc142aefd, f_ce553cea1f52, f_1d9d9ff47925, f_a8a666783d03, f_ff1e97df8908, f_1b4119719dbe, f_d231a430b12f, f_22aa77569a4a, f_072837b04da6, f_d5050f16b044, f_8a403dd531b4, f_02ccc91a748d, f_e96a9eb10a96, f_0e0c613febf5, f_11c5ddefccf7, f_1dcbec8efeef, f_708deb5751f9, f_f64dff850757, f_f1aca12a37cd, f_6ed713ad7790, f_fdd5bca94b60, f_2546a61be84b, f_f22973fb1a18, f_6e2f8e80b901, f_8d24a5effd28, f_0c597b613379, f_1579ef965575, f_e5161a249b42, f_e153ecd40220, f_9fe9df3345d0, f_b716930ef8dc, f_4482fe02a831, f_98175ec13836, f_4eb3cc59e24c, f_61d05948b815, f_5f6ab7ef238c, f_a7f4461548c2, f_346a215a6a70, f_518ad9ca830e, f_2a51079b35e3, f_68dea6f709c2, f_749c4113c6e8, f_75f3b8825146, f_0dbc5e1a4da9, f_03495793533d, f_67fbab3eb822, f_6eb9703a7cef, f_addcdcbb5195, f_6e748cd389ef, f_234b720fb1b4, f_195439c10fdc, f_f650c3d62c87, f_ecfe5494c427, f_cff7aaf777a4, f_67e166607ea6, f_a99fdde1999d, f_0fc46331b501, f_3bc40580219f, f_35fc83a6fa60, f_e312fbc556f3, f_b6cc1b831894, f_59acd3c79357, f_f60d5ff9a44b, f_823ceaacb13c, f_a4f0f50f1759, f_8b04023b6025, f_78ea46e5cbbe, f_c8b4a6c9f6a9, f_78faba278969, f_4bc16575682a, f_466efe30e5cb, f_62763413674a, f_2707a1f680e4, f_d8715c70a74c, f_02284cd1bb12, f_a0e2dc83b12a, f_cfad81a98b07, f_1cff1d077f0d, f_37b54b872df1, f_e73f2a9944f5, f_4886e185c7b3, f_d3dded0a7f70, f_116dc2b7dac7, f_7938ad83b3c4, f_fc4e0ffc39b2, f_2d2781340ea1, f_3b5e8b8052bb, f_057553aca6f8, f_d18a0e13b677]
 
 end CzLaw.Faults.DuplicateDesignation.F0

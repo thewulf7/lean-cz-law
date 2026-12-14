@@ -40,11 +40,14 @@ fn empty_manifest_with_repealed() -> Manifest {
 
 #[test]
 fn test_starter_acts_count_and_contents() {
-    assert_eq!(STARTER_ACTS.len(), 18);
+    assert_eq!(STARTER_ACTS.len(), 21);
     assert!(STARTER_ACTS.contains(&("sb", 1993, "1")));
     assert!(STARTER_ACTS.contains(&("sb", 1993, "2")));
     assert!(STARTER_ACTS.contains(&("sb", 2012, "89")));
     assert!(STARTER_ACTS.contains(&("sb", 2021, "283")));
+    assert!(STARTER_ACTS.contains(&("sb", 2022, "65")));
+    assert!(STARTER_ACTS.contains(&("sb", 2013, "186")));
+    assert!(STARTER_ACTS.contains(&("sb", 1999, "326")));
 }
 
 #[test]

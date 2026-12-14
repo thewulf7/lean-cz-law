@@ -10,6 +10,9 @@ import CzLaw.Acts.A1963_99.S0
 import CzLaw.Acts.A1963_99.S1
 import CzLaw.Acts.A1992_586.Index
 import CzLaw.Acts.A1992_586.S0
+import CzLaw.Acts.A1999_326.Index
+import CzLaw.Acts.A1999_326.S0
+import CzLaw.Acts.A1999_326.S1
 import CzLaw.Acts.A2000_128.Index
 import CzLaw.Acts.A2000_128.S0
 import CzLaw.Acts.A2000_129.Index
@@ -288,6 +291,126 @@ noncomputable def f_c61068e7c8b8 : Fault :=
     words := "(20) .. (22)"
     evidence := .gap CzLaw.Acts.A1992_586.S0.s40 "20" "21" "22"
     note := "Missing paragraph (21) between (20) and (22) in § 40 zákona České národní rady č. 586/1992 Sb." }
+
+noncomputable def f_276d135bad39 : Fault :=
+  { id := "f_276d135bad39"
+    kind := .designationGap
+    site := ⟨CzLaw.Acts.A1999_326.S0.s111, "", none⟩
+    words := "§ 109 .. § 111"
+    evidence := .notAmong "s110" "326/1999 Sb." CzLaw.Acts.A1999_326.index 0 1
+    note := "Missing section § 110 between § 109 and § 111 in 326/1999 Sb." }
+
+noncomputable def f_1d8dc6f11502 : Fault :=
+  { id := "f_1d8dc6f11502"
+    kind := .designationGap
+    site := ⟨CzLaw.Acts.A1999_326.S0.s113, "", none⟩
+    words := "§ 111 .. § 113"
+    evidence := .notAmong "s112" "326/1999 Sb." CzLaw.Acts.A1999_326.index 0 1
+    note := "Missing section § 112 between § 111 and § 113 in 326/1999 Sb." }
+
+noncomputable def f_1f270d81140d : Fault :=
+  { id := "f_1f270d81140d"
+    kind := .designationGap
+    site := ⟨CzLaw.Acts.A1999_326.S0.s163, "", none⟩
+    words := "§ 161 .. § 163"
+    evidence := .notAmong "s162" "326/1999 Sb." CzLaw.Acts.A1999_326.index 0 1
+    note := "Missing section § 162 between § 161 and § 163 in 326/1999 Sb." }
+
+noncomputable def f_f047dadd81ba : Fault :=
+  { id := "f_f047dadd81ba"
+    kind := .designationGap
+    site := ⟨CzLaw.Acts.A1999_326.S0.s168, "6", some 4⟩
+    words := "(4) .. (6)"
+    evidence := .gap CzLaw.Acts.A1999_326.S0.s168 "4" "5" "6"
+    note := "Missing paragraph (5) between (4) and (6) in § 168 zákona č. 326/1999 Sb." }
+
+noncomputable def f_123670ec7274 : Fault :=
+  { id := "f_123670ec7274"
+    kind := .designationGap
+    site := ⟨CzLaw.Acts.A1999_326.S0.s172, "7", some 5⟩
+    words := "(5) .. (7)"
+    evidence := .gap CzLaw.Acts.A1999_326.S0.s172 "5" "6" "7"
+    note := "Missing paragraph (6) between (5) and (7) in § 172 zákona č. 326/1999 Sb." }
+
+noncomputable def f_0240d756aee9 : Fault :=
+  { id := "f_0240d756aee9"
+    kind := .designationGap
+    site := ⟨CzLaw.Acts.A1999_326.S0.s186, "", none⟩
+    words := "§ 183 .. § 186"
+    evidence := .notAmong "s184" "326/1999 Sb." CzLaw.Acts.A1999_326.index 0 1
+    note := "Missing section § 184 between § 183 and § 186 in 326/1999 Sb." }
+
+noncomputable def f_0e35efdf52e0 : Fault :=
+  { id := "f_0e35efdf52e0"
+    kind := .designationGap
+    site := ⟨CzLaw.Acts.A1999_326.S0.s40, "", none⟩
+    words := "§ 38 .. § 40"
+    evidence := .notAmong "s39" "326/1999 Sb." CzLaw.Acts.A1999_326.index 0 1
+    note := "Missing section § 39 between § 38 and § 40 in 326/1999 Sb." }
+
+noncomputable def f_a94ad7686dfc : Fault :=
+  { id := "f_a94ad7686dfc"
+    kind := .designationGap
+    site := ⟨CzLaw.Acts.A1999_326.S0.s5, "", none⟩
+    words := "§ 2 .. § 5"
+    evidence := .notAmong "s3" "326/1999 Sb." CzLaw.Acts.A1999_326.index 0 1
+    note := "Missing section § 3 between § 2 and § 5 in 326/1999 Sb." }
+
+noncomputable def f_370454fa617d : Fault :=
+  { id := "f_370454fa617d"
+    kind := .designationGap
+    site := ⟨CzLaw.Acts.A1999_326.S0.s60, "", none⟩
+    words := "§ 58 .. § 60"
+    evidence := .notAmong "s59" "326/1999 Sb." CzLaw.Acts.A1999_326.index 0 1
+    note := "Missing section § 59 between § 58 and § 60 in 326/1999 Sb." }
+
+noncomputable def f_9fa3a0a59c9c : Fault :=
+  { id := "f_9fa3a0a59c9c"
+    kind := .designationGap
+    site := ⟨CzLaw.Acts.A1999_326.S0.s62, "", none⟩
+    words := "§ 60 .. § 62"
+    evidence := .notAmong "s61" "326/1999 Sb." CzLaw.Acts.A1999_326.index 0 1
+    note := "Missing section § 61 between § 60 and § 62 in 326/1999 Sb." }
+
+noncomputable def f_8c5cc646bfce : Fault :=
+  { id := "f_8c5cc646bfce"
+    kind := .designationGap
+    site := ⟨CzLaw.Acts.A1999_326.S0.s68, "", none⟩
+    words := "§ 66 .. § 68"
+    evidence := .notAmong "s67" "326/1999 Sb." CzLaw.Acts.A1999_326.index 0 1
+    note := "Missing section § 67 between § 66 and § 68 in 326/1999 Sb." }
+
+noncomputable def f_ad8ceb2eac8c : Fault :=
+  { id := "f_ad8ceb2eac8c"
+    kind := .designationGap
+    site := ⟨CzLaw.Acts.A1999_326.S0.s74, "", none⟩
+    words := "§ 72 .. § 74"
+    evidence := .notAmong "s73" "326/1999 Sb." CzLaw.Acts.A1999_326.index 0 1
+    note := "Missing section § 73 between § 72 and § 74 in 326/1999 Sb." }
+
+noncomputable def f_9de9ab8f1295 : Fault :=
+  { id := "f_9de9ab8f1295"
+    kind := .designationGap
+    site := ⟨CzLaw.Acts.A1999_326.S0.s87, "", none⟩
+    words := "§ 85 .. § 87"
+    evidence := .notAmong "s86" "326/1999 Sb." CzLaw.Acts.A1999_326.index 0 1
+    note := "Missing section § 86 between § 85 and § 87 in 326/1999 Sb." }
+
+noncomputable def f_c267239f6d64 : Fault :=
+  { id := "f_c267239f6d64"
+    kind := .designationGap
+    site := ⟨CzLaw.Acts.A1999_326.S1.s9, "", none⟩
+    words := "§ 6 .. § 9"
+    evidence := .notAmong "s7" "326/1999 Sb." CzLaw.Acts.A1999_326.index 0 1
+    note := "Missing section § 7 between § 6 and § 9 in 326/1999 Sb." }
+
+noncomputable def f_cd224916e2ac : Fault :=
+  { id := "f_cd224916e2ac"
+    kind := .designationGap
+    site := ⟨CzLaw.Acts.A1999_326.S1.s95, "", none⟩
+    words := "§ 93 .. § 95"
+    evidence := .notAmong "s94" "326/1999 Sb." CzLaw.Acts.A1999_326.index 1 1
+    note := "Missing section § 94 between § 93 and § 95 in 326/1999 Sb." }
 
 noncomputable def f_15ba67b029de : Fault :=
   { id := "f_15ba67b029de"
@@ -700,13 +823,14 @@ noncomputable def f_4002913f97fd : Fault :=
 theorem ok0 : [f_92d1af1ce1b9, f_e2a3026a50db, f_7528a38af842, f_2d5320ccf6ee, f_199ed534075a, f_b38a28e295af, f_d5844c881aa9, f_a7b27f9b8bc2, f_3bf64a02b604, f_b19a36c76465].all Fault.ok = true := by decide +kernel
 theorem ok1 : [f_c194e55fe8b5, f_b13369d8ecf2, f_63c2a1527c2a, f_943fa3b2e951, f_102cfbebc7eb, f_73a1965117e1, f_858ee8da9ebf, f_02d0e8333f86, f_e29b07fbdeec, f_15a69d00203d].all Fault.ok = true := by decide +kernel
 theorem ok2 : [f_4fefbbbd7949, f_143bc422454a, f_436b1fd5d0f0, f_545319d62844, f_0ae6256dbac9, f_46886dedf5f1, f_696f53336b48, f_ae349333bcd3, f_8350ee7bc36a, f_0f1f23ae4523].all Fault.ok = true := by decide +kernel
-theorem ok3 : [f_c61068e7c8b8, f_15ba67b029de, f_d68ac3ca68fe, f_7e459269f503, f_ecf2d129d572, f_fadbdf5db307, f_412dd1b4ccf2, f_2121da1f671f, f_b37008b3ce4e, f_350f01a64df6].all Fault.ok = true := by decide +kernel
-theorem ok4 : [f_f5420d09287c, f_2012baf3c8cb, f_fdb2ceb820a1, f_0e3acf2f0e40, f_18931408187c, f_1ef25bcae3ac, f_69b19098bfc8, f_501fbaf13645, f_c4263d536a51, f_3f157d8320a4].all Fault.ok = true := by decide +kernel
-theorem ok5 : [f_56ef2b070d0f, f_e7c51e41b100, f_4a6054380b13, f_313c99fde978, f_6078b23a718d, f_7272a4f820b3, f_4256ed0bd9a0, f_2b9640f383a7, f_1480e3d00592, f_5d64691be5b6].all Fault.ok = true := by decide +kernel
-theorem ok6 : [f_c9016823bf70, f_674b160fcfc1, f_ff097ceb81a4, f_7cbaf969ba5c, f_3253f8f8e63b, f_69edd5147c6c, f_592648d8bb59, f_64095b186dac, f_d8bfe996d983, f_7cf527767e2a].all Fault.ok = true := by decide +kernel
-theorem ok7 : [f_1638108301f5, f_ab97268e5c58, f_31c1f7186226, f_72fc7fc3fde1, f_84b62f3fa2cd, f_cfa53fe3ed14, f_dbcef808b416, f_ac874f915723, f_8fe3a93fc682, f_832525beedee].all Fault.ok = true := by decide +kernel
-theorem ok8 : [f_76a8ffb40e2c, f_4002913f97fd].all Fault.ok = true := by decide +kernel
+theorem ok3 : [f_c61068e7c8b8, f_276d135bad39, f_1d8dc6f11502, f_1f270d81140d, f_f047dadd81ba, f_123670ec7274, f_0240d756aee9, f_0e35efdf52e0, f_a94ad7686dfc, f_370454fa617d].all Fault.ok = true := by decide +kernel
+theorem ok4 : [f_9fa3a0a59c9c, f_8c5cc646bfce, f_ad8ceb2eac8c, f_9de9ab8f1295, f_c267239f6d64, f_cd224916e2ac, f_15ba67b029de, f_d68ac3ca68fe, f_7e459269f503, f_ecf2d129d572].all Fault.ok = true := by decide +kernel
+theorem ok5 : [f_fadbdf5db307, f_412dd1b4ccf2, f_2121da1f671f, f_b37008b3ce4e, f_350f01a64df6, f_f5420d09287c, f_2012baf3c8cb, f_fdb2ceb820a1, f_0e3acf2f0e40, f_18931408187c].all Fault.ok = true := by decide +kernel
+theorem ok6 : [f_1ef25bcae3ac, f_69b19098bfc8, f_501fbaf13645, f_c4263d536a51, f_3f157d8320a4, f_56ef2b070d0f, f_e7c51e41b100, f_4a6054380b13, f_313c99fde978, f_6078b23a718d].all Fault.ok = true := by decide +kernel
+theorem ok7 : [f_7272a4f820b3, f_4256ed0bd9a0, f_2b9640f383a7, f_1480e3d00592, f_5d64691be5b6, f_c9016823bf70, f_674b160fcfc1, f_ff097ceb81a4, f_7cbaf969ba5c, f_3253f8f8e63b].all Fault.ok = true := by decide +kernel
+theorem ok8 : [f_69edd5147c6c, f_592648d8bb59, f_64095b186dac, f_d8bfe996d983, f_7cf527767e2a, f_1638108301f5, f_ab97268e5c58, f_31c1f7186226, f_72fc7fc3fde1, f_84b62f3fa2cd].all Fault.ok = true := by decide +kernel
+theorem ok9 : [f_cfa53fe3ed14, f_dbcef808b416, f_ac874f915723, f_8fe3a93fc682, f_832525beedee, f_76a8ffb40e2c, f_4002913f97fd].all Fault.ok = true := by decide +kernel
 
-noncomputable def all : List Fault := [f_92d1af1ce1b9, f_e2a3026a50db, f_7528a38af842, f_2d5320ccf6ee, f_199ed534075a, f_b38a28e295af, f_d5844c881aa9, f_a7b27f9b8bc2, f_3bf64a02b604, f_b19a36c76465, f_c194e55fe8b5, f_b13369d8ecf2, f_63c2a1527c2a, f_943fa3b2e951, f_102cfbebc7eb, f_73a1965117e1, f_858ee8da9ebf, f_02d0e8333f86, f_e29b07fbdeec, f_15a69d00203d, f_4fefbbbd7949, f_143bc422454a, f_436b1fd5d0f0, f_545319d62844, f_0ae6256dbac9, f_46886dedf5f1, f_696f53336b48, f_ae349333bcd3, f_8350ee7bc36a, f_0f1f23ae4523, f_c61068e7c8b8, f_15ba67b029de, f_d68ac3ca68fe, f_7e459269f503, f_ecf2d129d572, f_fadbdf5db307, f_412dd1b4ccf2, f_2121da1f671f, f_b37008b3ce4e, f_350f01a64df6, f_f5420d09287c, f_2012baf3c8cb, f_fdb2ceb820a1, f_0e3acf2f0e40, f_18931408187c, f_1ef25bcae3ac, f_69b19098bfc8, f_501fbaf13645, f_c4263d536a51, f_3f157d8320a4, f_56ef2b070d0f, f_e7c51e41b100, f_4a6054380b13, f_313c99fde978, f_6078b23a718d, f_7272a4f820b3, f_4256ed0bd9a0, f_2b9640f383a7, f_1480e3d00592, f_5d64691be5b6, f_c9016823bf70, f_674b160fcfc1, f_ff097ceb81a4, f_7cbaf969ba5c, f_3253f8f8e63b, f_69edd5147c6c, f_592648d8bb59, f_64095b186dac, f_d8bfe996d983, f_7cf527767e2a, f_1638108301f5, f_ab97268e5c58, f_31c1f7186226, f_72fc7fc3fde1, f_84b62f3fa2cd, f_cfa53fe3ed14, f_dbcef808b416, f_ac874f915723, f_8fe3a93fc682, f_832525beedee, f_76a8ffb40e2c, f_4002913f97fd]
+noncomputable def all : List Fault := [f_92d1af1ce1b9, f_e2a3026a50db, f_7528a38af842, f_2d5320ccf6ee, f_199ed534075a, f_b38a28e295af, f_d5844c881aa9, f_a7b27f9b8bc2, f_3bf64a02b604, f_b19a36c76465, f_c194e55fe8b5, f_b13369d8ecf2, f_63c2a1527c2a, f_943fa3b2e951, f_102cfbebc7eb, f_73a1965117e1, f_858ee8da9ebf, f_02d0e8333f86, f_e29b07fbdeec, f_15a69d00203d, f_4fefbbbd7949, f_143bc422454a, f_436b1fd5d0f0, f_545319d62844, f_0ae6256dbac9, f_46886dedf5f1, f_696f53336b48, f_ae349333bcd3, f_8350ee7bc36a, f_0f1f23ae4523, f_c61068e7c8b8, f_276d135bad39, f_1d8dc6f11502, f_1f270d81140d, f_f047dadd81ba, f_123670ec7274, f_0240d756aee9, f_0e35efdf52e0, f_a94ad7686dfc, f_370454fa617d, f_9fa3a0a59c9c, f_8c5cc646bfce, f_ad8ceb2eac8c, f_9de9ab8f1295, f_c267239f6d64, f_cd224916e2ac, f_15ba67b029de, f_d68ac3ca68fe, f_7e459269f503, f_ecf2d129d572, f_fadbdf5db307, f_412dd1b4ccf2, f_2121da1f671f, f_b37008b3ce4e, f_350f01a64df6, f_f5420d09287c, f_2012baf3c8cb, f_fdb2ceb820a1, f_0e3acf2f0e40, f_18931408187c, f_1ef25bcae3ac, f_69b19098bfc8, f_501fbaf13645, f_c4263d536a51, f_3f157d8320a4, f_56ef2b070d0f, f_e7c51e41b100, f_4a6054380b13, f_313c99fde978, f_6078b23a718d, f_7272a4f820b3, f_4256ed0bd9a0, f_2b9640f383a7, f_1480e3d00592, f_5d64691be5b6, f_c9016823bf70, f_674b160fcfc1, f_ff097ceb81a4, f_7cbaf969ba5c, f_3253f8f8e63b, f_69edd5147c6c, f_592648d8bb59, f_64095b186dac, f_d8bfe996d983, f_7cf527767e2a, f_1638108301f5, f_ab97268e5c58, f_31c1f7186226, f_72fc7fc3fde1, f_84b62f3fa2cd, f_cfa53fe3ed14, f_dbcef808b416, f_ac874f915723, f_8fe3a93fc682, f_832525beedee, f_76a8ffb40e2c, f_4002913f97fd]
 
 end CzLaw.Faults.DesignationGap.F0

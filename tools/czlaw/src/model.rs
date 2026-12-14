@@ -2,7 +2,7 @@ use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 use std::collections::{BTreeMap, HashMap};
 
-/// Exact 18 starter acts specified for `--corpus starter`.
+/// Exact 21 starter acts specified for `--corpus starter`.
 pub const STARTER_ACTS: &[(&str, i32, &str)] = &[
     ("sb", 1993, "1"),   // Ústava ČR
     ("sb", 1993, "2"),   // Listina základních práv a svobod
@@ -22,6 +22,9 @@ pub const STARTER_ACTS: &[(&str, i32, &str)] = &[
     ("sb", 2000, "128"), // Zákon o obcích
     ("sb", 2000, "129"), // Zákon o krajích
     ("sb", 2021, "283"), // Stavební zákon
+    ("sb", 2022, "65"),  // Lex Ukrajina (vč. § 7x–7y novely 24/2025 Sb.)
+    ("sb", 2013, "186"), // Zákon o státním občanství ČR
+    ("sb", 1999, "326"), // Zákon o pobytu cizinců na území ČR
 ];
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
